@@ -24,12 +24,18 @@ if (Test-Path (Join-Path $media "ffmpeg.exe")) {
     $env:STICKLOOM_FFMPEG = Join-Path $media "ffmpeg.exe"
     $env:STICKLOOM_FFPROBE = Join-Path $media "ffprobe.exe"
 }
+$blender = Join-Path $root "extras\blender\blender.exe"
+if (Test-Path -LiteralPath $blender -PathType Leaf) {
+    $env:STICKLOOM_BLENDER = $blender
+}
 function stickloom { & $python -I -m stickloom.cli @args }
 stickloom doctor
 stickloom --help
 ```
 
 Replace `stickloom-local` with the directory passed to `-InstallDir`. The default uses `$env:LOCALAPPDATA\StickLoomOxide`. The temporary `stickloom` function uses this managed installation for the current PowerShell session. Keep your own compatible FFmpeg pair on PATH if setup reused it. For pixel-compatible exports add `--raster compatibility`. See [managed paths](../install/README.md#managed-paths-for-coding-agents).
+
+If you install the optional Blender component afterward, reload the snippet in your current PowerShell session. For an existing Blender installation, set `STICKLOOM_BLENDER` to its executable path or use its existing PATH entry. For a voiced 2D project with managed Kokoro, pass `--models (Join-Path $root 'extras\kokoro')` to `stickloom render`.
 
 | Mode | Starter | Validate |
 | --- | --- | --- |
