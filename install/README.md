@@ -4,6 +4,8 @@ Extract `stickloom-0.1.0rc4-windows-x64.zip` to a regular folder and double-clic
 
 Compare `Get-FileHash -Algorithm SHA256 .\stickloom-0.1.0rc4-windows-x64.zip` to the filename's entry in the release's separate `SHA256SUMS` before running the launcher.
 
+The final Windows ZIP digest is `01ccf91404ff7062fb6a50342e4ea6948618044a571fb11777d5453b31ea43e3`. The clean first-film run took 173.613 seconds including the local ZIP transfer and pinned base-provider downloads. Network speed and local tool availability affect setup time. [Release evidence](../docs/RC4_RELEASE.md)
+
 The launcher opens Studio in your browser. Choose **Open Lantern current** or another gallery example, then select **Render video**. The finished film plays locally and can be exported as MP4 alongside its captions.
 
 Run these commands from the extracted bundle in PowerShell.

@@ -1,5 +1,7 @@
 # Performance on the Windows reference laptop
 
+This page records the earlier release series and its original render settings. Read [Oxide performance](PERFORMANCE_OXIDE.md) for the current measured RC3-to-dev5 comparison and exact RC4 startup, and [RC4 release evidence](RC4_RELEASE.md) for installation timing.
+
 The benchmark machine runs Windows 11 on a 12-thread Ryzen 5 6600H, 16 GB system RAM and an NVIDIA RTX 3050 Ti with 4 GiB VRAM. Native rendering uses FFmpeg N-129410-g7deb6639f9 with librsvg, software x264 and optional AAC. Blender measurements use EEVEE in 4.5.17 LTS. Numbers describe the named workloads.
 
 ## Cold illustrated render

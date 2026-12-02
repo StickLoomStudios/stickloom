@@ -1,6 +1,6 @@
 # Agent compatibility
 
-Copy the full [StickLoom skill](../skills/stickloom/SKILL.md) directory, including references, into the client's project skill location. Vercel Skills CLI also supports a local path. A future public GitHub repository has no assigned name. The following command installed the skill from a local checkout into an isolated Codex project.
+Copy the full [StickLoom skill](../skills/stickloom/SKILL.md) directory, including references, into the client's project skill location. Vercel Skills CLI also supports a local path. The following command installed the skill from a local checkout into an isolated Codex project.
 
 ```text
 npm exec --yes --package=skills@1.9.1 -- skills add PATH_TO_STICKLOOM_SOURCE --skill stickloom --agent codex --copy --yes
@@ -17,7 +17,7 @@ Review the skill and approve npm dependencies before using this optional command
 
 ## RC4 public-material rerun
 
-Four fresh Codex trials installed or used the exact Windows RC4 runtime. They authored and verified a 17-second classroom film, an original 18-second 1080p illustrated story, an eight-second Blender Geneva mechanism, and an editable two-orientation Lantern revision. Each trial validated and rendered actual media, then checked the decoded output. The revision reused 266 picture frames in each orientation and retained exact captions. Exact-pixel verification used separate lossless masters because the continuous H.264 stream changed some decoded pixels in untouched scenes. The trial prompted corrections to the version prerequisite in the skill and the documented managed PowerShell commands.
+Four fresh Codex trials used a pre-final Windows RC4 archive from source `35308f64b8b59c61f53bc34897462fbd9cc432b7`. They authored and verified a 17-second classroom film, an original 18-second 1080p illustrated story, an eight-second Blender Geneva mechanism, and an editable two-orientation Lantern revision. Each trial validated and rendered actual media, then checked the decoded output. The revision reused 266 picture frames in each orientation and retained exact captions. Exact-pixel verification used separate lossless masters because the continuous H.264 stream changed some decoded pixels in untouched scenes. The trial prompted corrections to the version prerequisite in the skill and the documented managed PowerShell commands. The final RC4 archive later passed separate clean installation and first-film verification. The fresh public GitHub URL trial follows publication. [Final release evidence](RC4_RELEASE.md)
 
 [Agent Skills specification](https://agentskills.io/specification) · [Codex skills](https://learn.chatgpt.com/docs/build-skills) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [Cursor skills](https://cursor.com/docs/skills?trk=public_post_comment-text) · [Copilot CLI skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) · [Vercel Skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 

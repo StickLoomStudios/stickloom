@@ -2,21 +2,33 @@
 
 <p><img src="docs/media/save-me-a-seat.webp" alt="An ivory bird hits a rooftop keeper's window in a storm, a scene from Save Me a Seat" width="960"></p>
 
-Make editable animated films on your computer. StickLoom pairs a local visual Studio with a CLI for illustrated 2D scenes, mechanical Blender 3D and optional local narration.
+StickLoom is an open-source, Rust-powered animation studio for humans and AI agents. Create editable illustrated 2D and mechanical 3D films, then render them locally with Windows Studio or the CLI. Optional Kokoro narration also runs locally.
 
 [Create with an AI agent](docs/AGENT_QUICK_START.md) · [Download and install on Windows](#install-on-windows) · [Developer quick start](#manual-installation)
 
 [Watch the flagship and making-of in the companion package](docs/MAGIC_FILM.md) · [Browse the showcase](docs/SHOWCASE.md) · [Measured Oxide performance](docs/PERFORMANCE_OXIDE.md)
 
+## Copy Agent Prompt
+
+Give a compatible coding agent the StickLoom repository URL and paste this prompt.
+
+```text
+Use the StickLoom repository URL I provided. Read AGENTS.md and the StickLoom skill. Check the local environment, and ask before installing dependencies. Make a 15-second editable animation explaining why a shadow changes as a light moves. Validate the project, render and inspect a preview, revise if needed, then deliver the MP4, editable JSON, and any captions. Keep the render local.
+```
+
+An agent needs local shell and file access. [Agent workflow and tested clients](docs/AGENT_QUICK_START.md) · [Editable examples](docs/SHOWCASE.md)
+
 ## Install on Windows
 
-1. Verify and extract `stickloom-0.1.0rc4-windows-x64.zip` into a writable folder.
+1. Get `stickloom-0.1.0rc4-windows-x64.zip` and `SHA256SUMS` from the release, verify the checksum, and extract the ZIP into a writable folder.
 2. Double-click **Start-StickLoom.cmd**. The launcher lists download sizes and waits for approval before setup.
 3. In Studio, choose **Open Lantern current**, then **Render video**. Play the finished film or export the MP4 and captions.
 
 Setup uses a per-user folder and includes the prebuilt native Studio and SVG renderer. It needs no admin credentials or account. Blender and Kokoro are optional. [Download and license details, repair, uninstall](install/README.md)
 
 [Platform verification](docs/PLATFORMS.md) records the separate Ubuntu WSL2 trial.
+
+The final RC4 Windows archive passed a fresh installation and first film in 173.613 seconds, including local ZIP acquisition and pinned provider downloads. [Exact release and test scope](docs/RC4_RELEASE.md)
 
 <p><img src="docs/media/studio.png" alt="StickLoom Studio with an illustrated scene preview and storyboard" width="940"></p>
 
@@ -46,10 +58,10 @@ The [Blender 4.5 LTS](https://www.blender.org/releases/4-5/) integration accepts
 
 ## Performance and hardware
 
-The Windows reference laptop has a 12-thread Ryzen 5 6600H, 16 GB RAM and a 4 GB RTX 3050 Ti. In the measured Oxide development build, the 399-frame Lantern film exported in 4.18 seconds, down from 28.42 seconds in RC3. A 600-frame narrated revision reused nine of ten scenes and preserved the decoded narration and captions. [Measured workloads and limits](docs/PERFORMANCE_OXIDE.md)
+Across three matched runs on a Windows laptop, the two-minute illustrated workload went from 237.106 to 29.532 seconds. The 399-frame Lantern example went from 28.416 to 4.180 seconds. The tested native executables ship in RC4. Native CPU SVG rasterization drove the gain. The standalone Blender timing stayed flat and exact RC4 Studio startup was slower than RC3. [Measured workloads and limits](docs/PERFORMANCE_OXIDE.md)
 
 ## Project and contributors
 
-StickLoom is maintained by StickLoom contributors. The Python CLI validates local project data. The managed Windows Studio uses Laravel Rust on loopback. Native SVG rendering handles eligible complex projects, FFmpeg encodes their output, and Blender renders mechanical scenes. [Architecture](ARCHITECTURE.md)
+Created by David Gachuki and maintained by StickLoom contributors. The Python CLI validates and evaluates local project data. The managed Windows Studio uses Laravel Rust on loopback. CPU Rust/resvg rasterizes eligible SVG projects, FFmpeg encodes their output, and Blender renders mechanical scenes. [Architecture](ARCHITECTURE.md)
 
 See [Contributing](CONTRIBUTING.md), the [roadmap and starter issues](docs/ROADMAP.md), and the [early-access tester guide](docs/EXTERNAL_TESTER.md). Core code and examples are Apache-2.0. The Blender integration is GPL-3.0-or-later. [Licenses](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

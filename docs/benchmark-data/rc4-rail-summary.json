@@ -1,0 +1,51 @@
+{
+  "StickLoom": {
+    "median_seconds": 3.1877217999990535,
+    "min_seconds": 3.138776499999949,
+    "max_seconds": 3.5952746999992087,
+    "sample_sd_seconds": 0.25062775029018064,
+    "median_native_stages": {
+      "encode_seconds": 2.025197200000548,
+      "setup_and_lookup_seconds": 0.0018021000014414312,
+      "verify_seconds": 0.38380250000045635,
+      "compose_seconds": 0.18084129999988363,
+      "schedule_and_narration_seconds": 8.400000297115184e-06
+    }
+  },
+  "HyperFrames": {
+    "median_seconds": 21.39067150000119,
+    "min_seconds": 21.30108950000067,
+    "max_seconds": 25.036113199999818,
+    "sample_sd_seconds": 2.131027614492137,
+    "median_native_stages": {
+      "file_server_seconds": 0.008,
+      "capture_disk_seconds": 16.531,
+      "encode_seconds": 0.062,
+      "browser_probe_seconds": 0.003,
+      "assemble_seconds": 0.08,
+      "video_extract_seconds": 0.001,
+      "compile_seconds": 0.033,
+      "audio_process_seconds": 0.006
+    }
+  },
+  "Explainroo": {
+    "median_seconds": 4.458586099999593,
+    "min_seconds": 4.367668499999127,
+    "max_seconds": 4.851449099998717,
+    "sample_sd_seconds": 0.25711573778298136,
+    "median_native_stages": {
+      "browser_ready_seconds": 1.347,
+      "render_frames_seconds": 2.501
+    }
+  },
+  "Motion Canvas": {
+    "median_seconds": 6.449666399999842,
+    "min_seconds": 6.219385299998976,
+    "max_seconds": 9.795639799998753,
+    "sample_sd_seconds": 2.001589519493884,
+    "median_native_stages": {
+      "startup_seconds": 1.6711919,
+      "render_and_export_seconds": 4.2585344
+    }
+  }
+}
