@@ -8,13 +8,27 @@ use crate::media;
 use crate::worker::{Reply, Request as WorkerRequest, Worker};
 
 pub fn routes(route: &mut Router) {
+    route.get("/api/authoring-contract", authoring_contract);
+    route.get("/api/new-project", new_project);
     route.get("/api/examples", examples);
     route.get("/api/examples/{example}", example);
     route.get("/api/capabilities", capabilities);
+    route.get("/api/library", library);
+    route.post("/api/library", library_change);
+    route.get("/api/library/thumbnails/{id}", thumbnail);
+    route.get("/api/history", history);
     route.post("/api/{action}", project);
     route.get("/api/jobs/{id}", status);
     route.get("/api/jobs/{id}/{action}", artifact);
     route.post("/api/jobs/{id}/{action}", change_job);
+}
+
+async fn authoring_contract(worker: Inject<Worker>) -> Response {
+    request(&worker, "authoring-contract", None, None).await
+}
+
+async fn new_project(worker: Inject<Worker>) -> Response {
+    request(&worker, "new-project", None, None).await
 }
 
 async fn examples(worker: Inject<Worker>) -> Response {
@@ -27,6 +41,28 @@ async fn example(worker: Inject<Worker>, Params(key): Params<String>) -> Respons
 
 async fn capabilities(worker: Inject<Worker>) -> Response {
     request(&worker, "capabilities", None, None).await
+}
+
+async fn library(worker: Inject<Worker>) -> Response {
+    request(&worker, "library", None, None).await
+}
+
+async fn history(worker: Inject<Worker>) -> Response {
+    request(&worker, "history", None, None).await
+}
+
+async fn thumbnail(worker: Inject<Worker>, Params(key): Params<String>) -> Response {
+    if !valid_job(&key) {
+        return json_error(404, "Studio could not find that item.");
+    }
+    request(&worker, "thumbnail", Some(key), None).await
+}
+
+async fn library_change(worker: Inject<Worker>, payload: Bytes) -> Response {
+    let Ok(text) = String::from_utf8(payload.to_vec()) else {
+        return json_error(422, "Choose a UTF-8 project.");
+    };
+    request(&worker, "library-change", None, Some(text)).await
 }
 
 async fn project(
@@ -83,6 +119,8 @@ async fn artifact(
     let action = match name.as_str() {
         "video" => "video",
         "captions" => "captions",
+        "poster" => "poster",
+        "project" => return self::request(&worker, "project", Some(key), None).await,
         _ => return json_error(404, "Studio could not find that item."),
     };
     match worker
@@ -104,7 +142,11 @@ async fn artifact(
                 &worker.workspace,
                 &key,
                 path,
-                action == "captions",
+                match action {
+                    "captions" => "text/vtt",
+                    "poster" => "image/png",
+                    _ => "video/mp4",
+                },
                 request.header("range"),
             )
             .await

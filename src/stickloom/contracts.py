@@ -62,6 +62,31 @@ class FullCanvasStory(StoryMetadata):
         return self
 
 
+
+def validation_help(path, code, detail):
+    field = path[-1] if path else ""
+    if field == "assets":
+        return "Inline the artwork as supported SVG or 3D geometry. Keep the original assets available during repair."
+    if field == "line" and code == "string_too_long":
+        return "Rewrite this line to fit 155 characters while preserving its meaning."
+    if field == "svg" and code == "missing":
+        return "Supply a complete inline SVG for this scene. If artwork is under orientation keys, use full_canvas in every scene."
+    if detail.startswith("Value error, Unsupported animation property"):
+        return "Replace the effect with supported motion that serves the same purpose."
+    return "Correct this part of the project using the matching authoring contract."
+
+
+class ProjectValidationError(ValueError):
+    def __init__(self, errors):
+        self.issues = []
+        for item in errors[:40]:
+            path = list(item["loc"])
+            self.issues.append({"path": path, "code": item["type"], "message": item["msg"],
+                                "help": validation_help(path, item["type"], item["msg"])})
+        super().__init__("\n".join(".".join(map(str, issue["path"])) + " — " + issue["message"]
+                                   for issue in self.issues[:4]))
+
+
 def unique_members(pairs):
     result = {}
     for key, value in pairs:
@@ -84,12 +109,12 @@ def load_story(path, orientation):
     try:
         story = validator.model_validate(doc)
     except ValidationError as error:
-        issues = (".".join(map(str, item["loc"])) + " — " + item["msg"]
-                  for item in error.errors(include_url=False, include_context=False, include_input=False)[:4])
-        raise ValueError("\n".join(issues)) from None
+        raise ProjectValidationError(
+            error.errors(include_url=False, include_context=False, include_input=False)
+        ) from None
     if not 12 <= sum(len(scene.line.split()) for scene in story.scenes) <= 220:
         raise ValueError("Use 12–220 spoken words across the complete story.")
-    if isinstance(story, FullCanvasStory) and orientation not in story.scenes[0].artwork:
+    if orientation is not None and isinstance(story, FullCanvasStory) and orientation not in story.scenes[0].artwork:
         raise ValueError(f"This story has no authored {orientation} artwork.")
     if sum(scene.duration_frames or 0 for scene in story.scenes) > MAX_STORY_FRAMES:
         raise ValueError("Keep the authored scene durations within two minutes.")

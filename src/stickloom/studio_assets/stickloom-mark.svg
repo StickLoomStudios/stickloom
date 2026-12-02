@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+<title>StickLoom</title>
+<desc>Editable geometry derived pixel-for-pixel from the founder-selected Chrome favicon.</desc>
+
+<path id="loom-shape" fill="#d5ef68" d="M40 41h78v21H60v21h65v57H47v-21h57v-15H40z"/>
+<rect id="orange-square" x="126" y="41" width="17" height="18" fill="#ef6338"/>
+</svg>

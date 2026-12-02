@@ -1,8 +1,8 @@
 # Publication readiness
 
-The final RC4 Windows archive verification, checksums and current platform scope are documented in [RC4 release evidence](RC4_RELEASE.md). The exact archive reached its verified first film in 173.613 seconds from local ZIP acquisition, including pinned provider downloads.
+StickLoom 0.1.0rc4 is the local Windows candidate for founder review.
 
-The earlier RC4 lifecycle archive passed clean guided setup, optional Blender and Puck dependency setup, native Studio preview, a 399-frame native SVG export, repair and uninstall. That earlier package reached its first film in 148.625 seconds. Its tested runtime files matched those of the final RC4 archive. All 30 Python tests and all 21 original Windows browser checks passed. A 66-run experiment measured RC3 and Oxide dev5 on AC. [Qualification history](RELEASE_QUALIFICATION.md) · [Oxide measurements](PERFORMANCE_OXIDE.md) · [Native build](../native/README.md)
+The exact first RC4 archive passed clean guided setup, optional Blender and Puck dependency setup, native Studio preview, a 399-frame native SVG export, repair and uninstall. The first verified film took 148.625 seconds in one network-dependent run. All 30 Python tests and all 21 original Windows browser checks passed. A reproducible 66-run experiment measured the previous RC3 build and the integrated Oxide development build on AC. Performance claims identify the measured build and workload. [RC4 qualification](RELEASE_QUALIFICATION.md) · [Oxide measurements](PERFORMANCE_OXIDE.md) · [Native build](../native/README.md)
 
 ## Earlier RC3 verification
 

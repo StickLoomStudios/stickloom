@@ -1,6 +1,8 @@
 # Early-access tester guide
 
-Use a clean x64 Windows environment and the provided `stickloom-0.1.0rc4-windows-x64.zip`. Record Windows build, processor, RAM, GPU and whether Python, FFmpeg and Blender were already present. Start the clock before copying or downloading the package. Verify the ZIP digest supplied with your invitation.
+Try the candidate's **Create with AI** workflow after opening Studio. Describe a small illustrated idea, copy the prompt, import the returned JSON, and inspect its preview. Request a revision and import it as a new file. Finish by rendering, playing and exporting an MP4 and saving the editable project. Record any command you had to type.
+
+Use a clean x64 Windows environment and the provided `stickloom-0.1.0rc5-windows-x64.zip`. Record Windows build, processor, RAM, GPU and whether Python, FFmpeg and Blender were already present. Start the clock before copying or downloading the package. Verify the ZIP digest supplied with your invitation.
 
 1. Extract the bundle and open `Start-StickLoom.cmd`. Read the component list and approve the offered setup when ready. Record the package transfer and install times separately.
 2. Open Studio. Search the examples for a mechanical animation, then open the illustrated film and use the storyboard keys. Render at 360p and export the MP4 and captions. Record the time to your first playable movie.

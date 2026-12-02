@@ -2,19 +2,19 @@
 param(
     [ValidateSet('Studio','Setup','Doctor','FirstFilm','Repair','Uninstall')]
     [string]$Action = 'Studio',
-    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'StickLoomOxide'),
+    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'StickLoomRC5BrandCandidate'),
     [switch]$WithBlender,
     [switch]$WithKokoro,
     [switch]$AcceptDownloads,
     [switch]$NoBrowser,
-    [ValidateRange(0,65535)][int]$Port = 8779
+    [ValidateRange(0,65535)][int]$Port = 8836
 )
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1')
 Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Archive\Microsoft.PowerShell.Archive.psd1')
-$scheme = 'StickLoom Early Access portable runtime v1'
+$scheme = 'StickLoom RC5 brand candidate portable runtime v1'
 $bundle = (Split-Path -Parent $PSScriptRoot)
 $root = [IO.Path]::GetFullPath($InstallDir)
 $owner = Join-Path $root '.stickloom-owner'
@@ -63,25 +63,47 @@ function Get-BundleFile([string]$Relative, [switch]$WithHash) {
     if ($WithHash) { return [pscustomobject]@{ Path=$path; Hash=$line[0].Matches[0].Groups[1].Value } }
     return $path
 }
+
+function Invoke-ArchiveTransfer($Curl, [string[]]$Arguments, [string[]]$Resume, $Partial, $Url) {
+    & $Curl @Arguments @Resume --output $Partial $Url
+    return $LASTEXITCODE
+}
 function Get-Archive($Asset) {
     $path = Join-Path $downloads $Asset.file
+    $part = "$path.$($Asset.sha256).part"
     Assert-OrdinaryPath $path
+    Assert-OrdinaryPath $part
     if (Test-Digest $path $Asset.sha256) { return $path }
-    Write-Host "Downloading $($Asset.label)..."
-    $part = $path + '.' + [guid]::NewGuid().ToString('N') + '.part'
-    try {
-        $curl = Join-Path $env:SystemRoot 'System32\curl.exe'
-        Invoke-Checked $curl @('--proto','=https','--proto-redir','=https','--fail','--location',
-            '--silent','--show-error','--connect-timeout','15','--speed-limit','16384',
-            '--speed-time','25','--retry','2','--retry-max-time','400','--max-time','360',
-            '--output',$part,$Asset.url)
-        if ((Get-Item -LiteralPath $part).Length -ne $Asset.bytes -or -not (Test-Digest $part $Asset.sha256)) {
-            throw "Download verification failed for $($Asset.file)."
+
+    $curl = Join-Path $env:SystemRoot 'System32\curl.exe'
+    $arguments = @('-q','--proto','=https','--proto-redir','=https','--fail','--location',
+        '--progress-bar','--show-error','--connect-timeout','15','--speed-limit','1024',
+        '--speed-time','45','--max-time','180')
+    for ($attempt = 1; $attempt -le 4; $attempt++) {
+        $bytes = 0
+        if (Test-Path -LiteralPath $part -PathType Leaf) {
+            $bytes = (Get-Item -LiteralPath $part).Length
         }
-        Move-Item -LiteralPath $part -Destination $path -Force
-    } finally {
-        if (Test-Path -LiteralPath $part) { Remove-Item -LiteralPath $part -Force }
+        if ($bytes -ge $Asset.bytes) { break }
+        Write-Host ('Downloading {0}, attempt {1} of 4 ({2:N1} of {3:N1} MiB saved)' -f
+            $Asset.label, $attempt, ($bytes / 1MB), ($Asset.bytes / 1MB))
+        $resume = @()
+        if ($bytes -gt 0) { $resume = @('--continue-at','-') }
+        $transfer = Invoke-ArchiveTransfer $curl $arguments $resume $part $Asset.url
+        if ($transfer -eq 0) { break }
+        if ($bytes -gt 0 -and $transfer -eq 33) {
+            Write-Host 'The provider does not support resuming this request. Starting this download again.'
+            Remove-Item -LiteralPath $part -Force
+        }
     }
+    if (-not (Test-Path -LiteralPath $part -PathType Leaf) -or (Get-Item -LiteralPath $part).Length -lt $Asset.bytes) {
+        throw "Download incomplete for $($Asset.label). Open Start-StickLoom again to retry. Partial downloads are kept in $downloads."
+    }
+    if ((Get-Item -LiteralPath $part).Length -ne $Asset.bytes -or -not (Test-Digest $part $Asset.sha256)) {
+        Remove-Item -LiteralPath $part -Force
+        throw "Download verification failed for $($Asset.label). Open Start-StickLoom again to download a fresh copy."
+    }
+    Move-Item -LiteralPath $part -Destination $path -Force
     return $path
 }
 function Get-ExternalPair {
@@ -220,7 +242,7 @@ try {
             }
             Write-Host 'Installing locked Python dependencies...'
             $pip = @('-I','-m','pip','--isolated','--disable-pip-version-check','install',
-                '--quiet','--no-warn-script-location')
+                '--no-warn-script-location','--timeout','20','--retries','4','--resume-retries','5')
             Invoke-Checked $stagePython ($pip + @('--index-url','https://pypi.org/simple','--only-binary=:all:','--require-hashes','-r',$requirements))
             Invoke-Checked $stagePython ($pip + @('--no-deps','--no-index',$wheelPath))
             Invoke-Checked $stagePython @('-I','-m','stickloom.cli','doctor')

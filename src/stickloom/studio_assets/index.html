@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111816">
 <title>StickLoom Studio</title>
+<link rel="icon" type="image/x-icon" href="/brand-v1/stickloom.ico">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/brand-v1/stickloom.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand-v1/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/brand-v1/favicon-16.png">
+<link rel="apple-touch-icon" href="/brand-v1/apple-touch-icon.png">
 <link rel="stylesheet" href="/studio.css">
 <script type="module" src="/studio.mjs"></script>
 </head>
@@ -12,41 +17,247 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="bar">
-    <button class="brand" id="browse" aria-label="StickLoom Studio home"><span class="mark" aria-hidden="true">S</span> <span>StickLoom<span class="studio-word">Studio</span></span></button>
+    <button class="brand" id="browse" aria-label="StickLoom Studio home"><img class="mark" src="/brand-v1/mark.svg" width="34" height="34" alt=""> <span>StickLoom<span class="studio-word">Studio</span></span></button>
+    <nav id="studio-nav" class="studio-nav" aria-label="Studio navigation">
+      <a href="#home" data-page="home" aria-current="page">Home</a>
+      <a href="#my-projects" id="nav-projects" data-page="my-projects">My Projects</a>
+      <a href="#examples" id="nav-examples" data-page="examples">Examples</a>
+      <a href="#settings" id="nav-settings" data-page="settings">Settings</a>
+    </nav>
     <div class="bar-actions">
-      <button id="import" class="quiet">Import JSON</button>
+      <button id="import" class="quiet">Import Project</button>
       <input id="file" type="file" accept=".json,application/json" hidden>
       <button id="new" class="primary"><span aria-hidden="true">＋</span> New project</button>
     </div>
   </div>
 </header>
 <main id="main" tabindex="-1">
-  <p id="error" class="error" role="alert" hidden></p>
+  <div id="error-panel" class="error" hidden>
+    <p id="error" role="alert"></p>
+    <button class="quiet" id="repair" hidden>Copy AI repair prompt</button>
+  </div>
+  <button id="return-to-render" class="quiet return-to-render" hidden>Return to current render</button>
   <p id="loading" class="notice" role="status" hidden>Opening project…</p>
-  <section id="home" aria-label="Example projects">
+  <section id="home" aria-labelledby="home-title">
     <div class="hero">
-      <img src="/lantern-hero.webp" alt="" class="hero-shot" width="1280" height="720">
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-crop">
+          <img src="/lantern-hero.webp" alt="" class="hero-shot" width="1280" height="720">
+        </div>
+      </div>
       <div class="hero-content">
-        <h1>Make motion<br>with StickLoom.</h1>
-        <p>Open an editable example to explore a storyboard, add local narration and render your first film.</p>
-        <button id="featured" class="primary">Open Lantern current <span aria-hidden="true">→</span></button>
+        <h1 id="home-title" tabindex="-1">Make motion<br>with StickLoom.</h1>
+        <p>Turn an idea into an editable animation, or open a working example to explore Studio.</p>
+        <div class="actions"><button id="start-ai" class="primary">Create with AI</button>
+        <button id="featured" class="quiet">Open Lantern current <span aria-hidden="true">→</span></button></div>
       </div>
     </div>
-    <div class="gallery-head">
-      <div><h2>Explore examples</h2><p>Start with illustrated stories, diagrams or mechanical motion.</p></div>
-      <label class="search"><span class="sr-only">Find examples</span><input id="search" type="search" placeholder="Find an example"></label>
+    <div id="home-import" class="import-slot">
+      <section class="import-zone" id="project-importer" aria-label="Import a project">
+        <svg class="import-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>
+        <div class="import-copy">
+          <p>Drop your project here or <button id="browse-files" type="button" class="text-button">browse files</button>.</p>
+          <p id="import-note" class="muted">JSON files stay on this device.</p>
+        </div>
+        <button id="paste-project" type="button" class="quiet">Paste JSON</button>
+      </section>
     </div>
-    <div id="recent" class="recent" hidden><button id="continue" class="quiet"></button></div>
-    <nav id="gallery" aria-label="Example gallery"></nav>
-    <p id="no-results" class="notice" role="status" hidden>No examples match. Try “story”, “3D” or “motion”.</p>
+    <section id="continue-creating" class="continue-creating" aria-labelledby="continue-title" hidden>
+      <div class="section-head">
+        <h2 id="continue-title">Continue Creating</h2>
+        <button id="view-my-projects" class="quiet">View My Projects</button>
+      </div>
+      <ul id="continue-projects" class="continue-projects"></ul>
+    </section>
+    <details id="home-examples" class="home-examples" open>
+      <summary>Explore examples</summary>
+      <div class="gallery-head">
+        <p>Start with illustrated stories, diagrams or mechanical motion.</p>
+        <button id="view-examples" class="quiet">Browse all examples</button>
+      </div>
+      <div id="home-gallery" class="example-gallery" aria-label="Bundled example gallery"></div>
+    </details>
   </section>
+
+  <section id="my-projects" aria-labelledby="library-title" hidden>
+    <header class="workspace-head">
+      <div><h1 id="library-title" tabindex="-1">My Projects</h1><p>Your projects and renders are stored locally.</p></div>
+      <button id="quick-blank" class="primary">New blank project</button>
+    </header>
+    <div id="library-import" class="import-slot"></div>
+    <section class="home-section" aria-labelledby="projects-title">
+      <div class="section-head"><h2 id="projects-title">Your Projects</h2></div>
+      <p id="empty-projects" class="workspace-empty" role="status">Opening your project library…</p>
+      <ul id="user-projects" class="project-cards"></ul>
+    </section>
+    <section class="home-section" aria-labelledby="history-title">
+      <div class="section-head"><h2 id="history-title">Render history</h2></div>
+      <p id="empty-history" class="workspace-empty" role="status">Your completed renders will appear here.</p>
+      <ul id="render-history" class="history-list"></ul>
+      <button id="older-renders" class="quiet" hidden>Show older renders</button>
+    </section>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title" hidden>
+    <header class="workspace-head">
+      <div><h1 id="examples-title" tabindex="-1">Examples</h1><p>Open a bundled project to explore Studio, or duplicate it to make it yours.</p></div>
+    </header>
+    <div id="examples-import" class="import-slot" hidden></div>
+    <div class="gallery-head">
+      <label class="search"><span class="sr-only">Find examples</span><input id="search" type="search" placeholder="Find an example"></label>
+      <button id="hide-all-examples" class="quiet">Hide all examples</button>
+    </div>
+    <div id="gallery" class="example-gallery" aria-label="Example gallery"></div>
+    <p id="no-results" class="workspace-empty" role="status" hidden>No examples match. Try “story”, “3D” or “motion”.</p>
+    <div id="no-examples" class="workspace-empty" hidden>
+      <p>Bundled examples are hidden.</p>
+      <button id="example-settings" class="quiet">Open Settings</button>
+    </div>
+  </section>
+
+  <section id="settings" aria-labelledby="settings-title" hidden>
+    <header class="workspace-head"><div><h1 id="settings-title" tabindex="-1">Settings</h1></div></header>
+    <div id="settings-import" class="import-slot" hidden></div>
+    <section class="panel example-settings" aria-labelledby="example-preferences-title">
+      <h2 id="example-preferences-title">Bundled examples</h2>
+      <label class="check"><input id="show-examples" type="checkbox"> Show bundled examples</label>
+      <label class="check"><input id="expand-home-examples" type="checkbox"> Expand the gallery on Home</label>
+      <div id="hidden-examples"></div>
+      <button id="restore-examples" class="quiet">Restore all examples</button>
+    </section>
+  </section>
+
+  <section id="creation" class="creation" aria-labelledby="creation-title" hidden>
+    <div class="creation-intro">
+      <h1 id="creation-title" tabindex="-1">New project</h1>
+      <p>Describe an idea, start from a blank canvas, or open a project.</p>
+    </div>
+    <div class="creation-layout">
+      <div class="panel ai-card" id="creation-prompt">
+        <h2>Create with AI</h2>
+        <p>Describe your idea and copy a prompt for your AI.</p>
+        <label for="idea">What would you like to animate? <span>Optional</span></label>
+        <textarea id="idea" rows="4" maxlength="4000" placeholder="A tiny robot learns to draw a perfect circle."></textarea>
+        <details class="creative-settings">
+          <summary>Customize the film</summary>
+          <div class="settings-grid">
+            <label>Project format
+              <select id="authoring-engine"><option value="2d">2D illustration and SVG</option><option value="3d">Mechanical 3D</option><option value="montage">Ordered 2D and 3D montage</option></select>
+            </label>
+            <label>Genre<select id="genre">
+              <option value="auto">AI decides</option><option>Educational explainer</option><option>Everyday technology</option>
+              <option>Mechanical engineering</option><option>Industrial product demonstration</option><option>Scientific explanation</option>
+              <option>Narrative short film</option><option>Cinematic illustrated story</option><option>Motion graphics</option>
+              <option>Animated diagram</option><option>Data visualization</option><option>Social media video</option><option>Longer educational film</option>
+            </select></label>
+            <label>Visual style<input id="style" maxlength="120" placeholder="Creative freedom"></label>
+            <label>Target audience<input id="audience" maxlength="120" placeholder="AI decides"></label>
+            <label>Duration<input id="duration" maxlength="60" placeholder="AI decides"></label>
+            <label>Orientation<select id="brief-orientation">
+              <option value="auto">AI decides</option><option>Landscape</option><option>Portrait</option><option>Both</option>
+            </select></label>
+            <label>Narration<select id="brief-narration"><option value="auto">AI decides</option><option>Silent with captions</option><option>Narrated if supported</option></select></label>
+            <label>Language<input id="language" maxlength="80" placeholder="AI decides"></label>
+            <label>Technical detail<select id="detail"><option value="auto">AI decides</option><option>Beginner-friendly</option><option>Intermediate</option><option>Detailed</option></select></label>
+          </div>
+          <p id="format-note" class="muted" role="status"></p>
+        </details>
+        <div class="creation-actions">
+          <button id="copy-creation" class="primary">Copy AI Prompt</button>
+          <button id="copy-deepseek" class="quiet">Copy DeepSeek Prompt</button>
+          <button id="copy-coding-agent" class="quiet">Copy Coding Agent Prompt</button>
+          <button id="download-kit" class="quiet">Download authoring kit</button>
+        </div>
+        <p id="creation-status" class="muted" role="status"></p>
+        <details class="workflow-help"><summary>How this works</summary>
+          <ol><li>Copy the prompt and paste it into the AI you use.</li><li>Paste the complete JSON it returns or drop the downloaded project into Studio.</li></ol>
+          <button id="creation-example" class="quiet">View a working example</button>
+        </details>
+      </div>
+      <aside class="creation-paths" aria-label="Import a project or start elsewhere">
+        <section id="creation-return" class="panel return-panel" aria-labelledby="creation-return-title">
+          <h2 id="creation-return-title" tabindex="-1">Bring your AI-generated project back here.</h2>
+          <div id="creation-import" class="import-slot"></div>
+        </section>
+        <button id="creation-blank" class="panel path-button"><strong>Start from a blank project</strong><span>Open an empty editable canvas.</span></button>
+        <button id="creation-gallery" class="panel path-button"><strong>Start from an example</strong><span>Browse working animation projects.</span></button>
+      </aside>
+    </div>
+  </section>
+  <dialog id="library-action" class="panel workspace-dialog" aria-labelledby="library-action-title">
+    <form id="library-action-form">
+      <h2 id="library-action-title"></h2>
+      <p id="library-action-description"></p>
+      <label id="library-name-label" for="library-name">Project title</label>
+      <input id="library-name" maxlength="140">
+      <div class="actions">
+        <button id="library-action-cancel" type="button" class="quiet">Cancel</button>
+        <button id="library-action-submit" type="submit" class="primary"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="history-player" class="panel workspace-dialog history-player" aria-labelledby="history-player-title">
+    <form method="dialog" class="dialog-header"><button class="quiet">Close</button></form>
+    <h2 id="history-player-title"></h2>
+    <video id="history-video" controls playsinline preload="metadata"></video>
+    <p id="history-media-error" class="notice" role="status" hidden>This video is no longer available at its original location.</p>
+  </dialog>
+  <dialog id="output-location" class="panel workspace-dialog" aria-labelledby="output-title">
+    <form method="dialog" class="dialog-header"><button class="quiet">Close</button></form>
+    <h2 id="output-title">Output location</h2>
+    <label for="output-path">Local video file</label>
+    <input id="output-path" readonly>
+    <button id="copy-output-path" class="quiet">Copy path</button>
+    <p id="output-status" role="status"></p>
+  </dialog>
+  <dialog id="paste-dialog" class="panel paste-dialog" aria-labelledby="paste-title">
+    <form id="paste-form">
+      <h2 id="paste-title">Paste JSON</h2>
+      <label for="pasted-json">Paste raw JSON or a Markdown code block from your AI.</label>
+      <textarea id="pasted-json" rows="9" spellcheck="false" required autofocus></textarea>
+      <div class="actions">
+        <button id="paste-cancel" type="button" class="quiet">Cancel</button>
+        <button type="submit" class="primary">Validate and open</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="ai-edit" aria-labelledby="ai-edit-title" class="panel ai-edit">
+    <form method="dialog" class="dialog-header"><button class="quiet" aria-label="Close AI workspace">Close</button></form>
+    <h2 id="ai-edit-title">Work with AI</h2>
+    <p id="ai-edit-summary" class="muted"></p>
+    <ul id="ai-diagnostics" class="diagnostics" hidden></ul>
+    <label id="revision-field" for="revision">What should change?</label>
+    <textarea id="revision" rows="3" maxlength="4000" placeholder="Give the opening scene more time to breathe."></textarea>
+    <label class="edit-label">Prompt for <select id="edit-mode"><option value="chat">Chat AI</option><option value="agent">Local coding agent</option></select></label>
+    <label class="check"><input id="include-source" type="checkbox"> Include the project JSON in the copied prompt</label>
+    <p class="muted">Only include source you are comfortable sharing with your AI. The original file stays in place.</p>
+    <div class="creation-actions">
+      <button id="copy-edit" class="primary">Copy AI prompt</button>
+      <button id="reimport" class="quiet">Import updated project</button>
+    </div>
+    <p id="edit-status" class="muted" role="status"></p>
+  </dialog>
   <section id="project" aria-label="Open project" hidden>
     <header class="project-head">
       <div><div id="kind" class="kind"></div><h1 id="title" tabindex="-1">Open a project</h1></div>
-      <button id="download-project" class="quiet" disabled>Save project JSON</button>
+      <div class="actions">
+        <button id="revise" class="primary">Revise with AI</button>
+        <button id="rename" class="quiet">Rename</button>
+        <button id="restore-previous" class="quiet" hidden>Restore previous version</button>
+        <button id="add-project-copy" class="quiet" hidden>Save to Your Projects</button>
+        <button id="download-project" class="quiet" disabled>Save project JSON</button>
+      </div>
     </header>
+    <form id="rename-form" class="panel rename-form" hidden>
+      <label for="project-name">Project title</label>
+      <input id="project-name" maxlength="140" required>
+      <button class="primary">Update title</button>
+      <button id="cancel-rename" type="button" class="quiet">Cancel</button>
+    </form>
+    <div id="workspace-import" class="import-slot">
+      <label id="new-import-option" class="check" hidden><input id="import-as-new" type="checkbox"> Import as a separate project</label>
+    </div>
     <div class="project-layout">
-      <div class="editor-column">
         <section class="panel viewer" aria-label="Film preview">
           <div class="viewer-head"><h2>Preview</h2><div class="tabs" aria-label="Preview mode">
             <button id="scene-view" aria-pressed="true">Scene</button>
@@ -63,16 +274,6 @@
             <button id="next-scene" class="icon" aria-label="Next scene">›</button>
           </div>
         </section>
-        <section class="panel board">
-          <div class="section-head"><h2>Storyboard</h2><p id="scene-count"></p></div>
-          <div id="scenes" class="scenes" aria-label="Scenes"></div>
-        </section>
-        <details class="panel editor">
-          <summary>Project JSON</summary>
-          <label for="source">Editable project document</label><textarea id="source" spellcheck="false"></textarea>
-          <button id="use">Apply changes</button>
-        </details>
-      </div>
       <aside class="panel render" aria-labelledby="render-heading">
         <div class="section-head"><h2 id="render-heading">Render settings</h2></div>
         <div id="svg-settings" class="settings">
@@ -97,6 +298,15 @@
           </div>
         </div>
       </aside>
+        <section class="panel board">
+          <div class="section-head"><h2>Storyboard</h2><p id="scene-count"></p></div>
+          <div id="scenes" class="scenes" aria-label="Scenes"></div>
+        </section>
+        <details class="panel editor">
+          <summary>Project JSON</summary>
+          <label for="source">Editable project document</label><textarea id="source" spellcheck="false"></textarea>
+          <button id="use">Apply changes</button>
+        </details>
     </div>
   </section>
 </main>

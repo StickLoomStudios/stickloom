@@ -79,6 +79,7 @@ def main():
     commands.add_parser("3d", help="Render a data-only Blender production")
     commands.add_parser("doctor", help="Check locally installed rendering tools")
     commands.add_parser("schema", help="Print the 2D project JSON Schema")
+    commands.add_parser("authoring-contract", help="Print the versioned Studio authoring contract")
     studio = commands.add_parser("studio", help="Start the local visual studio")
     studio.add_argument("--workspace", type=Path, default=Path.home() / ".stickloom" / "studio")
     studio.add_argument("--port", type=int, default=8779)
@@ -134,6 +135,10 @@ def main():
             return 0
         if args.command == "doctor":
             return doctor()
+        if args.command == "authoring-contract":
+            from .authoring import contract
+            print(json.dumps(contract(), indent=2, ensure_ascii=False))
+            return 0
         if args.command == "schema":
             from .contracts import schema
             print(json.dumps(schema(), indent=2))

@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Watch Save Me a Seat and make an editable animated film locally with StickLoom.">
   <title>StickLoom — Ideas into motion</title>
+  <link rel="icon" href="brand/stickloom.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top wrap">
-    <a class="brand" href="#main"><span aria-hidden="true">S</span> StickLoom</a>
+    <a class="brand" href="#main"><img src="brand/stickloom.svg" alt="" width="32" height="32"> StickLoom</a>
     <nav aria-label="Get started">
       <a href="#create">Create with AI</a>
       <a href="#studio">Studio</a>
@@ -37,21 +38,22 @@
     </section>
     <section class="entry wrap" id="create" aria-labelledby="create-title">
       <div>
-        <h2 id="create-title">Create with an AI agent</h2>
-        <p>Give a coding agent with shell and file access your copy of the StickLoom repository and this instruction.</p>
-        <p><a href="source/docs/AGENT_QUICK_START.md">Read the agent quick start</a></p>
+        <h2 id="create-title">Create with AI in Studio</h2>
+        <p>Open Studio, choose Create with AI, and describe the animation you want to make. Copy a prompt for a chat AI or local coding agent.</p>
+        <p><a href="source/docs/AUTHORING_CONTRACT.md">See the supported authoring formats</a></p>
       </div>
-      <div class="prompt">
-        <label for="request">Copy this prompt</label>
-        <textarea id="request" rows="5" readonly>Read the StickLoom repository at [link or folder]. Follow its public agent instructions and ask before installing anything. Create an original 20-second film about how a mechanical watch works. Deliver the finished MP4 and editable project.</textarea>
-        <div class="actions"><button type="button" id="copy">Copy prompt</button><span id="copy-status" role="status"></span></div>
-      </div>
+      <ol class="prompt">
+        <li>Copy your creation prompt from Studio.</li>
+        <li>Save the editable JSON returned by your AI.</li>
+        <li>Import the JSON, review the preview and request any revisions.</li>
+        <li>Render and save the MP4 and editable project.</li>
+      </ol>
     </section>
     <section class="entry wrap" id="studio" aria-labelledby="studio-title">
       <div>
         <h2 id="studio-title">Download StickLoom Studio</h2>
         <p>Use the guided installer for Windows x64 to open the local visual Studio, explore examples and render your own MP4.</p>
-        <p class="actions"><a class="button" href="downloads/stickloom-0.1.0rc3-windows-x64.zip" download>Download for Windows</a>
+        <p class="actions"><a class="button" href="downloads/stickloom-0.1.0rc5-windows-x64.zip" download>Download for Windows</a>
         <a href="downloads/SHA256SUMS">Verify checksum</a></p>
       </div>
       <img class="studio-preview" src="media/studio.png" alt="Actual StickLoom Studio with the example project and storyboard">
@@ -68,7 +70,7 @@ stickloom validate lantern.json
 stickloom render lantern.json preview --resolution 360p</code></pre>
     </section>
   </main>
-  <footer class="wrap"><a class="brand" href="#main"><span aria-hidden="true">S</span> StickLoom</a><p>Local animation production</p></footer>
-  <script type="module" src="main.mjs"></script>
+  <footer class="wrap"><a class="brand" href="#main"><img src="brand/stickloom.svg" alt="" width="32" height="32"> StickLoom</a><p>Local animation production</p></footer>
+  <!-- The local Studio generates the versioned AI prompt. -->
 </body>
 </html>

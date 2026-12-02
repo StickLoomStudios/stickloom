@@ -36,7 +36,7 @@ pub fn configure(port: u16, worker: Option<Worker>) -> ApplicationBuilder {
         })
         .with_middleware(move |middleware, _| {
             middleware.prepend(loopback_only(authority));
-            middleware.append(LimitBody::bytes(2_100_000));
+            middleware.append(LimitBody::bytes(4_100_000));
         })
 }
 
@@ -59,15 +59,54 @@ fn routes(route: &mut Router) {
             include_bytes!("../../../src/stickloom/studio_assets/studio.mjs"),
         )
     });
+    route.get("/library.mjs", async || {
+        asset(
+            "text/javascript; charset=utf-8",
+            include_bytes!("../../../src/stickloom/studio_assets/library.mjs"),
+        )
+    });
+    route.get("/authoring.mjs", async || {
+        asset(
+            "text/javascript; charset=utf-8",
+            include_bytes!("../../../src/stickloom/studio_assets/authoring.mjs"),
+        )
+    });
+    route.get("/apple-icon.svg", async || {
+        asset(
+            "image/svg+xml",
+            include_bytes!("../../../src/stickloom/studio_assets/apple-icon.svg"),
+        )
+    });
     route.get("/lantern-hero.webp", async || {
         asset(
             "image/webp",
             include_bytes!("../../../src/stickloom/studio_assets/lantern-hero.webp"),
         )
     });
+    route.get("/brand-v1/{key}", brand_asset);
     route.get("/api/covers/{key}", cover);
     route.get("/health", health);
     route.post("/api/compatibility", compatibility);
+}
+
+async fn brand_asset(Params(key): Params<String>) -> Response {
+    macro_rules! branded {
+        ($media:literal, $file:literal) => {
+            asset(
+                $media,
+                include_bytes!(concat!("../../../src/stickloom/studio_assets/", $file)),
+            )
+        };
+    }
+    match key.as_str() {
+        "stickloom.svg" => branded!("image/svg+xml", "apple-icon.svg"),
+        "mark.svg" => branded!("image/svg+xml", "stickloom-mark.svg"),
+        "favicon-16.png" => branded!("image/png", "favicon-16.png"),
+        "favicon-32.png" => branded!("image/png", "favicon-32.png"),
+        "apple-touch-icon.png" => branded!("image/png", "apple-touch-icon.png"),
+        "stickloom.ico" => branded!("image/x-icon", "stickloom-brand.ico"),
+        _ => studio::json_error(404, "Studio could not find that asset."),
+    }
 }
 
 async fn cover(Params(key): Params<String>) -> Response {

@@ -1,5 +1,8 @@
 # Known limitations
 
+- Chat prompts include a schema and an editable example. AI output still needs Studio or CLI validation. The authoring workflows exchange portable local JSON with the AI the creator selects.
+- Certain historical project data needs manual reauthoring. Studio reports the incompatible fields and can copy a repair prompt. Original files are preserved.
+
 - Guided setup targets x64 Windows. An Ubuntu 24.04 WSL2 trial verified the wheel and 2D export with optional narration. macOS and Linux Blender rendering and desktop browser interaction remain outside the verified release scope. [Platform verification](PLATFORMS.md)
 - Studio edits project JSON and previews storyboard scenes. Direct object or keyframe editing and layered mixed compositions are outside its current UI.
 - Ordered SVG and Blender cuts use the CLI. Studio needs Blender and a rendered preview to show 3D projects.

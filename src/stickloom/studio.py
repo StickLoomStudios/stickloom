@@ -1,4 +1,5 @@
 """Loopback-only Studio routes, adapted from Factories' render workflow."""
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 import json
@@ -8,18 +9,30 @@ from queue import Queue
 import re
 import secrets
 import signal
+import sqlite3
 import subprocess
 import sys
 from tempfile import mkdtemp, NamedTemporaryFile, TemporaryDirectory
 from threading import Lock, Thread
 from urllib.parse import urlsplit
 
-from . import contracts, twod, voice
+from . import authoring, contracts, twod, voice
+from .project_library import LibraryConflict, WorkspaceLibrary, now
 
 STATIC = {"/": ("index.html", "text/html"), "/studio.css": ("studio.css", "text/css"),
-          "/studio.mjs": ("studio.mjs", "text/javascript"), "/lantern-hero.webp": ("lantern-hero.webp", "image/webp")}
+          "/studio.mjs": ("studio.mjs", "text/javascript"),
+          "/library.mjs": ("library.mjs", "text/javascript"),
+          "/authoring.mjs": ("authoring.mjs", "text/javascript"),
+          "/apple-icon.svg": ("apple-icon.svg", "image/svg+xml"),
+          "/brand-v1/stickloom.svg": ("apple-icon.svg", "image/svg+xml"),
+          "/brand-v1/mark.svg": ("stickloom-mark.svg", "image/svg+xml"),
+          "/brand-v1/favicon-16.png": ("favicon-16.png", "image/png"),
+          "/brand-v1/favicon-32.png": ("favicon-32.png", "image/png"),
+          "/brand-v1/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
+          "/brand-v1/stickloom.ico": ("stickloom-brand.ico", "image/x-icon"),
+          "/lantern-hero.webp": ("lantern-hero.webp", "image/webp")}
 JOB_ID = re.compile(r"[0-9a-f]{24}")
-MAX_REQUEST = 2_100_000
+MAX_REQUEST = 4_100_000
 EXAMPLE_DETAILS = {
     "lantern-current": ("2D", "Illustrated storytelling", "Follow a lantern through the moonlit estuary."),
     "the-last-ferry": ("2D", "Illustrated storytelling", "Follow a small ferry across the water before dawn."),
@@ -58,6 +71,8 @@ def read_project(path, orientation):
     if len(raw) > contracts.MAX_BYTES:
         raise ValueError("Choose a project up to 2 MB.")
     document = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=contracts.unique_members)
+    if isinstance(document, dict) and document.get("format") == "stickloom_montage_v1":
+        raise ValueError("An ordered montage uses separate project files and renders through the StickLoom CLI. Open an individual clip in Studio.")
     if isinstance(document, dict) and document.get("format") == "stickloom_3d_v1":
         try:
             from .threed.engine.contract import load_input
@@ -76,19 +91,27 @@ def storyboard(engine, document):
             for shot in composition["shots"]]
 
 
-def project_action(path, payload, jobs):
-    text = payload["document"]
+def inspect_document(text, orientation=None):
     if not isinstance(text, str) or len(text.encode("utf-8")) > contracts.MAX_BYTES:
         raise ValueError("Choose a UTF-8 project under 2 MB.")
+    with TemporaryDirectory(prefix="stickloom-studio-check-") as folder:
+        document = Path(folder) / "project.json"
+        document.write_text(text, encoding="utf-8", newline="\n")
+        return read_project(document, orientation)
+
+
+def project_action(path, payload, jobs):
+    text = payload["document"]
     orientation = payload.get("orientation", "horizontal")
     if orientation not in contracts.ORIENTATIONS:
         raise ValueError("Choose a supported orientation.")
-    with TemporaryDirectory(prefix="stickloom-studio-check-") as folder:
-        document = Path(folder) / "project.json"
-        document.write_text(text, encoding="utf-8")
-        engine, data = read_project(document, orientation)
+    engine, data = inspect_document(text, None if path == "/api/inspect" else orientation)
     if path == "/api/inspect":
-        controls = {"compositions": list(data["compositions"]), "profiles": list(data["profiles"])} if engine == "3d" else {}
+        if engine == "3d":
+            controls = {"compositions": list(data["compositions"]), "profiles": list(data["profiles"])}
+        else:
+            artwork = data["scenes"][0].get("artwork", contracts.ORIENTATIONS)
+            controls = {"orientations": [name for name in contracts.ORIENTATIONS if name in artwork]}
         return 200, "application/json", {"engine": engine, "title": data["title"],
                                           "scenes": storyboard(engine, data), **controls}
     if path == "/api/preview":
@@ -110,6 +133,9 @@ def project_action(path, payload, jobs):
             if not isinstance(requested, str) or requested not in data[name + "s"]:
                 raise ValueError(f"Choose an authored Blender {name}.")
             settings[name] = requested
+    version = payload.get("library_version")
+    if isinstance(version, str) and JOB_ID.fullmatch(version):
+        settings["library_version"] = version
     return 202, "application/json", jobs.enqueue(settings)
 
 
@@ -121,6 +147,13 @@ def write_json(path, payload):
         os.replace(pending, path)
     finally:
         pending.unlink(missing_ok=True)
+
+def explorer_path(path):
+    text = str(path)
+    namespace = "\\\\?\\"
+    if text.startswith(namespace + "UNC\\"):
+        return "\\\\" + text.removeprefix(namespace + "UNC\\")
+    return text.removeprefix(namespace)
 
 
 class Jobs:
@@ -136,9 +169,13 @@ class Jobs:
         self.closing = False
         self.jobs = {}
         for path in root.glob("*/state.json"):
-            if JOB_ID.fullmatch(path.parent.name) and not path.parent.is_symlink() and not path.parent.is_junction():
+            if (JOB_ID.fullmatch(path.parent.name) and not path.parent.is_symlink()
+                    and not path.parent.is_junction() and not path.is_symlink()):
                 try:
                     state = json.loads(path.read_text(encoding="utf-8"))
+                    if state.get("id") != path.parent.name or not all(
+                            isinstance(state.get(key), str) for key in ("title", "document", "state")):
+                        continue
                     if state["state"] in {"queued", "rendering", "stopping"}:
                         state = dict(state, state="interrupted", detail="Studio closed mid-render. Resume to recover available work.")
                     self.jobs[path.parent.name] = state
@@ -178,18 +215,58 @@ class Jobs:
     def media(self, id_, captions=False):
         job = self.jobs[id_]
         jobs = self.root.resolve()
-        root = (jobs / id_).resolve()
         video = job.get("video")
-        if root != jobs / id_ or job["state"] != "complete" or not isinstance(video, str):
+        if job["state"] != "complete" or not isinstance(video, str):
             return None
-        selected = (root / video).resolve()
-        if not selected.is_relative_to(root) or not selected.is_file():
-            return None
-        if captions:
-            selected = (selected.parent / "captions.vtt").resolve()
+        try:
+            root = (jobs / id_).resolve()
+            if root != jobs / id_:
+                return None
+            selected = (root / video).resolve()
             if not selected.is_relative_to(root) or not selected.is_file():
                 return None
-        return selected
+            if captions:
+                selected = (selected.parent / "captions.vtt").resolve()
+                if not selected.is_relative_to(root) or not selected.is_file():
+                    return None
+            return selected
+        except (OSError, RuntimeError, ValueError):
+            return None
+
+    def poster(self, id_):
+        video = self.media(id_)
+        if video is None:
+            return None
+        expected = video.parent / "poster.png"
+        try:
+            return expected if expected.resolve() == expected and expected.is_file() else None
+        except (OSError, RuntimeError):
+            return None
+
+    def history(self):
+        with self.lock:
+            completed = [job for job in self.jobs.values() if job.get("state") == "complete"]
+        history = []
+        for job in completed:
+            id_ = job["id"]
+            finished = job.get("finished")
+            if not finished:
+                try:
+                    timestamp = (self.root / id_ / "state.json").stat().st_mtime
+                    finished = datetime.fromtimestamp(timestamp, timezone.utc).isoformat(timespec="milliseconds")
+                except (OSError, ValueError):
+                    finished = None
+            video = self.media(id_)
+            history.append({
+                "id": id_, "title": job["title"], "finished":finished,
+                "profile":job.get("profile") if job.get("engine") == "3d" else job.get("resolution"),
+                "orientation":job.get("composition") if job.get("engine") == "3d" else job.get("orientation"),
+                "library_version": job.get("library_version"), "available":video is not None,
+                "poster": self.poster(id_) is not None,
+                "captions": self.media(id_, captions=True) is not None,
+                "output": explorer_path(video) if video is not None else None,
+            })
+        return sorted(history, key=lambda row: (row["finished"] or "", row["id"]), reverse=True)
 
     def cancel(self, id_):
         stop = None
@@ -264,7 +341,7 @@ class Jobs:
             try:
                 attempt = Path(mkdtemp(prefix="attempt-", dir=folder))
                 project = attempt / "project.json"
-                project.write_text(job["document"], encoding="utf-8")
+                project.write_text(job["document"], encoding="utf-8", newline="\n")
                 if job["engine"] == "2d":
                     args = ["render", project, attempt / "film", "--orientation", job["orientation"],
                             "--resolution", job["resolution"], "--cache", self.root / "svg-cache"]
@@ -319,7 +396,7 @@ class Jobs:
                     elif self.jobs[id_]["state"] == "rendering":
                         ready = video is not None and video.resolve().is_relative_to(folder.resolve()) and video.is_file()
                         self.set(id_, state="complete" if ready else "failed", detail=detail,
-                                 video=str(video.relative_to(folder)) if ready else None,
+                                 finished=now() if ready else None, video=str(video.relative_to(folder)) if ready else None,
                                  captions=bool(ready and (video.parent / "captions.vtt").is_file()))
                     self.active, self.process, self.cancel_file = None, None, None
 
@@ -342,6 +419,7 @@ class StudioServer(ThreadingHTTPServer):
         self.host = f"127.0.0.1:{self.server_port}"
         self.origin = f"http://{self.host}"
         self.jobs = Jobs(workspace / "jobs", models)
+        self.project_library = WorkspaceLibrary(workspace, inspect_document)
 
 
 class StudioRequest(BaseHTTPRequestHandler):
@@ -377,8 +455,19 @@ class StudioRequest(BaseHTTPRequestHandler):
         if path in STATIC:
             file, kind = STATIC[path]
             return self.send_bytes(200, kind, files("stickloom").joinpath("studio_assets", file).read_bytes())
+        if path == "/api/authoring-contract":
+            return self.reply(200, authoring.contract())
+        if path == "/api/new-project":
+            return self.reply(200, authoring.starter())
         if path == "/api/examples":
             return self.reply(200, {"examples": gallery()})
+        if path == "/api/library":
+            return self.reply(200, self.server.project_library.home())
+        if path == "/api/history":
+            return self.reply(200, {"renders":self.server.jobs.history()})
+        thumbnail = re.fullmatch(r"/api/library/thumbnails/([0-9a-f]{24})", path)
+        if thumbnail and (image := self.server.project_library.thumbnail(thumbnail[1])):
+            return self.send_bytes(200, "image/svg+xml", image.encode())
         cover = re.fullmatch(r"/api/covers/([a-z-]+)", path)
         if cover and cover[1] in EXAMPLE_DETAILS:
             return self.send_bytes(200, "image/webp",
@@ -389,12 +478,18 @@ class StudioRequest(BaseHTTPRequestHandler):
                                                                      for name in voice.MODEL_FILES))})
         if path.startswith("/api/examples/") and path.rsplit("/", 1)[-1] in library():
             return self.send_bytes(200, "application/json", library()[path.rsplit("/", 1)[-1]].read_bytes())
-        match = re.fullmatch(r"/api/jobs/([0-9a-f]{24})(/video|/captions)?", path)
+        match = re.fullmatch(r"/api/jobs/([0-9a-f]{24})(/video|/captions|/project|/poster)?", path)
         if match:
             id_, media = match.groups()
             jobs = self.server.jobs
             try:
-                if media:
+                if media == "/project" and jobs.jobs[id_]["state"] == "complete":
+                    return self.send_bytes(200, "application/json", jobs.jobs[id_]["document"].encode())
+                if media == "/poster":
+                    poster = jobs.poster(id_)
+                    if poster:
+                        return self.send_bytes(200, "image/png", poster.read_bytes())
+                if media in ("/video", "/captions"):
                     selected = jobs.media(id_, captions=media == "/captions")
                     if selected is not None:
                         if media == "/captions":
@@ -402,7 +497,7 @@ class StudioRequest(BaseHTTPRequestHandler):
                         return self.send_video(selected)
                     if media == "/captions" and jobs.media(id_) is not None:
                         return self.reply(404, {"error": "This video has no caption file."})
-                else:
+                if media is None:
                     return self.reply(200, jobs.public(id_))
             except (KeyError, OSError, ValueError, TypeError):
                 pass
@@ -450,12 +545,20 @@ class StudioRequest(BaseHTTPRequestHandler):
             if action:
                 operation = self.server.jobs.cancel if action[2] == "cancel" else self.server.jobs.recover
                 return self.reply(200, operation(action[1]))
+            if path == "/api/library":
+                return self.reply(200, self.server.project_library.change(payload, EXAMPLE_DETAILS))
             if path not in {"/api/inspect", "/api/preview", "/api/render"}:
                 return self.reply(404, {"error": "Studio could not find that action."})
             status, kind, body = project_action(path, payload, self.server.jobs)
             if kind == "application/json":
                 return self.reply(status, body)
             return self.send_bytes(status, kind, body.encode())
+        except sqlite3.Error:
+            self.reply(503, {"error": "Studio could not write its local project library. Check that its workspace is writable."})
+        except LibraryConflict as error:
+            self.reply(409, {"error": str(error)})
+        except contracts.ProjectValidationError as error:
+            self.reply(422, {"error": str(error), "issues": error.issues})
         except (OSError, ValueError, RecursionError, TypeError, KeyError, UnicodeError) as error:
             self.reply(422, {"error": str(error)})
 

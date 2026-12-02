@@ -6,6 +6,13 @@ Give a coding assistant this release's link or local folder and one instruction.
 
 A coding agent needs local filesystem and shell access to render. A chat assistant without execution can help write the storyboard or project.
 
+In Studio select **Create with AI**, choose **Local coding agent**, and copy the generated prompt. Provide the matching installed release or its authoring kit to the agent. The command `stickloom authoring-contract` returns the schema, runtime constraints and current examples. Give the creator the editable project and point them to the real Studio preview, render and export controls.
+
+## Create with AI in Studio
+
+Use **Copy AI Prompt** with ChatGPT, Claude and other compatible chat models. Use **Copy DeepSeek Prompt** to include standalone instructions before the same version-specific contract, creative settings and examples. The founder tested this workflow with DeepSeek. Review the returned JSON and let Studio validate it on import. Use **Copy Coding Agent Prompt** for a local agent that can validate projects and render previews.
+
+
 ## Install and discover
 
 - For Windows x64, follow [guided installation](../install/README.md). Pass `-InstallDir` to every launcher command if an isolated path is needed. Use installed Python with `-m stickloom.cli` if the command is absent from PATH.
@@ -24,18 +31,12 @@ if (Test-Path (Join-Path $media "ffmpeg.exe")) {
     $env:STICKLOOM_FFMPEG = Join-Path $media "ffmpeg.exe"
     $env:STICKLOOM_FFPROBE = Join-Path $media "ffprobe.exe"
 }
-$blender = Join-Path $root "extras\blender\blender.exe"
-if (Test-Path -LiteralPath $blender -PathType Leaf) {
-    $env:STICKLOOM_BLENDER = $blender
-}
 function stickloom { & $python -I -m stickloom.cli @args }
 stickloom doctor
 stickloom --help
 ```
 
-Replace `stickloom-local` with the directory passed to `-InstallDir`. The default uses `$env:LOCALAPPDATA\StickLoomOxide`. The temporary `stickloom` function uses this managed installation for the current PowerShell session. Keep your own compatible FFmpeg pair on PATH if setup reused it. For pixel-compatible exports add `--raster compatibility`. See [managed paths](../install/README.md#managed-paths-for-coding-agents).
-
-If you install the optional Blender component afterward, reload the snippet in your current PowerShell session. For an existing Blender installation, set `STICKLOOM_BLENDER` to its executable path or use its existing PATH entry. For a voiced 2D project with managed Kokoro, pass `--models (Join-Path $root 'extras\kokoro')` to `stickloom render`.
+Replace `stickloom-local` with the directory passed to `-InstallDir`. The default uses `$env:LOCALAPPDATA\StickLoomRC5Candidate`. The temporary `stickloom` function uses this managed installation for the current PowerShell session. Keep your own compatible FFmpeg pair on PATH if setup reused it. For pixel-compatible exports add `--raster compatibility`. See [managed paths](../install/README.md#managed-paths-for-coding-agents).
 
 | Mode | Starter | Validate |
 | --- | --- | --- |

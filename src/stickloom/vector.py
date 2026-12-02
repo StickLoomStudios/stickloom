@@ -34,7 +34,7 @@ class Keyframe(Contract):
 
 class Animation(Contract):
     target: str = Field(min_length=1, max_length=64)
-    property: str
+    property: str = Field(json_schema_extra={"enum": sorted(PROPERTIES)})
     keyframes: list[Keyframe] = Field(min_length=2, max_length=30)
     easing: Literal['linear','smooth'] = 'smooth'
     repeat: int = Field(default=1, ge=1, le=20)

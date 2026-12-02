@@ -15,13 +15,13 @@ pub async fn deliver(
     workspace: &Path,
     job: &str,
     artifact: &str,
-    captions: bool,
+    media_type: &'static str,
     range: Option<&str>,
 ) -> Response {
     let Ok(file) = open_artifact(workspace, job, artifact).await else {
         return json_error(404, "Studio could not find that item.");
     };
-    match open_response(file, captions, range).await {
+    match open_response(file, media_type, range).await {
         Ok(response) => response,
         Err(_) => json_error(500, "Studio could not open that media file."),
     }
@@ -49,14 +49,14 @@ async fn open_artifact(workspace: &Path, job: &str, artifact: &str) -> io::Resul
 
 async fn open_response(
     mut file: File,
-    captions: bool,
+    media_type: &'static str,
     range: Option<&str>,
 ) -> io::Result<Response> {
     let length = file.metadata().await?.len();
-    if captions {
+    if media_type != "video/mp4" {
         let response = HttpResponse::new(Body::from_stream(ReaderStream::new(file)));
         return Ok(Response::from_http(response)
-            .with_header("content-type", "text/vtt")
+            .with_header("content-type", media_type)
             .with_header("content-length", length.to_string()));
     }
     let Some((start, end)) = window(range, length) else {

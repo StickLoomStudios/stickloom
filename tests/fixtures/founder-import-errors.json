@@ -1,0 +1,133 @@
+{
+  "format": "stickloom_mixed_v1",
+  "title": "Import error fixture",
+  "summary": "Synthetic regression fixture based on four observed validation errors.",
+  "assets": [
+    {
+      "id": "synthetic-1"
+    },
+    {
+      "id": "synthetic-2"
+    },
+    {
+      "id": "synthetic-3"
+    },
+    {
+      "id": "synthetic-4"
+    },
+    {
+      "id": "synthetic-5"
+    },
+    {
+      "id": "synthetic-6"
+    },
+    {
+      "id": "synthetic-7"
+    },
+    {
+      "id": "synthetic-8"
+    },
+    {
+      "id": "synthetic-9"
+    },
+    {
+      "id": "synthetic-10"
+    },
+    {
+      "id": "synthetic-11"
+    },
+    {
+      "id": "synthetic-12"
+    },
+    {
+      "id": "synthetic-13"
+    }
+  ],
+  "scenes": [
+    {
+      "renderer": "fframes",
+      "title": "A long opening line",
+      "line": "A deliberately oversized narration line repeats its purpose so we can prove that a creator sees which scene exceeded its maximum and gets a way to repair that exact problem without dropping the line.",
+      "explanation": "Watch the marker position change.",
+      "duration_frames": 60,
+      "svg": "<svg viewBox=\"0 0 420 590\"><rect width=\"420\" height=\"590\" fill=\"#14241e\"/><circle id=\"marker\" cx=\"140\" cy=\"295\" r=\"36\" fill=\"#c8f099\"/></svg>",
+      "animations": [
+        {
+          "target": "marker",
+          "property": "cx",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 140
+            },
+            {
+              "at": 1,
+              "value": 220
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "renderer": "fframes",
+      "title": "A valid middle scene",
+      "line": "The marker moves to the right.",
+      "explanation": "Watch the marker position change.",
+      "duration_frames": 60,
+      "svg": "<svg viewBox=\"0 0 420 590\"><rect width=\"420\" height=\"590\" fill=\"#14241e\"/><circle id=\"marker\" cx=\"140\" cy=\"295\" r=\"36\" fill=\"#c8f099\"/></svg>",
+      "animations": [
+        {
+          "target": "marker",
+          "property": "cx",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 140
+            },
+            {
+              "at": 1,
+              "value": 220
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "renderer": "fframes",
+      "title": "Missing artwork and invalid track",
+      "line": "The marker moves to the right.",
+      "explanation": "Watch the marker position change.",
+      "duration_frames": 60,
+      "animations": [
+        {
+          "target": "marker",
+          "property": "cx",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 140
+            },
+            {
+              "at": 1,
+              "value": 220
+            }
+          ]
+        },
+        {
+          "target": "marker",
+          "property": "rotate_z",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 140
+            },
+            {
+              "at": 1,
+              "value": 220
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

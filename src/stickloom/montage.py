@@ -16,6 +16,32 @@ PROJECT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,80}[.]json")
 WINDOWS_DEVICE = re.compile(r"(?:aux|con|nul|prn|[cl]om[1-9]|lpt[1-9])[.]json", re.IGNORECASE)
 AUDIO_RATE = 48_000
 
+RESOLUTIONS = ("360p", "720p", "1080p")
+MIN_CLIPS, MAX_CLIPS = 2, 12
+
+def manifest_schema():
+    def clip(engine, settings):
+        return {
+            "type": "object", "additionalProperties": False,
+            "required": ["engine", "project", *settings],
+            "properties": {"engine": {"const": engine},
+                           "project": {"type": "string", "pattern": "^" + PROJECT_NAME.pattern + "$"},
+                           **settings},
+        }
+    two_d = clip("2d", {"narration": {"type": "boolean"}})
+    three_d = clip("3d", {"composition": {"type": "string"}, "profile": {"type": "string"}})
+    properties = {
+        "format": {"const": FORMAT},
+        "title": {"type": "string", "minLength": 3, "maxLength": 140},
+        "orientation": {"enum": list(contracts.ORIENTATIONS)},
+        "resolution": {"enum": list(RESOLUTIONS)},
+        "clips": {"type": "array", "minItems": MIN_CLIPS, "maxItems": MAX_CLIPS,
+                  "items": {"oneOf": [two_d, three_d]},
+                  "allOf": [{"contains": two_d}, {"contains": three_d}]},
+    }
+    return {"$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object",
+            "additionalProperties": False, "required": list(properties), "properties": properties}
+
 
 def load_montage(path):
     try:
@@ -30,10 +56,10 @@ def load_montage(path):
     if source["format"] != FORMAT or not isinstance(source["title"], str) or not 3 <= len(source["title"]) <= 140:
         raise ValueError("Expected a titled stickloom_montage_v1 production.")
     orientation, resolution = source["orientation"], source["resolution"]
-    if orientation not in ("horizontal", "vertical") or resolution not in ("360p", "720p", "1080p"):
+    if orientation not in contracts.ORIENTATIONS or resolution not in RESOLUTIONS:
         raise ValueError("Choose horizontal or vertical and 360p, 720p or 1080p.")
     clips = source["clips"]
-    if not isinstance(clips, list) or not 2 <= len(clips) <= 12:
+    if not isinstance(clips, list) or not MIN_CLIPS <= len(clips) <= MAX_CLIPS:
         raise ValueError("Supply 2–12 clips in timeline order.")
     size = twod.size_for(orientation, resolution)
     expected = []

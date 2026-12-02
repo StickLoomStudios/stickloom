@@ -1,20 +1,5 @@
 # Competitive benchmarks
 
-## RC4 paired measurements
-
-The final RC4 runtime and the pinned peer tools each ran three times on two matched 1280 × 720, 30 fps, 450-frame scenes. Rail marker is the original vector case. Night crossing adds a fixed illustrated street and reflections with the same motion. The Chrome-dependent tools used Chrome for Testing 155.0.8059.39. Full command wall time includes each tool's startup, export and any validation it performs. All 24 outputs passed complete decode, consistent frame timing and the sampled motion gate. The illustrated comparison included 54 frame checks. Its lowest pixel agreement was 99.9718% within 24 code values per RGB channel.
-
-| Tool | Version | Rail median | Night crossing median |
-| --- | --- | ---: | ---: |
-| StickLoom | 0.1.0rc4 | 3.188 s | 4.045 s |
-| Explainroo | 0.6.2 | 4.459 s | 5.022 s |
-| Motion Canvas | 3.17.2 | 6.450 s | 8.110 s |
-| HyperFrames | 0.10.6 | 21.391 s | 25.244 s |
-
-These figures describe the two fixtures and measured tool configurations. The acceptance gate allowed a verified silent AAC track. Earlier attempts with the installed browsers encountered rejected automation profiles or failed capture and were excluded from timing. [Rail statistics](benchmark-data/rc4-rail-summary.json) · [Night crossing statistics](benchmark-data/rc4-night-crossing-summary.json) · [Illustrated fixture generator](../benchmarks/oxide/illustrated_competitors.py)
-
-## Earlier RC3 Rail marker
-
 The common Rail marker workload contains two scenes of a rectangle sliding over fixed rail marks. All four tools produced H.264 at 1280 × 720 and 30 fps, exactly 450 frames and 15 seconds. The six sampled carrier positions and dimensions passed a 5-pixel tolerance. It uses original artwork, no speech or music, separate installations on the same Windows machine and fresh output folders.
 
 | Tool | Version | Median wall | Range | Sample SD | Configuration |

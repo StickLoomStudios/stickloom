@@ -32,20 +32,21 @@ if (!python || !workspace || !input) throw Error("Supply Python, workspace, and 
     const faults = [];
     page.on("pageerror", e => faults.push(e.message));
     await page.goto(url, {waitUntil:"domcontentloaded"});
-    await page.waitForFunction(() => document.querySelectorAll("#gallery button").length === 9);
-    await page.waitForFunction(() => document.querySelector(".hero-shot").naturalWidth > 0);
+    await page.waitForFunction(() => document.querySelectorAll("#gallery .example-open").length === 9);
+    await page.waitForSelector("#home-import .import-zone", {visible:true});
+    await page.click("#nav-examples");
     const welcomeMs = performance.now() - started;
     await page.screenshot({path:path.join(workspace, "studio-welcome.png"), fullPage:true});
     await page.focus("#search");
     await page.keyboard.type("mechanical");
-    await page.waitForFunction(() => document.querySelectorAll("#gallery button").length === 3);
+    await page.waitForFunction(() => document.querySelectorAll("#gallery .example-open").length === 3);
     await page.keyboard.type(" unavailable");
     await page.waitForFunction(() => !document.querySelector("#no-results").hidden);
     await page.$eval("#search", input => {input.value = ""; input.dispatchEvent(new Event("input"));});
     const phone = await browser.newPage();
     await phone.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
     await phone.goto(url, {waitUntil:"domcontentloaded"});
-    await phone.waitForSelector("#gallery button");
+    await phone.waitForSelector("#home-gallery .example-open");
     assert.equal(await phone.evaluate(() => document.documentElement.scrollWidth), 390);
     await phone.screenshot({path:path.join(workspace, "studio-phone.png"), fullPage:true});
     await phone.close();
@@ -55,6 +56,8 @@ if (!python || !workspace || !input) throw Error("Supply Python, workspace, and 
       document.querySelectorAll(".scene").length === 6 && document.querySelector("#art").naturalWidth > 0);
     const openExampleMs = performance.now() - exampleStarted;
     await page.click("#new");
+    await page.waitForSelector("#creation:not([hidden])");
+    await page.click("#creation-blank");
     await page.waitForFunction(() => document.querySelector("#title").textContent === "Untitled project" &&
       document.querySelector("#art").naturalWidth > 0 && document.querySelector("#loading").hidden);
     await page.focus("#check");
@@ -106,8 +109,8 @@ if (!python || !workspace || !input) throw Error("Supply Python, workspace, and 
         "progress indicator", "caption export", "scene and film switching"]};
     if (extra === "--extra") {
       for (const [title, narrated] of [["Cam and follower",false],["Illustrative float motion",true]]) {
-        await page.click("#browse");
-        await page.evaluate(title => [...document.querySelectorAll("#gallery button")]
+        await page.click("#nav-examples");
+        await page.evaluate(title => [...document.querySelectorAll("#gallery .example-open")]
           .find(item => item.getAttribute("aria-label") === title).click(), title);
         await page.waitForFunction(title => document.querySelector("#title").textContent === title, {}, title);
         if (narrated) await page.click("#speak");

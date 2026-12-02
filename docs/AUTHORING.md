@@ -1,5 +1,9 @@
 # Authoring and repair
 
+Start with **Create with AI** in Studio. Choose a chat or local coding-agent prompt, then import the complete JSON result. **Download authoring kit** supplies the same versioned contract and examples. For invalid files use **Copy AI repair prompt**. For an open project use **Revise with AI**, then import the revision as new editable source.
+
+[Versioned authoring contract](AUTHORING_CONTRACT.md)
+
 ## 2D story and animation
 
 `stickloom schema` gives the authoring contract. Unwrap it with no additional conversion. Use 2–12 scenes and 12–220 spoken words for the whole story. The full-canvas [illustration](../src/stickloom/examples/lantern-current.json) has native 1280 × 720 horizontal and 720 × 1280 vertical SVG coordinates. The [diagram](../src/stickloom/examples/full-canvas-reference.json) is another runnable authoring guide.
