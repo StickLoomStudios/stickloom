@@ -1,0 +1,17 @@
+/.venv/
+/dist/
+/build/
+/native/target/
+/native/svg-probe/target/
+/native/frame-pipe/target/
+/outputs/
+/.cache/
+*.egg-info/
+__pycache__/
+*.py[cod]
+*.mp4
+*.wav
+*.onnx
+*.blend
+.env
+.env.*

@@ -1,0 +1,185 @@
+{
+  "format": "stickloom_3d_v1",
+  "id": "cam-and-follower",
+  "title": "Cam and follower",
+  "summary": "An offset cam moves a guided follower.",
+  "timeline": {
+    "fps": 24,
+    "frames": 24
+  },
+  "studio": {
+    "world": {
+      "color": "253a49",
+      "strength": 0.4
+    },
+    "lights": {
+      "key": {
+        "position": [
+          2,
+          -4,
+          6
+        ],
+        "target": [
+          0,
+          0,
+          1
+        ],
+        "power": 850,
+        "size": 4
+      }
+    }
+  },
+  "materials": {
+    "blue": {
+      "color": "1b96c5",
+      "metallic": 0.35
+    },
+    "brass": {
+      "color": "ffb64b"
+    }
+  },
+  "objects": {
+    "base": {
+      "geometry": {
+        "op": "box",
+        "size": [
+          3.5,
+          1.8,
+          0.36
+        ],
+        "bevel": 0.07
+      },
+      "material": "blue"
+    },
+    "cam": {
+      "geometry": {
+        "op": "box",
+        "size": [
+          1.1,
+          0.4,
+          0.28
+        ],
+        "bevel": 0.12
+      },
+      "material": "brass",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0.55
+        ]
+      }
+    },
+    "follower": {
+      "geometry": {
+        "op": "box",
+        "size": [
+          0.21,
+          0.21,
+          0.95
+        ],
+        "bevel": 0.045
+      },
+      "material": "blue",
+      "transform": {
+        "position": [
+          0.34,
+          0,
+          1.2
+        ]
+      }
+    }
+  },
+  "tracks": [
+    {
+      "target": "cam",
+      "property": "rotation",
+      "easing": "linear",
+      "keys": [
+        {
+          "frame": 1,
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 24,
+          "value": [
+            0,
+            180,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "target": "follower",
+      "property": "position",
+      "keys": [
+        {
+          "frame": 1,
+          "value": [
+            0.34,
+            0,
+            1.2
+          ]
+        },
+        {
+          "frame": 12,
+          "value": [
+            0.34,
+            0,
+            1.45
+          ]
+        },
+        {
+          "frame": 24,
+          "value": [
+            0.34,
+            0,
+            1.2
+          ]
+        }
+      ]
+    }
+  ],
+  "compositions": {
+    "landscape": {
+      "aspect": "16:9",
+      "cameras": {
+        "hero": {
+          "position": [
+            4,
+            -6,
+            3.6
+          ],
+          "target": [
+            0,
+            0,
+            0.72
+          ],
+          "lens": 52
+        }
+      },
+      "shots": [
+        {
+          "start": 1,
+          "camera": "hero",
+          "sample": 12,
+          "title": "Offset cam"
+        }
+      ],
+      "poster": 12
+    }
+  },
+  "profiles": {
+    "preview": {
+      "long_edge": 640,
+      "samples": 8,
+      "crf": 18,
+      "narration": false
+    }
+  }
+}

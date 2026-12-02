@@ -1,0 +1,11 @@
+# StickLoom source licensing
+
+Copyright 2026 StickLoom contributors.
+
+The main application, documentation, examples and tooling are licensed under the Apache License, Version 2.0. The Blender integration in `src/stickloom/threed/`, including its Python driver, adapter, schema and library, is licensed under the GNU General Public License, version 3 or any later version.
+
+- [Apache-2.0 full text](LICENSES/Apache-2.0.txt)
+- [GPL-3.0-or-later full text](LICENSES/GPL-3.0-or-later.txt)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+Third-party tools and optional model assets retain their upstream terms. This license covers the software and in-tree examples and grants no rights in third-party material supplied by users.

@@ -1,0 +1,114 @@
+{
+  "format": "stickloom_mixed_v1",
+  "title": "Illustrative float motion",
+  "summary": "A schematic float follows the changing liquid level in a tank.",
+  "fiction": false,
+  "pacing": "natural",
+  "assets": [],
+  "scenes": [
+    {
+      "renderer": "fframes",
+      "title": "Water level rises",
+      "line": "As water rises, the float travels with the surface.",
+      "speaker": "Nex",
+      "explanation": "A simplified drawing demonstrates a buoyant object following the water surface.",
+      "svg": "<svg viewBox=\"0 0 420 590\"><rect width=\"420\" height=\"590\" fill=\"#172c3b\"/><rect x=\"65\" y=\"150\" width=\"290\" height=\"340\" fill=\"#243e50\" stroke=\"#aabfc0\" stroke-width=\"3\"/><rect id=\"water\" x=\"68\" y=\"385\" width=\"284\" height=\"103\" fill=\"#246e9c\"/><circle id=\"float\" cx=\"210\" cy=\"377\" r=\"21\" fill=\"#f8bd6c\"/></svg>",
+      "animations": [
+        {
+          "target": "water",
+          "property": "y",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 385
+            },
+            {
+              "at": 1,
+              "value": 282
+            }
+          ]
+        },
+        {
+          "target": "water",
+          "property": "height",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 103
+            },
+            {
+              "at": 1,
+              "value": 206
+            }
+          ]
+        },
+        {
+          "target": "float",
+          "property": "translate_y",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 1,
+              "value": -103
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "renderer": "fframes",
+      "title": "Water level falls",
+      "line": "As water falls, the float travels back down.",
+      "speaker": "Nex",
+      "explanation": "A simplified drawing demonstrates a buoyant object following the water surface.",
+      "svg": "<svg viewBox=\"0 0 420 590\"><rect width=\"420\" height=\"590\" fill=\"#172c3b\"/><rect x=\"65\" y=\"150\" width=\"290\" height=\"340\" fill=\"#243e50\" stroke=\"#aabfc0\" stroke-width=\"3\"/><rect id=\"water\" x=\"68\" y=\"282\" width=\"284\" height=\"206\" fill=\"#246e9c\"/><circle id=\"float\" cx=\"210\" cy=\"274\" r=\"21\" fill=\"#f8bd6c\"/></svg>",
+      "animations": [
+        {
+          "target": "water",
+          "property": "y",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 282
+            },
+            {
+              "at": 1,
+              "value": 385
+            }
+          ]
+        },
+        {
+          "target": "water",
+          "property": "height",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 206
+            },
+            {
+              "at": 1,
+              "value": 103
+            }
+          ]
+        },
+        {
+          "target": "float",
+          "property": "translate_y",
+          "keyframes": [
+            {
+              "at": 0,
+              "value": 0
+            },
+            {
+              "at": 1,
+              "value": 103
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

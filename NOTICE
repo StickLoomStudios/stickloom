@@ -1,0 +1,4 @@
+StickLoom
+Copyright 2026 StickLoom contributors.
+
+The 2D story validation, SVG interpolation, layout and two generic editable examples are adapted from StickLoom Factories. The 3D compiler is adapted from the StickLoom 3D V1 production compiler. The retained portions ship under the licenses described in LICENSE. Blender, FFmpeg, Kokoro and other upstream tools are identified in THIRD_PARTY_NOTICES.md.

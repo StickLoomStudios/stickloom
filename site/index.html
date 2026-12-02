@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Watch Save Me a Seat and make an editable animated film locally with StickLoom.">
+  <title>StickLoom — Ideas into motion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="#main"><span aria-hidden="true">S</span> StickLoom</a>
+    <nav aria-label="Get started">
+      <a href="#create">Create with AI</a>
+      <a href="#studio">Studio</a>
+      <a href="#develop">Developers</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="titlegroup">
+        <h1 id="title">Ideas into motion.</h1>
+        <p>Make editable animated films with illustration, Blender and sound. Render on your own computer.</p>
+      </div>
+      <figure class="screen">
+        <video controls playsinline preload="metadata" poster="media/film-poster.jpg" aria-label="Save Me a Seat, landscape master">
+          <source src="media/save-me-a-seat.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English sound cues" src="media/save-me-a-seat.vtt">
+          <a href="media/save-me-a-seat.mp4">Download Save Me a Seat</a>
+        </video>
+        <figcaption>
+          <div><strong>Save Me a Seat</strong><p>A rooftop keeper gives up a treasured toy to shelter a bird.</p></div>
+          <div class="film-links"><a href="media/save-me-a-seat-portrait.mp4">Portrait edition</a><a href="media/making-of.mp4">Making of</a></div>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="entry wrap" id="create" aria-labelledby="create-title">
+      <div>
+        <h2 id="create-title">Create with an AI agent</h2>
+        <p>Give a coding agent with shell and file access your copy of the StickLoom repository and this instruction.</p>
+        <p><a href="source/docs/AGENT_QUICK_START.md">Read the agent quick start</a></p>
+      </div>
+      <div class="prompt">
+        <label for="request">Copy this prompt</label>
+        <textarea id="request" rows="5" readonly>Read the StickLoom repository at [link or folder]. Follow its public agent instructions and ask before installing anything. Create an original 20-second film about how a mechanical watch works. Deliver the finished MP4 and editable project.</textarea>
+        <div class="actions"><button type="button" id="copy">Copy prompt</button><span id="copy-status" role="status"></span></div>
+      </div>
+    </section>
+    <section class="entry wrap" id="studio" aria-labelledby="studio-title">
+      <div>
+        <h2 id="studio-title">Download StickLoom Studio</h2>
+        <p>Use the guided installer for Windows x64 to open the local visual Studio, explore examples and render your own MP4.</p>
+        <p class="actions"><a class="button" href="downloads/stickloom-0.1.0rc3-windows-x64.zip" download>Download for Windows</a>
+        <a href="downloads/SHA256SUMS">Verify checksum</a></p>
+      </div>
+      <img class="studio-preview" src="media/studio.png" alt="Actual StickLoom Studio with the example project and storyboard">
+    </section>
+    <section class="entry wrap" id="develop" aria-labelledby="developer-title">
+      <div>
+        <h2 id="developer-title">Developer quick start</h2>
+        <p>Author data-only projects, preview at 360p and keep the editable files with your export.</p>
+        <p><a href="source/docs/AUTHORING.md">Read the authoring guide</a> · <a href="media/technical-demo.mp4">Watch the workflow</a></p>
+      </div>
+      <pre aria-label="StickLoom command-line example"><code>stickloom doctor
+stickloom example lantern-current lantern.json
+stickloom validate lantern.json
+stickloom render lantern.json preview --resolution 360p</code></pre>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#main"><span aria-hidden="true">S</span> StickLoom</a><p>Local animation production</p></footer>
+  <script type="module" src="main.mjs"></script>
+</body>
+</html>

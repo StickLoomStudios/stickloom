@@ -1,0 +1,95 @@
+{
+  "distribution": "Ubuntu 24.04.5 LTS x64 under WSL2",
+  "regressions": 29,
+  "doctor": {
+    "python": "3.12.3",
+    "platform": "Linux",
+    "cpu_logical": 12,
+    "free_bytes": 1024730464256,
+    "nvidia_devices": [
+      {
+        "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+        "vram_mib": 4096,
+        "driver": "617.42"
+      }
+    ],
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+    "capabilities": {
+      "librsvg": true,
+      "libx264": true,
+      "aac": true,
+      "ffv1": true
+    },
+    "ready_2d": true,
+    "ready_2d_narration_encoder": true
+  },
+  "silent": {
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "frames": 200,
+    "scene_frames": [
+      100,
+      100
+    ],
+    "narration": false,
+    "sha256": "e5a877830474a23c39bc750aa656d10e039f5501d851cdb6bab34cf79f976b7c",
+    "cache_hit": false,
+    "reused_narration_scenes": 0,
+    "reused_picture_scenes": 0,
+    "reused_picture_frames": 0,
+    "rendered_frames": 200,
+    "raster_workers": 1,
+    "serial_fallback": false,
+    "wall_seconds": 0.8817778220000037,
+    "stages": {
+      "setup_and_lookup_seconds": 0.0011481210000283681,
+      "schedule_and_narration_seconds": 2.841399998487759E-05,
+      "compose_seconds": 0.013831544000026952,
+      "encode_seconds": 0.5887834180000482,
+      "verify_seconds": 0.17168534499995758
+    }
+  },
+  "narrated": {
+    "width": 640,
+    "height": 360,
+    "fps": 30,
+    "frames": 204,
+    "scene_frames": [
+      107,
+      97
+    ],
+    "narration": true,
+    "sha256": "8fd09450d522988baef53f56767d22af16ade7f04defab66d7cdb60763655b75",
+    "cache_hit": false,
+    "reused_narration_scenes": 0,
+    "reused_picture_scenes": 0,
+    "reused_picture_frames": 0,
+    "rendered_frames": 204,
+    "raster_workers": 1,
+    "serial_fallback": false,
+    "wall_seconds": 10.720910945000014,
+    "stages": {
+      "setup_and_lookup_seconds": 1.6019625860000133,
+      "schedule_and_narration_seconds": 6.57744294400004,
+      "compose_seconds": 0.019048698999995395,
+      "encode_seconds": 1.5758366300000262,
+      "verify_seconds": 0.27500276899996834
+    }
+  },
+  "studio": {
+    "studio_http": 200,
+    "gallery": 9,
+    "2d_validation": true
+  },
+  "blender_input": {
+    "id": "cam-and-follower",
+    "state": "valid",
+    "objects": 3,
+    "layouts": [
+      "landscape"
+    ],
+    "validation_seconds": 0.007
+  }
+}

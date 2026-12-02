@@ -1,0 +1,474 @@
+"""Loopback-only Studio routes, adapted from Factories' render workflow."""
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib.resources import files
+import json
+import os
+from pathlib import Path
+from queue import Queue
+import re
+import secrets
+import signal
+import subprocess
+import sys
+from tempfile import mkdtemp, NamedTemporaryFile, TemporaryDirectory
+from threading import Lock, Thread
+from urllib.parse import urlsplit
+
+from . import contracts, twod, voice
+
+STATIC = {"/": ("index.html", "text/html"), "/studio.css": ("studio.css", "text/css"),
+          "/studio.mjs": ("studio.mjs", "text/javascript"), "/lantern-hero.webp": ("lantern-hero.webp", "image/webp")}
+JOB_ID = re.compile(r"[0-9a-f]{24}")
+MAX_REQUEST = 2_100_000
+EXAMPLE_DETAILS = {
+    "lantern-current": ("2D", "Illustrated storytelling", "Follow a lantern through the moonlit estuary."),
+    "the-last-ferry": ("2D", "Illustrated storytelling", "Follow a small ferry across the water before dawn."),
+    "moon-phases": ("2D", "Science explainer", "Compare the Moon in its orbit with the view from Earth."),
+    "planetary-gearbox": ("3D", "Mechanical assembly", "Assemble a gearbox and see how its carrier turns."),
+    "transfer-loop": ("3D", "Physical systems", "Follow the water from a supply tank to a receiver."),
+    "cutaway-drive": ("3D", "Mechanical cutaway", "See the moving parts inside a compact drive."),
+    "full-canvas-reference": ("2D", "Motion design", "Track a sliding guide in a clean technical diagram."),
+    "cam-and-follower": ("3D", "Mechanical motion", "Watch a turning cam lift its follower."),
+    "native-reference": ("2D", "Narrated explainer", "Explain how a float follows changing water levels."),
+}
+PROGRESS = {
+    "prepare": "Preparing your project",
+    "speech": "Generating and aligning narration",
+    "picture": "Rendering picture frames",
+    "encode": "Encoding the finished film",
+    "verify": "Checking the finished video",
+}
+
+
+def library():
+    return {item.name[:-5]: item for item in files("stickloom").joinpath("examples").iterdir()
+            if item.name.endswith(".json")}
+
+
+def gallery():
+    examples = library()
+    return [{"id": key, "title": json.loads(examples[key].read_bytes())["title"],
+             "engine": engine, "category": category, "summary": summary}
+            for key, (engine, category, summary) in EXAMPLE_DETAILS.items() if key in examples]
+
+
+def read_project(path, orientation):
+    with path.open("rb") as stream:
+        raw = stream.read(contracts.MAX_BYTES + 1)
+    if len(raw) > contracts.MAX_BYTES:
+        raise ValueError("Choose a project up to 2 MB.")
+    document = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=contracts.unique_members)
+    if isinstance(document, dict) and document.get("format") == "stickloom_3d_v1":
+        try:
+            from .threed.engine.contract import load_input
+        except ModuleNotFoundError as error:
+            raise ValueError("Install stickloom[three-d] to open Blender projects.") from error
+        data = load_input(path)["document"]
+        return "3d", data
+    return "2d", contracts.load_story(path, orientation)
+
+
+def storyboard(engine, document):
+    if engine == "2d":
+        return [dict(title=s["title"], detail=s["line"]) for s in document["scenes"]]
+    composition, = list(document["compositions"].values())[:1]
+    return [dict(title=shot.get("title", shot["camera"]), detail=f"Frame {shot['start']}")
+            for shot in composition["shots"]]
+
+
+def project_action(path, payload, jobs):
+    text = payload["document"]
+    if not isinstance(text, str) or len(text.encode("utf-8")) > contracts.MAX_BYTES:
+        raise ValueError("Choose a UTF-8 project under 2 MB.")
+    orientation = payload.get("orientation", "horizontal")
+    if orientation not in contracts.ORIENTATIONS:
+        raise ValueError("Choose a supported orientation.")
+    with TemporaryDirectory(prefix="stickloom-studio-check-") as folder:
+        document = Path(folder) / "project.json"
+        document.write_text(text, encoding="utf-8")
+        engine, data = read_project(document, orientation)
+    if path == "/api/inspect":
+        controls = {"compositions": list(data["compositions"]), "profiles": list(data["profiles"])} if engine == "3d" else {}
+        return 200, "application/json", {"engine": engine, "title": data["title"],
+                                          "scenes": storyboard(engine, data), **controls}
+    if path == "/api/preview":
+        index, frame = payload.get("scene"), payload.get("at", .5)
+        if (engine != "2d" or type(index) is not int or not 0 <= index < len(data["scenes"])
+                or type(frame) not in (float, int) or not 0 <= frame <= 1):
+            raise ValueError("Choose a scene and timeline position for the SVG preview.")
+        render = twod.full_canvas_composer if data.get("composition") == "full_canvas" else twod.diagram_composer
+        return 200, "image/svg+xml", render(data["scenes"][index], orientation)(frame)
+    resolution = payload.get("resolution", "720p")
+    narration = payload.get("narration", False)
+    if resolution not in ("360p", "720p", "1080p") or type(narration) is not bool:
+        raise ValueError("Choose resolution and narration before rendering.")
+    settings = {"title": data["title"], "engine": engine, "document": text, "orientation": orientation,
+                "resolution": resolution, "narration": narration}
+    if engine == "3d":
+        for name in ("composition", "profile"):
+            requested = payload.get(name, "")
+            if not isinstance(requested, str) or requested not in data[name + "s"]:
+                raise ValueError(f"Choose an authored Blender {name}.")
+            settings[name] = requested
+    return 202, "application/json", jobs.enqueue(settings)
+
+
+def write_json(path, payload):
+    with NamedTemporaryFile("w", dir=path.parent, encoding="utf-8", delete=False) as stream:
+        pending = Path(stream.name)
+        json.dump(payload, stream, ensure_ascii=False)
+    try:
+        os.replace(pending, path)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
+class Jobs:
+    def __init__(self, root, models):
+        self.root = root
+        self.models = models
+        root.mkdir(parents=True, exist_ok=True)
+        self.queue = Queue()
+        self.lock = Lock()
+        self.process = None
+        self.cancel_file = None
+        self.active = None
+        self.closing = False
+        self.jobs = {}
+        for path in root.glob("*/state.json"):
+            if JOB_ID.fullmatch(path.parent.name) and not path.parent.is_symlink() and not path.parent.is_junction():
+                try:
+                    state = json.loads(path.read_text(encoding="utf-8"))
+                    if state["state"] in {"queued", "rendering", "stopping"}:
+                        state = dict(state, state="interrupted", detail="Studio closed mid-render. Resume to recover available work.")
+                    self.jobs[path.parent.name] = state
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
+        self.thread = Thread(target=self.run, daemon=True, name="StickLoom Studio queue")
+        self.thread.start()
+
+    def set(self, id_, **changes):
+        self.jobs[id_] = {**self.jobs.get(id_, {}), "id": id_, **changes}
+        write_json(self.root / id_ / "state.json", self.jobs[id_])
+
+    def enqueue(self, payload):
+        with self.lock:
+            if sum(job["state"] in {"queued", "rendering"} for job in self.jobs.values()) >= 8:
+                raise ValueError("The local render queue is full.")
+            id_ = secrets.token_hex(12)
+            folder = self.root / id_
+            folder.mkdir()
+            self.set(id_, state="queued", detail="Waiting for the renderer.", **payload)
+            self.queue.put(id_)
+            return self.public(id_)
+
+    def public(self, id_):
+        job = self.jobs[id_]
+        result = {k: job[k] for k in ("id", "title", "state", "detail")}
+        result["captions"] = job.get("captions", False)
+        attempt = job.get("attempt")
+        if attempt and re.fullmatch(r"attempt-[a-z0-9_]+", attempt) and job["state"] == "rendering":
+            try:
+                with (self.root / id_ / attempt / "progress").open("r", encoding="ascii") as stream:
+                    result["detail"] = PROGRESS.get(stream.read(32), job["detail"])
+            except (OSError, UnicodeError):
+                pass
+        return result
+
+    def media(self, id_, captions=False):
+        job = self.jobs[id_]
+        jobs = self.root.resolve()
+        root = (jobs / id_).resolve()
+        video = job.get("video")
+        if root != jobs / id_ or job["state"] != "complete" or not isinstance(video, str):
+            return None
+        selected = (root / video).resolve()
+        if not selected.is_relative_to(root) or not selected.is_file():
+            return None
+        if captions:
+            selected = (selected.parent / "captions.vtt").resolve()
+            if not selected.is_relative_to(root) or not selected.is_file():
+                return None
+        return selected
+
+    def cancel(self, id_):
+        stop = None
+        accepted = False
+        with self.lock:
+            job = self.jobs[id_]
+            if job["state"] in {"queued", "rendering"}:
+                if self.active == id_ and self.process and self.process.poll() is None:
+                    stop = self.process
+                    self.set(id_, state="stopping", detail="Stopping the local renderer.")
+                    if self.cancel_file is not None:
+                        try:
+                            self.cancel_file.touch()
+                            accepted = True
+                        except OSError:
+                            pass
+                else:
+                    self.set(id_, state="cancelled", detail="Stopped by the operator.")
+        if stop:
+            Thread(target=self.stop_owned_process, args=(stop, accepted), daemon=True).start()
+        return self.public(id_)
+
+    @staticmethod
+    def stop_owned_process(process, cooperative):
+        if cooperative:
+            try:
+                process.wait(timeout=8)
+                return
+            except subprocess.TimeoutExpired:
+                pass
+        if process.poll() is not None:
+            return
+        try:
+            if os.name == "nt":
+                process.send_signal(signal.CTRL_BREAK_EVENT)
+            else:
+                os.killpg(process.pid, signal.SIGINT)
+            process.wait(timeout=.75)
+            return
+        except (subprocess.TimeoutExpired, OSError):
+            pass
+        if process.poll() is not None:
+            return
+        if os.name == "nt":
+            taskkill = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "taskkill.exe"
+            subprocess.run([taskkill, "/PID", str(process.pid), "/T", "/F"],
+                           capture_output=True, timeout=5, creationflags=subprocess.CREATE_NO_WINDOW)
+        else:
+            os.killpg(process.pid, signal.SIGKILL)
+
+    def recover(self, id_):
+        with self.lock:
+            if self.jobs[id_]["state"] not in {"interrupted", "failed", "cancelled"} or self.active == id_:
+                raise ValueError("Wait for the current attempt to finish before trying again.")
+            self.set(id_, state="queued", detail="Waiting to resume.")
+            self.queue.put(id_)
+            return self.public(id_)
+
+    def run(self):
+        while (id_ := self.queue.get()) is not None:
+            with self.lock:
+                if self.closing:
+                    return
+                job = self.jobs[id_]
+                if job["state"] != "queued":
+                    continue
+                self.active = id_
+                self.set(id_, state="rendering", detail="Rendering locally.")
+            folder = self.root / id_
+            video = None
+            detail = "Render completed."
+            try:
+                attempt = Path(mkdtemp(prefix="attempt-", dir=folder))
+                project = attempt / "project.json"
+                project.write_text(job["document"], encoding="utf-8")
+                if job["engine"] == "2d":
+                    args = ["render", project, attempt / "film", "--orientation", job["orientation"],
+                            "--resolution", job["resolution"], "--cache", self.root / "svg-cache"]
+                    if job["narration"]:
+                        if self.models is None:
+                            raise ValueError("Restart Studio with --models pointing to the two Kokoro files.")
+                        args += ["--models", self.models]
+                else:
+                    if (folder / "blender" / ".queue.lock").exists():
+                        from .threed.studio import unlock
+                        unlock(folder / "blender")
+                    args = ["3d", "--output", folder / "blender", "--composition", job["composition"],
+                            "--profile", job["profile"]]
+                    if self.models:
+                        args += ["--models", self.models]
+                    args += ["run", project]
+                with (attempt / "stdout.log").open("w", encoding="utf-8") as logs, \
+                     (attempt / "error.log").open("w", encoding="utf-8") as errors:
+                    with self.lock:
+                        if self.jobs[id_]["state"] != "rendering":
+                            continue
+                        self.cancel_file = attempt / "cancel"
+                        self.set(id_, attempt=attempt.name)
+                        worker_env = {**os.environ, "STICKLOOM_JOB_CANCEL_FILE": str(self.cancel_file),
+                                      "STICKLOOM_JOB_PROGRESS_FILE": str(attempt / "progress")}
+                        self.process = subprocess.Popen(
+                            [sys.executable, "-B", "-m", "stickloom.studio_worker", *map(str, args)],
+                            stdin=subprocess.DEVNULL, stdout=logs, stderr=errors,
+                            creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
+                            start_new_session=os.name != "nt", env=worker_env,
+                        )
+                    exit_code = self.process.wait()
+                if job["engine"] == "2d" and exit_code == 0:
+                    video = attempt / "film" / "film.mp4"
+                elif job["engine"] == "3d":
+                    records = [json.loads(line) for line in (attempt/"stdout.log").read_text(encoding="utf-8").splitlines()
+                               if line.startswith("{")]
+                    if exit_code == 0 and records and records[-1]["state"] == "complete":
+                        video = folder / "blender" / records[-1]["movie"]
+                    elif records:
+                        detail = records[-1].get("error", "Blender could not complete the render.")
+                if video is None:
+                    detail = (attempt / "error.log").read_text(encoding="utf-8", errors="replace").strip()[-1600:] or detail
+                    if detail == "Render completed.":
+                        detail = "Local renderer stopped. Check the dependencies or try again."
+            except (OSError, ValueError, KeyError) as error:
+                detail = str(error)
+            finally:
+                with self.lock:
+                    if self.jobs[id_]["state"] == "stopping":
+                        self.set(id_, state="cancelled", detail="Stopped by the operator.")
+                    elif self.jobs[id_]["state"] == "rendering":
+                        ready = video is not None and video.resolve().is_relative_to(folder.resolve()) and video.is_file()
+                        self.set(id_, state="complete" if ready else "failed", detail=detail,
+                                 video=str(video.relative_to(folder)) if ready else None,
+                                 captions=bool(ready and (video.parent / "captions.vtt").is_file()))
+                    self.active, self.process, self.cancel_file = None, None, None
+
+    def close(self):
+        with self.lock:
+            self.closing = True
+            id_ = self.active
+        if id_ is not None:
+            self.cancel(id_)
+        self.queue.put(None)
+        self.thread.join(timeout=15)
+        self.queue.put(None)
+
+
+class StudioServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(self, port, workspace, models):
+        super().__init__(("127.0.0.1", port), StudioRequest)
+        self.host = f"127.0.0.1:{self.server_port}"
+        self.origin = f"http://{self.host}"
+        self.jobs = Jobs(workspace / "jobs", models)
+
+
+class StudioRequest(BaseHTTPRequestHandler):
+    timeout = 20
+
+    def log_message(self, format, *args):
+        pass
+
+    def host_allowed(self):
+        return self.headers.get("Host") == self.server.host
+
+    def send_bytes(self, code, kind, payload):
+        self.send_response(code)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+        try:
+            self.end_headers()
+            self.wfile.write(payload)
+        except ConnectionError:
+            # Scrubbing can replace an in-flight preview request.
+            pass
+
+    def reply(self, code, data):
+        self.send_bytes(code, "application/json", json.dumps(data).encode())
+
+    def do_GET(self):
+        if not self.host_allowed():
+            return self.reply(403, {"error": "Studio accepts its local address only."})
+        path = urlsplit(self.path).path
+        if path in STATIC:
+            file, kind = STATIC[path]
+            return self.send_bytes(200, kind, files("stickloom").joinpath("studio_assets", file).read_bytes())
+        if path == "/api/examples":
+            return self.reply(200, {"examples": gallery()})
+        cover = re.fullmatch(r"/api/covers/([a-z-]+)", path)
+        if cover and cover[1] in EXAMPLE_DETAILS:
+            return self.send_bytes(200, "image/webp",
+                                   files("stickloom").joinpath("studio_assets", cover[1] + ".webp").read_bytes())
+        if path == "/api/capabilities":
+            models = self.server.jobs.models
+            return self.reply(200, {"narration": bool(models and all((models / name).is_file()
+                                                                     for name in voice.MODEL_FILES))})
+        if path.startswith("/api/examples/") and path.rsplit("/", 1)[-1] in library():
+            return self.send_bytes(200, "application/json", library()[path.rsplit("/", 1)[-1]].read_bytes())
+        match = re.fullmatch(r"/api/jobs/([0-9a-f]{24})(/video|/captions)?", path)
+        if match:
+            id_, media = match.groups()
+            jobs = self.server.jobs
+            try:
+                if media:
+                    selected = jobs.media(id_, captions=media == "/captions")
+                    if selected is not None:
+                        if media == "/captions":
+                            return self.send_bytes(200, "text/vtt", selected.read_bytes())
+                        return self.send_video(selected)
+                    if media == "/captions" and jobs.media(id_) is not None:
+                        return self.reply(404, {"error": "This video has no caption file."})
+                else:
+                    return self.reply(200, jobs.public(id_))
+            except (KeyError, OSError, ValueError, TypeError):
+                pass
+        self.reply(404, {"error": "Studio could not find that item."})
+
+    def send_video(self, path):
+        length = path.stat().st_size
+        start, end = 0, length - 1
+        range_header = self.headers.get("Range")
+        if range_header:
+            match = re.fullmatch(r"bytes=(\d+)-(\d*)", range_header)
+            if not match or len(range_header) > 80:
+                return self.reply(416, {"error": "Unsupported byte range."})
+            start = int(match[1])
+            end = min(int(match[2]), end) if match[2] else end
+            if start > end:
+                return self.reply(416, {"error": "The movie has no bytes in that range."})
+        self.send_response(206 if range_header else 200)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        if range_header:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{length}")
+        self.end_headers()
+        with path.open("rb") as stream:
+            stream.seek(start)
+            while start <= end:
+                data = stream.read(min(1 << 18, end - start + 1))
+                if not data:
+                    break
+                self.wfile.write(data)
+                start += len(data)
+
+    def do_POST(self):
+        if (not self.host_allowed() or self.headers.get("Origin") != self.server.origin
+                or self.headers.get_content_type() != "application/json"):
+            return self.reply(403, {"error": "Open Studio at its own local address."})
+        path = urlsplit(self.path).path
+        try:
+            size = int(self.headers.get("Content-Length", -1))
+            if not 0 <= size <= MAX_REQUEST:
+                return self.reply(413, {"error": "Choose a project under 2 MB."})
+            payload = json.loads(self.rfile.read(size), object_pairs_hook=contracts.unique_members)
+            action = re.fullmatch(r"/api/jobs/([0-9a-f]{24})/(cancel|recover)", path)
+            if action:
+                operation = self.server.jobs.cancel if action[2] == "cancel" else self.server.jobs.recover
+                return self.reply(200, operation(action[1]))
+            if path not in {"/api/inspect", "/api/preview", "/api/render"}:
+                return self.reply(404, {"error": "Studio could not find that action."})
+            status, kind, body = project_action(path, payload, self.server.jobs)
+            if kind == "application/json":
+                return self.reply(status, body)
+            return self.send_bytes(status, kind, body.encode())
+        except (OSError, ValueError, RecursionError, TypeError, KeyError, UnicodeError) as error:
+            self.reply(422, {"error": str(error)})
+
+def launch(workspace, port, models, open_browser=False):
+    with StudioServer(port, workspace.resolve(), models.resolve() if models else None) as server:
+        print(server.origin, flush=True)
+        try:
+            if open_browser:
+                import webbrowser
+                webbrowser.open(server.origin)
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.jobs.close()
+    return 0

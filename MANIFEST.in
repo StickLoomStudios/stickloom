@@ -1,0 +1,23 @@
+include AGENTS.md ARCHITECTURE.md CHANGELOG.md CONTRIBUTING.md README.md SECURITY.md THIRD_PARTY_NOTICES.md requirements-release.txt
+recursive-include benchmarks *.py *.cjs *.html *.md *.svg
+recursive-include native *.toml *.lock *.rs *.md
+prune native/target
+prune native/svg-probe/target
+prune native/frame-pipe/target
+include Start-StickLoom.cmd
+recursive-include install *.ps1 *.json *.md
+recursive-include showcase *.py *.md
+recursive-include agents *.md
+recursive-include docs *.md
+include docs/agent-example.json
+recursive-include docs/media *.png *.webp
+recursive-include docs/benchmark-data *.json
+recursive-include release *.py *.md *.cjs
+recursive-include tests *.py *.cjs
+recursive-include .github *.yml
+include LICENSE NOTICE
+recursive-include LICENSES *.txt
+include docs/capabilities.json
+recursive-include skills *.md
+recursive-include site *.html *.css *.mjs *.md *.py
+recursive-include showcase *.cjs

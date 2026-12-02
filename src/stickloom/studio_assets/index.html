@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111816">
+<title>StickLoom Studio</title>
+<link rel="stylesheet" href="/studio.css">
+<script type="module" src="/studio.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="bar">
+    <button class="brand" id="browse" aria-label="StickLoom Studio home"><span class="mark" aria-hidden="true">S</span> <span>StickLoom<span class="studio-word">Studio</span></span></button>
+    <div class="bar-actions">
+      <button id="import" class="quiet">Import JSON</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="new" class="primary"><span aria-hidden="true">＋</span> New project</button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <p id="error" class="error" role="alert" hidden></p>
+  <p id="loading" class="notice" role="status" hidden>Opening project…</p>
+  <section id="home" aria-label="Example projects">
+    <div class="hero">
+      <img src="/lantern-hero.webp" alt="" class="hero-shot" width="1280" height="720">
+      <div class="hero-content">
+        <h1>Make motion<br>with StickLoom.</h1>
+        <p>Open an editable example to explore a storyboard, add local narration and render your first film.</p>
+        <button id="featured" class="primary">Open Lantern current <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="gallery-head">
+      <div><h2>Explore examples</h2><p>Start with illustrated stories, diagrams or mechanical motion.</p></div>
+      <label class="search"><span class="sr-only">Find examples</span><input id="search" type="search" placeholder="Find an example"></label>
+    </div>
+    <div id="recent" class="recent" hidden><button id="continue" class="quiet"></button></div>
+    <nav id="gallery" aria-label="Example gallery"></nav>
+    <p id="no-results" class="notice" role="status" hidden>No examples match. Try “story”, “3D” or “motion”.</p>
+  </section>
+  <section id="project" aria-label="Open project" hidden>
+    <header class="project-head">
+      <div><div id="kind" class="kind"></div><h1 id="title" tabindex="-1">Open a project</h1></div>
+      <button id="download-project" class="quiet" disabled>Save project JSON</button>
+    </header>
+    <div class="project-layout">
+      <div class="editor-column">
+        <section class="panel viewer" aria-label="Film preview">
+          <div class="viewer-head"><h2>Preview</h2><div class="tabs" aria-label="Preview mode">
+            <button id="scene-view" aria-pressed="true">Scene</button>
+            <button id="film-view" aria-pressed="false" disabled>Film</button>
+          </div></div>
+          <div id="screen" class="screen" aria-busy="false">
+            <div id="empty" role="status" class="empty"></div>
+            <img id="art" alt="" hidden><video id="film" controls playsinline hidden></video>
+          </div>
+          <div id="scrub" class="scrub" hidden>
+            <button id="previous-scene" class="icon" aria-label="Previous scene">‹</button>
+            <div><label for="position"><span id="selected-scene">Scene position</span> <output id="position-value" for="position">50%</output></label>
+            <input id="position" type="range" min="0" max="100" value="50"></div>
+            <button id="next-scene" class="icon" aria-label="Next scene">›</button>
+          </div>
+        </section>
+        <section class="panel board">
+          <div class="section-head"><h2>Storyboard</h2><p id="scene-count"></p></div>
+          <div id="scenes" class="scenes" aria-label="Scenes"></div>
+        </section>
+        <details class="panel editor">
+          <summary>Project JSON</summary>
+          <label for="source">Editable project document</label><textarea id="source" spellcheck="false"></textarea>
+          <button id="use">Apply changes</button>
+        </details>
+      </div>
+      <aside class="panel render" aria-labelledby="render-heading">
+        <div class="section-head"><h2 id="render-heading">Render settings</h2></div>
+        <div id="svg-settings" class="settings">
+          <label>Orientation<select id="orientation"><option value="horizontal">Landscape</option><option value="vertical">Portrait</option></select></label>
+          <label>Resolution<select id="resolution"><option>360p</option><option>720p</option><option>1080p</option></select></label>
+          <div class="narration"><label class="check"><input id="speak" type="checkbox" aria-describedby="voice-note"> Puck narration</label>
+          <p id="voice-note"></p></div>
+        </div>
+        <div id="blender-settings" class="settings" hidden>
+          <label>Composition<select id="composition"></select></label>
+          <label>Profile<select id="profile"></select></label>
+        </div>
+        <div class="actions"><button id="check" disabled>Validate</button><button id="render" class="primary" disabled>Render video</button></div>
+        <div id="job-panel" class="job" hidden>
+          <div id="job-title"></div>
+          <p id="status" role="status" aria-live="polite"></p>
+          <progress id="progress" aria-label="Render running" hidden></progress>
+          <div class="actions">
+            <button id="cancel" hidden>Cancel render</button><button id="recover" hidden>Resume render</button>
+            <a id="download-video" class="button primary" download hidden>Export MP4</a>
+            <a id="download-captions" class="button quiet" download hidden>Captions</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+</body>
+</html>

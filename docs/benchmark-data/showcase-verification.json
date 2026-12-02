@@ -1,0 +1,146 @@
+{
+  "landscape": {
+    "the-last-ferry": {
+      "seconds": 42,
+      "frames": 1260,
+      "size": [
+        1280,
+        720
+      ],
+      "caption_cues": 6,
+      "peak_dbfs": -2.7,
+      "mean_dbfs": -20.7,
+      "sha256": "bc7147d78dc16957b90863512c1483270f47eca562a1b459616135b061f070c0",
+      "longest_caption_onset_seconds": 0.22,
+      "longest_caption_tail_seconds": 2.5
+    },
+    "moon-phases": {
+      "seconds": 45,
+      "frames": 1350,
+      "size": [
+        1280,
+        720
+      ],
+      "caption_cues": 6,
+      "peak_dbfs": -2.6,
+      "mean_dbfs": -20.7,
+      "sha256": "e279e8ec7b4d8a346d273370e986d83d34c8783eb85b977cad6aa009e48b6097",
+      "longest_caption_onset_seconds": 0.22,
+      "longest_caption_tail_seconds": 3.36
+    },
+    "planetary-gearbox": {
+      "seconds": 26,
+      "frames": 780,
+      "size": [
+        1280,
+        720
+      ],
+      "caption_cues": 3,
+      "peak_dbfs": -3.2,
+      "mean_dbfs": -22.3,
+      "sha256": "1d4e1bde9a704eadfc74a64323e4ec7b4b1e479727875cecc45db3d0705e0771",
+      "longest_caption_onset_seconds": 0.04,
+      "longest_caption_tail_seconds": 4.1
+    },
+    "transfer-loop": {
+      "seconds": 25,
+      "frames": 750,
+      "size": [
+        1280,
+        720
+      ],
+      "caption_cues": 3,
+      "peak_dbfs": -3.2,
+      "mean_dbfs": -21.2,
+      "sha256": "56eba0b2cfbe5b6b498728dc0d3a1b69e4e5991a3f2fbf4b2122cbdf52f49226",
+      "longest_caption_onset_seconds": 0.04,
+      "longest_caption_tail_seconds": 2.52
+    },
+    "meet-stickloom": {
+      "seconds": 54,
+      "frames": 1620,
+      "size": [
+        1280,
+        720
+      ],
+      "caption_cues": 11,
+      "peak_dbfs": -3.2,
+      "mean_dbfs": -23.0,
+      "sha256": "60e124220d4d231bb87793e1fa4b4921bc5b8b324f7080f5e704a7a4af2cc513",
+      "longest_caption_onset_seconds": 0.26,
+      "longest_caption_tail_seconds": 2.58
+    }
+  },
+  "portrait": {
+    "the-last-ferry": {
+      "seconds": 42,
+      "frames": 1260,
+      "size": [
+        720,
+        1280
+      ],
+      "caption_cues": 6,
+      "peak_dbfs": -2.7,
+      "mean_dbfs": -20.7,
+      "sha256": "152d81644bacd981591ac68d1e4b1811026bd019197328279f513c546b366da1",
+      "longest_caption_onset_seconds": 0.22,
+      "longest_caption_tail_seconds": 2.5
+    },
+    "moon-phases": {
+      "seconds": 45,
+      "frames": 1350,
+      "size": [
+        720,
+        1280
+      ],
+      "caption_cues": 6,
+      "peak_dbfs": -2.6,
+      "mean_dbfs": -20.7,
+      "sha256": "b5259e6b6fc99143f777ad7496198e583ebb58f4691ed50f50515db97ba078c6",
+      "longest_caption_onset_seconds": 0.22,
+      "longest_caption_tail_seconds": 3.36
+    },
+    "planetary-gearbox": {
+      "seconds": 26,
+      "frames": 780,
+      "size": [
+        720,
+        1280
+      ],
+      "caption_cues": 3,
+      "peak_dbfs": -3.2,
+      "mean_dbfs": -22.4,
+      "sha256": "03aa111a8c4140afb5a9ebb9ac891a32ffce9f6bdf3a0d881d199a2b1fd60d71",
+      "longest_caption_onset_seconds": 0.04,
+      "longest_caption_tail_seconds": 4.1
+    },
+    "transfer-loop": {
+      "seconds": 25,
+      "frames": 750,
+      "size": [
+        720,
+        1280
+      ],
+      "caption_cues": 3,
+      "peak_dbfs": -3.2,
+      "mean_dbfs": -21.1,
+      "sha256": "088334d93d5e1277b6c8a8ab4dcb430222e86eeca895d21cc95ae838cefc3198",
+      "longest_caption_onset_seconds": 0.04,
+      "longest_caption_tail_seconds": 2.5
+    },
+    "meet-stickloom": {
+      "seconds": 54,
+      "frames": 1620,
+      "size": [
+        720,
+        1280
+      ],
+      "caption_cues": 11,
+      "peak_dbfs": -3.2,
+      "mean_dbfs": -23.0,
+      "sha256": "9a2679d4db030e95be5195bf99227e7e032abfaa1b4999c51b7dd2929b1d6dfc",
+      "longest_caption_onset_seconds": 0.26,
+      "longest_caption_tail_seconds": 2.58
+    }
+  }
+}

@@ -1,0 +1,950 @@
+[
+  {
+    "tool": "StickLoom",
+    "round": 1,
+    "seconds": 5.824930599999789,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": false,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 854.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "HyperFrames",
+    "round": 1,
+    "seconds": 24.480846500000553,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": false,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 855.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "Explainroo",
+    "round": 1,
+    "seconds": 4.385721799999374,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": true,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 855.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "Motion Canvas",
+    "round": 1,
+    "seconds": 11.057815500000288,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": false,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            66
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 855.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "Motion Canvas",
+    "round": 2,
+    "seconds": 5.574670899999546,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": false,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            66
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 855.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "Explainroo",
+    "round": 2,
+    "seconds": 3.9228652000001603,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": true,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 855.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "HyperFrames",
+    "round": 2,
+    "seconds": 22.148883799998657,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": false,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 855.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "StickLoom",
+    "round": 2,
+    "seconds": 3.541364099999555,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": false,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 854.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "StickLoom",
+    "round": 3,
+    "seconds": 3.165352100000746,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": false,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 854.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "HyperFrames",
+    "round": 3,
+    "seconds": 20.700457000000824,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": false,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 855.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "Explainroo",
+    "round": 3,
+    "seconds": 4.074532499998895,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": true,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.0,
+          "extent": [
+            54,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            65
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 855.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  },
+  {
+    "tool": "Motion Canvas",
+    "round": 3,
+    "seconds": 5.424761099999159,
+    "verification": {
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 450,
+      "fps": "30/1",
+      "codec": "h264",
+      "duration": 15.0,
+      "audio": false,
+      "positions": [
+        {
+          "frame": 0,
+          "expected_x": 210.0,
+          "actual_x": 210.0,
+          "extent": [
+            56,
+            66
+          ],
+          "matches": true
+        },
+        {
+          "frame": 112,
+          "expected_x": 425.0,
+          "actual_x": 425.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 224,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 225,
+          "expected_x": 640.0,
+          "actual_x": 640.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 337,
+          "expected_x": 855.0,
+          "actual_x": 855.5,
+          "extent": [
+            55,
+            64
+          ],
+          "matches": true
+        },
+        {
+          "frame": 449,
+          "expected_x": 1070.0,
+          "actual_x": 1070.0,
+          "extent": [
+            56,
+            64
+          ],
+          "matches": true
+        }
+      ],
+      "comparable": true
+    }
+  }
+]

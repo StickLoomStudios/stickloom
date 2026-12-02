@@ -1,0 +1,163 @@
+{
+  "seed": {
+    "seconds": 60.762439000000086,
+    "hashes": [
+      "SHA256=8808bfa4f7ded365798ee37a1a8707a4dd4c1177287733b32220b5ef487504f5"
+    ],
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 600,
+      "scene_frames": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "narration": false,
+      "sha256": "d4674b4db071ee23a41f855ee864875b14bcc7c722a189b164a99ac4ef12b2df",
+      "cache_hit": false,
+      "reused_narration_scenes": 0,
+      "reused_picture_scenes": 0,
+      "reused_picture_frames": 0,
+      "rendered_frames": 600,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 60.09789730000011,
+      "stages": {
+        "setup_and_lookup_seconds": 0.022597099999984493,
+        "schedule_and_narration_seconds": 2.680000034160912e-05,
+        "picture_cache_and_encode_seconds": 59.9631229000006
+      }
+    },
+    "captions": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:02.000 --> 00:00:04.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:04.000 --> 00:00:06.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:06.000 --> 00:00:08.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:08.000 --> 00:00:10.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:10.000 --> 00:00:12.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:12.000 --> 00:00:14.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:14.000 --> 00:00:16.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:16.000 --> 00:00:18.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:18.000 --> 00:00:20.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n"
+  },
+  "edited": {
+    "seconds": 12.590746599998965,
+    "hashes": [
+      "SHA256=be1ea2e12f8b0d9611892aa428e97d97eaa03f149763b4cebe95794aaa39846c"
+    ],
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 600,
+      "scene_frames": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "narration": false,
+      "sha256": "7cb01b7485e3ec842c2260717de2ace61b8ec9c22f443763fa551b26e711b972",
+      "cache_hit": false,
+      "reused_narration_scenes": 0,
+      "reused_picture_scenes": 9,
+      "reused_picture_frames": 540,
+      "rendered_frames": 60,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 12.15755209999952,
+      "stages": {
+        "setup_and_lookup_seconds": 0.015144999999392894,
+        "schedule_and_narration_seconds": 2.8000000384054147e-05,
+        "picture_cache_and_encode_seconds": 12.044068600000173
+      }
+    },
+    "captions": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:02.000 --> 00:00:04.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:04.000 --> 00:00:06.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:06.000 --> 00:00:08.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:08.000 --> 00:00:10.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:10.000 --> 00:00:12.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:12.000 --> 00:00:14.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:14.000 --> 00:00:16.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:16.000 --> 00:00:18.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:18.000 --> 00:00:20.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n"
+  },
+  "fresh": {
+    "seconds": 57.85173459999896,
+    "hashes": [
+      "SHA256=be1ea2e12f8b0d9611892aa428e97d97eaa03f149763b4cebe95794aaa39846c"
+    ],
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 600,
+      "scene_frames": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "narration": false,
+      "sha256": "7cb01b7485e3ec842c2260717de2ace61b8ec9c22f443763fa551b26e711b972",
+      "cache_hit": false,
+      "reused_narration_scenes": 0,
+      "reused_picture_scenes": 0,
+      "reused_picture_frames": 0,
+      "rendered_frames": 600,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 57.08955119999882,
+      "stages": {
+        "setup_and_lookup_seconds": 0.0017305999990639975,
+        "schedule_and_narration_seconds": 1.0100000508828089e-05,
+        "compose_seconds": 0.25522019999880285,
+        "encode_seconds": 55.90926380000019,
+        "lane_layout_seconds": 0.1617619000007835,
+        "verify_seconds": 0.6608259000004182
+      }
+    },
+    "captions": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:02.000 --> 00:00:04.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:04.000 --> 00:00:06.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:06.000 --> 00:00:08.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:08.000 --> 00:00:10.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:10.000 --> 00:00:12.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:12.000 --> 00:00:14.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:14.000 --> 00:00:16.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:16.000 --> 00:00:18.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:18.000 --> 00:00:20.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n"
+  },
+  "repeat": {
+    "seconds": 0.5093125000003056,
+    "hashes": [
+      "SHA256=be1ea2e12f8b0d9611892aa428e97d97eaa03f149763b4cebe95794aaa39846c"
+    ],
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 600,
+      "scene_frames": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "narration": false,
+      "sha256": "7cb01b7485e3ec842c2260717de2ace61b8ec9c22f443763fa551b26e711b972",
+      "cache_hit": true,
+      "reused_narration_scenes": 0,
+      "reused_picture_scenes": 0,
+      "reused_picture_frames": 0,
+      "rendered_frames": 0,
+      "raster_workers": 0,
+      "serial_fallback": false,
+      "wall_seconds": 0.04319949999990058,
+      "stages": {
+        "setup_and_lookup_seconds": 0.04221289999986766
+      }
+    },
+    "captions": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:02.000 --> 00:00:04.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:04.000 --> 00:00:06.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:06.000 --> 00:00:08.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:08.000 --> 00:00:10.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:10.000 --> 00:00:12.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:12.000 --> 00:00:14.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n00:00:14.000 --> 00:00:16.000\nAs water returns, the lantern drifts past a bank of shining reeds.\n\n00:00:16.000 --> 00:00:18.000\nFar from shore, its circle of gold shows the current running seaward.\n\n00:00:18.000 --> 00:00:20.000\nEvening settles over the estuary as small lanterns mark the turning tide.\n\n"
+  }
+}

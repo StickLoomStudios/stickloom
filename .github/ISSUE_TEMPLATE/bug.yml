@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible problem with installation, authoring, Studio or rendering.
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: StickLoom version, OS, and native tool versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use an editable example or share public-safe JSON.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual outcome
+      description: Attach a scrubbed receipt or screenshot if it helps.
+    validations:
+      required: true

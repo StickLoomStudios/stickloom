@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StickLoom render benchmark</title>
+<style>
+:root{color-scheme:dark;--ink:#111a2a;--panel:#1c2b3e;--edge:#405166;--cream:#f0ecdd;--muted:#b9c9cf;--lime:#d9eca6;--copper:#efb38f;font-family:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);padding:50px 62px 44px;font-size:23px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:1px solid var(--edge)}
+.logo{display:flex;gap:14px;align-items:center;font-weight:700;font-size:27px}.logo span{display:grid;place-items:center;color:var(--ink);background:var(--lime);border-radius:11px;width:45px;height:45px}
+.pass{color:var(--lime);font-size:19px}.section{display:grid;grid-template-columns:1fr 1fr;gap:37px;margin-top:31px}.panel{border:1px solid var(--edge);border-radius:20px;background:var(--panel);padding:32px;min-width:0}.cap{color:var(--muted);font-size:19px;text-transform:uppercase;letter-spacing:.10em;margin:0 0 10px}
+h1{margin:0 0 15px;font:600 57px/1.12 Georgia,serif;letter-spacing:-.04em}.settings{color:var(--muted);margin:0 0 30px;max-width:55ch}
+.elapsed{font-weight:650;font-size:90px;letter-spacing:-.045em;color:var(--lime);font-variant-numeric:tabular-nums;margin:0 0 8px}.stage{font-size:29px;color:var(--copper);margin:10px 0 29px;min-height:39px}
+dl{display:grid;gap:14px 16px;grid-template-columns:1fr auto;margin:0}dt{color:var(--muted);font-size:22px}dd{margin:0;font-variant-numeric:tabular-nums}.telemetry{display:grid;gap:32px;align-content:start}
+.log{height:214px;overflow:hidden;margin:0;list-style:none;padding:0}.log li{font-size:19px;line-height:35px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.log time{color:var(--lime);display:inline-block;width:105px;font-variant-numeric:tabular-nums}
+#media{width:100%;max-height:640px;aspect-ratio:16/9;object-fit:contain;display:none;background:#101722;border-radius:12px}.ready #media[src],.ready #studio:not([hidden]){display:block}.ready .logs{display:none}.ready .telemetry{gap:16px}.ready .metrics{padding:23px 27px}.ready .MetricsBefore{display:none}#studio{width:100%;background:#101722;border-radius:12px}
+footer{margin-top:24px;color:var(--muted);font-size:17px}.shortrow{display:none}
+@media(max-width:1180px){body{padding:24px}.section{gap:22px}.panel{padding:22px}h1{font-size:40px}.elapsed{font-size:72px}}
+</style>
+</head>
+<body>
+<header><div class="logo"><span>S</span> StickLoom performance lab</div><div class="pass" id="version"></div></header>
+<main class="section">
+<section class="panel" aria-labelledby="title">
+<p class="cap" id="backend"></p>
+<h1 id="title"></h1>
+<p class="settings" id="settings"></p>
+<p class="cap">Measured render time</p>
+<div class="elapsed" id="elapsed">—</div>
+<p class="stage" id="stage" aria-live="polite">Waiting for the renderer</p>
+<dl>
+<dt>Frames completed</dt><dd id="frames">Unavailable</dd>
+<dt>Throughput</dt><dd id="throughput">Unavailable</dd>
+<dt>Cache and reuse</dt><dd id="cache">Unavailable</dd>
+<dt>Full output verification</dt><dd id="verified">Pending</dd>
+</dl>
+</section>
+<section class="telemetry">
+<div class="panel logs"><p class="cap">Recorded process events</p><ol class="log" id="log"></ol></div>
+<video id="media" controls muted playsinline aria-label="Actual rendered output"></video>
+<img id="studio" hidden alt="Actual Studio example preview">
+<div class="panel metrics"><p class="cap">Measured resources</p>
+<dl>
+<dt>CPU · complete machine</dt><dd id="host">Unavailable</dd>
+<dt>CPU · render process tree</dt><dd id="process">Unavailable</dd>
+<dt>RAM · summed working sets</dt><dd id="memory">Unavailable</dd>
+<dt>GPU utilization · device</dt><dd id="gpu">Unavailable</dd>
+<dt>GPU memory · device</dt><dd id="vram">Unavailable</dd>
+</dl></div>
+</section>
+</main>
+<footer>Captured separately on one physical reference computer. Measurement and output verification are recorded in the run receipts.</footer>
+<script>
+const byId=id=>document.getElementById(id);
+const set=(id,value)=>{byId(id).textContent=value;};
+const numeric=(n,suffix,places=1)=>n===null||n===undefined ? 'Unavailable' : Number(n).toFixed(places)+suffix;
+let prior='';let mediaSet=false;
+function render(data){
+  byId('version').textContent=data.version+' · recorded demonstration';
+  set('backend',data.backend);
+  set('title',data.title);
+  set('settings',data.settings);
+  set('elapsed', data.elapsed===null ? '—' : numeric(data.elapsed,' s',2));
+  set('stage',data.stage||'Preparing');
+  set('frames',data.completed===null ? 'Unavailable' : data.completed.toLocaleString());
+  set('throughput',data.completed && data.measured ? numeric(data.completed/data.measured,' fps') : 'Unavailable');
+  set('cache',data.cache||'Unavailable');
+  set('verified',data.verified||'Pending');
+  const t=data.telemetry||{};
+  set('host',numeric(t.host_cpu_pct,'%'));
+  set('process',numeric(t.tree_cpu_pct_of_one_core,'% of one core'));
+  set('memory',numeric(t.tree_rss_bytes===null||t.tree_rss_bytes===undefined?null:t.tree_rss_bytes/1048576,' MiB',0));
+  set('gpu',numeric(t.gpu_util_pct_device,'%',0));
+  set('vram',numeric(t.vram_mib_device,' MiB',0));
+  document.body.dataset.state=data.status;
+  if (prior !== JSON.stringify(data.events)){
+    byId('log').replaceChildren(...data.events.slice(-6).map(event=>{
+      const li=document.createElement('li'),ts=document.createElement('time');
+      ts.textContent=numeric(event.at,' s',2);li.append(ts,document.createTextNode(event.stage));return li;
+    }));
+    prior=JSON.stringify(data.events);
+  }
+  if(data.status==='verified'){
+    document.body.classList.add('ready');
+    if(data.playback && !mediaSet){
+      mediaSet=true;
+      byId('media').src='/media/film.mp4';
+      byId('media').play().catch(()=>{});
+    } else if(data.preview && byId('studio').hidden) {
+      byId('studio').src='/studio-preview'; byId('studio').hidden=false;
+    }
+  }
+}
+async function poll(){
+  try{const result=await fetch('/state',{cache:'no-store'});if(result.ok) render(await result.json());}catch{}
+  setTimeout(poll,140);
+}
+poll();
+</script>
+</body>
+</html>

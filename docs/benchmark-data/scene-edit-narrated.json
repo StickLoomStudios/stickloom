@@ -1,0 +1,208 @@
+{
+  "seed": {
+    "seconds": 60.96616979999999,
+    "hashes": [
+      "SHA256=8808bfa4f7ded365798ee37a1a8707a4dd4c1177287733b32220b5ef487504f5",
+      "SHA256=edd8079c87460d37a6cfad92bc5aa854133e7ec493eb9e677562f4e57e837a86"
+    ],
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 600,
+      "scene_frames": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "narration": true,
+      "sha256": "daad62a0204b980d8fc28e53da655ec3337ba6bab3d34617c481bdd34f916438",
+      "cache_hit": false,
+      "reused_narration_scenes": 9,
+      "reused_picture_scenes": 0,
+      "reused_picture_frames": 0,
+      "rendered_frames": 600,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 60.228703299999324,
+      "stages": {
+        "setup_and_lookup_seconds": 0.16198439999971015,
+        "schedule_and_narration_seconds": 3.654117000000042,
+        "picture_cache_and_encode_seconds": 56.304792400000224
+      }
+    },
+    "captions": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nA soft light.\n\n00:00:02.000 --> 00:00:04.000\nA soft light.\n\n00:00:04.000 --> 00:00:06.000\nA soft light.\n\n00:00:06.000 --> 00:00:08.000\nA soft light.\n\n00:00:08.000 --> 00:00:10.000\nA soft light.\n\n00:00:10.000 --> 00:00:12.000\nA soft light.\n\n00:00:12.000 --> 00:00:14.000\nA soft light.\n\n00:00:14.000 --> 00:00:16.000\nA soft light.\n\n00:00:16.000 --> 00:00:18.000\nA soft light.\n\n00:00:18.000 --> 00:00:20.000\nA soft light.\n\n"
+  },
+  "edited": {
+    "seconds": 14.850519800000257,
+    "hashes": [
+      "SHA256=be1ea2e12f8b0d9611892aa428e97d97eaa03f149763b4cebe95794aaa39846c",
+      "SHA256=edd8079c87460d37a6cfad92bc5aa854133e7ec493eb9e677562f4e57e837a86"
+    ],
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 600,
+      "scene_frames": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "narration": true,
+      "sha256": "0c2d4b5049ed4361abe569c8f804c9c7e3bcd40c26dbd486c3c507492af598e6",
+      "cache_hit": false,
+      "reused_narration_scenes": 10,
+      "reused_picture_scenes": 9,
+      "reused_picture_frames": 540,
+      "rendered_frames": 60,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 14.251848700001574,
+      "stages": {
+        "setup_and_lookup_seconds": 0.22973910000109754,
+        "schedule_and_narration_seconds": 0.02418799999941257,
+        "picture_cache_and_encode_seconds": 13.869257400001516
+      }
+    },
+    "captions": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nA soft light.\n\n00:00:02.000 --> 00:00:04.000\nA soft light.\n\n00:00:04.000 --> 00:00:06.000\nA soft light.\n\n00:00:06.000 --> 00:00:08.000\nA soft light.\n\n00:00:08.000 --> 00:00:10.000\nA soft light.\n\n00:00:10.000 --> 00:00:12.000\nA soft light.\n\n00:00:12.000 --> 00:00:14.000\nA soft light.\n\n00:00:14.000 --> 00:00:16.000\nA soft light.\n\n00:00:16.000 --> 00:00:18.000\nA soft light.\n\n00:00:18.000 --> 00:00:20.000\nA soft light.\n\n"
+  },
+  "fresh": {
+    "seconds": 53.71032259999993,
+    "hashes": [
+      "SHA256=be1ea2e12f8b0d9611892aa428e97d97eaa03f149763b4cebe95794aaa39846c",
+      "SHA256=edd8079c87460d37a6cfad92bc5aa854133e7ec493eb9e677562f4e57e837a86"
+    ],
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 600,
+      "scene_frames": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "narration": true,
+      "sha256": "0c2d4b5049ed4361abe569c8f804c9c7e3bcd40c26dbd486c3c507492af598e6",
+      "cache_hit": false,
+      "reused_narration_scenes": 9,
+      "reused_picture_scenes": 0,
+      "reused_picture_frames": 0,
+      "rendered_frames": 600,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 52.953875700000935,
+      "stages": {
+        "setup_and_lookup_seconds": 0.1429044000014983,
+        "schedule_and_narration_seconds": 3.5981563000004826,
+        "compose_seconds": 0.30935849999877973,
+        "encode_seconds": 48.01216799999929,
+        "lane_layout_seconds": 0.19630379999944125,
+        "verify_seconds": 0.587191200000234
+      }
+    },
+    "captions": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nA soft light.\n\n00:00:02.000 --> 00:00:04.000\nA soft light.\n\n00:00:04.000 --> 00:00:06.000\nA soft light.\n\n00:00:06.000 --> 00:00:08.000\nA soft light.\n\n00:00:08.000 --> 00:00:10.000\nA soft light.\n\n00:00:10.000 --> 00:00:12.000\nA soft light.\n\n00:00:12.000 --> 00:00:14.000\nA soft light.\n\n00:00:14.000 --> 00:00:16.000\nA soft light.\n\n00:00:16.000 --> 00:00:18.000\nA soft light.\n\n00:00:18.000 --> 00:00:20.000\nA soft light.\n\n"
+  },
+  "repeat": {
+    "seconds": 0.7024373999993259,
+    "hashes": [
+      "SHA256=be1ea2e12f8b0d9611892aa428e97d97eaa03f149763b4cebe95794aaa39846c",
+      "SHA256=edd8079c87460d37a6cfad92bc5aa854133e7ec493eb9e677562f4e57e837a86"
+    ],
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 600,
+      "scene_frames": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "narration": true,
+      "sha256": "0c2d4b5049ed4361abe569c8f804c9c7e3bcd40c26dbd486c3c507492af598e6",
+      "cache_hit": true,
+      "reused_narration_scenes": 10,
+      "reused_picture_scenes": 0,
+      "reused_picture_frames": 0,
+      "rendered_frames": 0,
+      "raster_workers": 0,
+      "serial_fallback": false,
+      "wall_seconds": 0.24249419999978272,
+      "stages": {
+        "setup_and_lookup_seconds": 0.24132149999968533
+      }
+    },
+    "captions": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nA soft light.\n\n00:00:02.000 --> 00:00:04.000\nA soft light.\n\n00:00:04.000 --> 00:00:06.000\nA soft light.\n\n00:00:06.000 --> 00:00:08.000\nA soft light.\n\n00:00:08.000 --> 00:00:10.000\nA soft light.\n\n00:00:10.000 --> 00:00:12.000\nA soft light.\n\n00:00:12.000 --> 00:00:14.000\nA soft light.\n\n00:00:14.000 --> 00:00:16.000\nA soft light.\n\n00:00:16.000 --> 00:00:18.000\nA soft light.\n\n00:00:18.000 --> 00:00:20.000\nA soft light.\n\n"
+  },
+  "recovered": {
+    "seconds": 13.618833900000027,
+    "hashes": [
+      "SHA256=be1ea2e12f8b0d9611892aa428e97d97eaa03f149763b4cebe95794aaa39846c",
+      "SHA256=edd8079c87460d37a6cfad92bc5aa854133e7ec493eb9e677562f4e57e837a86"
+    ],
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 600,
+      "scene_frames": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "narration": true,
+      "sha256": "0c2d4b5049ed4361abe569c8f804c9c7e3bcd40c26dbd486c3c507492af598e6",
+      "cache_hit": false,
+      "reused_narration_scenes": 10,
+      "reused_picture_scenes": 9,
+      "reused_picture_frames": 540,
+      "rendered_frames": 60,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 13.15304880000076,
+      "stages": {
+        "setup_and_lookup_seconds": 0.15153690000079223,
+        "schedule_and_narration_seconds": 0.0049058999993576435,
+        "picture_cache_and_encode_seconds": 12.881120800000645
+      }
+    },
+    "captions": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nA soft light.\n\n00:00:02.000 --> 00:00:04.000\nA soft light.\n\n00:00:04.000 --> 00:00:06.000\nA soft light.\n\n00:00:06.000 --> 00:00:08.000\nA soft light.\n\n00:00:08.000 --> 00:00:10.000\nA soft light.\n\n00:00:10.000 --> 00:00:12.000\nA soft light.\n\n00:00:12.000 --> 00:00:14.000\nA soft light.\n\n00:00:14.000 --> 00:00:16.000\nA soft light.\n\n00:00:16.000 --> 00:00:18.000\nA soft light.\n\n00:00:18.000 --> 00:00:20.000\nA soft light.\n\n"
+  }
+}

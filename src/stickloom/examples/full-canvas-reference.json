@@ -1,0 +1,109 @@
+{
+  "format": "stickloom_mixed_v1",
+  "composition": "full_canvas",
+  "title": "Example | Sliding guide",
+  "summary": "A fictional guide illustrates a moving collar and two independently composed orientations.",
+  "fiction": true,
+  "pacing": "natural",
+  "assets": [],
+  "scenes": [
+    {
+      "renderer": "fframes",
+      "title": "Guided travel",
+      "line": "The collar follows the rail along a single axis.",
+      "speaker": "Nex",
+      "explanation": "Keep the rail still while the collar moves along it.",
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#142b38\"/><text x=\"70\" y=\"130\" font-family=\"Segoe UI\" font-weight=\"700\" font-size=\"64\" fill=\"#e7f2f4\">Guided travel</text><path d=\"M150 400 h980\" stroke=\"#708d99\" stroke-width=\"22\" stroke-linecap=\"round\"/><rect id=\"collar\" x=\"186\" y=\"346\" width=\"128\" height=\"108\" rx=\"18\" fill=\"#6ed5e8\"/></svg>",
+          "animations": [
+            {
+              "target": "collar",
+              "property": "translate_x",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 1,
+                  "value": 760
+                }
+              ]
+            }
+          ]
+        },
+        "vertical": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 1280\"><rect width=\"720\" height=\"1280\" fill=\"#142b38\"/><text x=\"54\" y=\"154\" font-family=\"Segoe UI\" font-weight=\"700\" font-size=\"54\" fill=\"#e7f2f4\">Guided travel</text><text x=\"54\" y=\"260\" font-family=\"Segoe UI\" font-weight=\"700\" font-size=\"34\" fill=\"#e7f2f4\">The rail stays fixed</text><path d=\"M72 668 h580\" stroke=\"#708d99\" stroke-width=\"22\" stroke-linecap=\"round\"/><rect id=\"collar\" x=\"108\" y=\"614\" width=\"128\" height=\"108\" rx=\"18\" fill=\"#6ed5e8\"/></svg>",
+          "animations": [
+            {
+              "target": "collar",
+              "property": "translate_x",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 1,
+                  "value": 365
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "renderer": "fframes",
+      "title": "Compare positions",
+      "line": "Track its starting position as the collar moves forward.",
+      "speaker": "Nex",
+      "explanation": "Compare two aligned rails, with the upper or left collar fixed.",
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#142b38\"/><text x=\"70\" y=\"130\" font-family=\"Segoe UI\" font-weight=\"700\" font-size=\"64\" fill=\"#e7f2f4\">Compare positions</text><rect x=\"80\" y=\"250\" width=\"510\" height=\"330\" rx=\"20\" fill=\"#204455\"/><text x=\"110\" y=\"312\" font-family=\"Segoe UI\" font-weight=\"700\" font-size=\"37\" fill=\"#e7f2f4\">Reference</text><path d=\"M114 444 h440\" stroke=\"#708d99\" stroke-width=\"22\" stroke-linecap=\"round\"/><rect x=\"150\" y=\"390\" width=\"128\" height=\"108\" rx=\"18\" fill=\"#6ed5e8\"/><rect x=\"690\" y=\"250\" width=\"510\" height=\"330\" rx=\"20\" fill=\"#204455\"/><text x=\"720\" y=\"312\" font-family=\"Segoe UI\" font-weight=\"700\" font-size=\"37\" fill=\"#e7f2f4\">Travel</text><path d=\"M724 444 h440\" stroke=\"#708d99\" stroke-width=\"22\" stroke-linecap=\"round\"/><rect id=\"collar\" x=\"760\" y=\"390\" width=\"128\" height=\"108\" rx=\"18\" fill=\"#6ed5e8\"/></svg>",
+          "animations": [
+            {
+              "target": "collar",
+              "property": "translate_x",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 1,
+                  "value": 252
+                }
+              ]
+            }
+          ]
+        },
+        "vertical": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 1280\"><rect width=\"720\" height=\"1280\" fill=\"#142b38\"/><text x=\"54\" y=\"154\" font-family=\"Segoe UI\" font-weight=\"700\" font-size=\"54\" fill=\"#e7f2f4\">Compare positions</text><rect x=\"104\" y=\"248\" width=\"510\" height=\"330\" rx=\"20\" fill=\"#204455\"/><text x=\"134\" y=\"310\" font-family=\"Segoe UI\" font-weight=\"700\" font-size=\"37\" fill=\"#e7f2f4\">Reference</text><path d=\"M138 442 h440\" stroke=\"#708d99\" stroke-width=\"22\" stroke-linecap=\"round\"/><rect x=\"174\" y=\"388\" width=\"128\" height=\"108\" rx=\"18\" fill=\"#6ed5e8\"/><rect x=\"104\" y=\"674\" width=\"510\" height=\"330\" rx=\"20\" fill=\"#204455\"/><text x=\"134\" y=\"736\" font-family=\"Segoe UI\" font-weight=\"700\" font-size=\"37\" fill=\"#e7f2f4\">Travel</text><path d=\"M138 868 h440\" stroke=\"#708d99\" stroke-width=\"22\" stroke-linecap=\"round\"/><rect id=\"collar\" x=\"174\" y=\"814\" width=\"128\" height=\"108\" rx=\"18\" fill=\"#6ed5e8\"/></svg>",
+          "animations": [
+            {
+              "target": "collar",
+              "property": "translate_x",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 1,
+                  "value": 252
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

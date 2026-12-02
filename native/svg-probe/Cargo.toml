@@ -1,0 +1,12 @@
+[package]
+name = "stickloom-svg-probe"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+resvg = { version = "=0.50.0", default-features = false, features = ["text", "system-fonts", "raster-images"] }
+
+[workspace]

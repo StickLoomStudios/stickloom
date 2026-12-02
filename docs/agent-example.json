@@ -1,0 +1,133 @@
+{
+  "format": "stickloom_mixed_v1",
+  "composition": "full_canvas",
+  "title": "Follow the float",
+  "summary": "A tank cross section shows how a floating marker follows the water surface as a tank fills and drains.",
+  "fiction": false,
+  "pacing": "natural",
+  "assets": [],
+  "scenes": [
+    {
+      "renderer": "fframes",
+      "title": "Water rises",
+      "line": "As the tank fills, the floating marker rises from ten to thirty centimeters.",
+      "speaker": "Puck",
+      "explanation": "Raise the water and the marker together from the ten-centimeter mark to the thirty-centimeter mark.",
+      "duration_frames": 180,
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\">\n  <defs>\n    <linearGradient id=\"water-fill\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\" gradientUnits=\"objectBoundingBox\">\n      <stop offset=\"0\" stop-color=\"#28a69c\"/>\n      <stop offset=\".65\" stop-color=\"#146c73\"/>\n      <stop offset=\"1\" stop-color=\"#125863\"/>\n    </linearGradient>\n    <clipPath id=\"tank-window\"><rect x=\"720\" y=\"210\" width=\"370\" height=\"345\" rx=\"26\"/></clipPath>\n  </defs>\n  <rect width=\"1280\" height=\"720\" fill=\"#0a2029\"/>\n  <path d=\"M0 646H1280\" stroke=\"#30505a\" opacity=\".65\"/>\n  <rect x=\"633\" y=\"76\" width=\"575\" height=\"568\" rx=\"32\" fill=\"#112d37\" stroke=\"#30505a\" stroke-width=\"2\"/>\n  <rect x=\"72\" y=\"93\" width=\"36\" height=\"5\" rx=\"2.5\" fill=\"#70e1cf\"/>\n  <g font-family=\"Segoe UI\" fill=\"#eef6eb\">\n    <text x=\"122\" y=\"104\" fill=\"#a6c7c8\" font-size=\"23\" font-weight=\"700\">FLOATING MARKER</text>\n    <text x=\"68\" y=\"222\" font-size=\"87\" font-weight=\"700\">Water rises.</text>\n    <text x=\"76\" y=\"298\" fill=\"#bed6d8\" font-size=\"37\">The marker moves up</text>\n    <text x=\"76\" y=\"348\" fill=\"#bed6d8\" font-size=\"37\">with the surface.</text>\n    <path d=\"M76 416H546\" stroke=\"#30505a\" stroke-width=\"2\"/>\n    <circle cx=\"88\" cy=\"472\" r=\"10\" fill=\"#ffc464\"/>\n    <text x=\"115\" y=\"482\" font-size=\"27\">Floating marker</text>\n    <path d=\"M78 528h20\" stroke=\"#70e1cf\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <text x=\"115\" y=\"538\" font-size=\"27\">Water surface</text>\n    <path d=\"M77 585h23\" stroke=\"#b4c9ce\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/>\n    <text x=\"115\" y=\"594\" font-size=\"27\">Starting level at 10 cm</text>\n    <text x=\"720\" y=\"154\" font-size=\"29\" font-weight=\"700\">Tank cross section</text>\n    <text x=\"1125\" y=\"225\" fill=\"#a6c7c8\" font-size=\"22\" font-weight=\"700\">cm</text>\n  </g>\n  <rect x=\"720\" y=\"210\" width=\"370\" height=\"345\" rx=\"26\" fill=\"#0a2029\" stroke=\"#42616b\" stroke-width=\"4\"/>\n  <g clip-path=\"url(#tank-window)\">\n    <path d=\"M721 265H1090 M721 315H1090 M721 365H1090 M721 415H1090 M721 465H1090 M721 515H1090\" stroke=\"#294752\" stroke-width=\"2\"/>\n    <g id=\"water\">\n      <rect x=\"720\" y=\"465\" width=\"370\" height=\"410\" fill=\"url(#water-fill)\"/>\n      <path d=\"M720 465H1090\" stroke=\"#70e1cf\" stroke-width=\"5\"/>\n      <path d=\"M751 486h48m28 0h20m161 0h47m-282 35h30m110 0h51m40 0h19\" fill=\"none\" stroke=\"#78dace\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".65\"/>\n    </g>\n    <path d=\"M721 465H1090\" stroke=\"#e3f4f3\" stroke-width=\"2.5\" stroke-dasharray=\"8 8\" opacity=\".8\"/>\n    <g id=\"marker\">\n      <path d=\"M859 455h92l-13 20h-66z\" fill=\"#ffc464\" stroke=\"#142a32\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n      <path d=\"M894 455v-26a11 11 0 0 1 22 0v26\" fill=\"#ffc464\" stroke=\"#142a32\" stroke-width=\"3\"/>\n      <path d=\"M883 467h45\" stroke=\"#ae6a2e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n  </g>\n  <rect x=\"720\" y=\"210\" width=\"370\" height=\"345\" rx=\"26\" fill=\"none\" stroke=\"#53727a\" stroke-width=\"3\"/>\n  <path d=\"M1092 265h20m-20 50h10m-10 50h20m-20 50h10m-10 50h20m-20 50h10\" fill=\"none\" stroke=\"#96b8bf\" stroke-width=\"2.5\"/>\n  <g font-family=\"Segoe UI\" fill=\"#cfe0de\" font-size=\"27\">\n    <text x=\"1125\" y=\"274\">30</text>\n    <text x=\"1125\" y=\"374\">20</text>\n    <text x=\"1125\" y=\"474\">10</text>\n  </g>\n  <path d=\"M730 597h356\" stroke=\"#30505a\" stroke-width=\"2\"/>\n  <text x=\"908\" y=\"622\" text-anchor=\"middle\" font-family=\"Segoe UI\" font-size=\"21\" fill=\"#a6c7c8\">The scale stays fixed</text>\n</svg>\n",
+          "animations": [
+            {
+              "target": "water",
+              "property": "translate_y",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 0.19,
+                  "value": 0
+                },
+                {
+                  "at": 0.79,
+                  "value": -200
+                },
+                {
+                  "at": 1,
+                  "value": -200
+                }
+              ]
+            },
+            {
+              "target": "marker",
+              "property": "translate_y",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 0.19,
+                  "value": 0
+                },
+                {
+                  "at": 0.79,
+                  "value": -200
+                },
+                {
+                  "at": 1,
+                  "value": -200
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "renderer": "fframes",
+      "title": "Water falls",
+      "line": "As the tank drains, the marker follows the surface back down to ten centimeters.",
+      "speaker": "Puck",
+      "explanation": "Lower the water and the marker together while the scale remains fixed.",
+      "duration_frames": 180,
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1280 720\">\n  <defs>\n    <linearGradient id=\"water-fill\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\" gradientUnits=\"objectBoundingBox\">\n      <stop offset=\"0\" stop-color=\"#28a69c\"/>\n      <stop offset=\".65\" stop-color=\"#146c73\"/>\n      <stop offset=\"1\" stop-color=\"#125863\"/>\n    </linearGradient>\n    <clipPath id=\"tank-window\"><rect x=\"720\" y=\"210\" width=\"370\" height=\"345\" rx=\"26\"/></clipPath>\n  </defs>\n  <rect width=\"1280\" height=\"720\" fill=\"#0a2029\"/>\n  <path d=\"M0 646H1280\" stroke=\"#30505a\" opacity=\".65\"/>\n  <rect x=\"633\" y=\"76\" width=\"575\" height=\"568\" rx=\"32\" fill=\"#112d37\" stroke=\"#30505a\" stroke-width=\"2\"/>\n  <rect x=\"72\" y=\"93\" width=\"36\" height=\"5\" rx=\"2.5\" fill=\"#70e1cf\"/>\n  <g font-family=\"Segoe UI\" fill=\"#eef6eb\">\n    <text x=\"122\" y=\"104\" fill=\"#a6c7c8\" font-size=\"23\" font-weight=\"700\">FLOATING MARKER</text>\n    <text x=\"68\" y=\"222\" font-size=\"87\" font-weight=\"700\">Water falls.</text>\n    <text x=\"76\" y=\"298\" fill=\"#bed6d8\" font-size=\"37\">The marker moves down</text>\n    <text x=\"76\" y=\"348\" fill=\"#bed6d8\" font-size=\"37\">with the surface.</text>\n    <path d=\"M76 416H546\" stroke=\"#30505a\" stroke-width=\"2\"/>\n    <circle cx=\"88\" cy=\"472\" r=\"10\" fill=\"#ffc464\"/>\n    <text x=\"115\" y=\"482\" font-size=\"27\">Floating marker</text>\n    <path d=\"M78 528h20\" stroke=\"#70e1cf\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <text x=\"115\" y=\"538\" font-size=\"27\">Water surface</text>\n    <path d=\"M77 585h23\" stroke=\"#b4c9ce\" stroke-width=\"3\" stroke-dasharray=\"5 4\"/>\n    <text x=\"115\" y=\"594\" font-size=\"27\">Starting level at 30 cm</text>\n    <text x=\"720\" y=\"154\" font-size=\"29\" font-weight=\"700\">Tank cross section</text>\n    <text x=\"1125\" y=\"225\" fill=\"#a6c7c8\" font-size=\"22\" font-weight=\"700\">cm</text>\n  </g>\n  <rect x=\"720\" y=\"210\" width=\"370\" height=\"345\" rx=\"26\" fill=\"#0a2029\" stroke=\"#42616b\" stroke-width=\"4\"/>\n  <g clip-path=\"url(#tank-window)\">\n    <path d=\"M721 265H1090 M721 315H1090 M721 365H1090 M721 415H1090 M721 465H1090 M721 515H1090\" stroke=\"#294752\" stroke-width=\"2\"/>\n    <g id=\"water\">\n      <rect x=\"720\" y=\"465\" width=\"370\" height=\"410\" fill=\"url(#water-fill)\"/>\n      <path d=\"M720 465H1090\" stroke=\"#70e1cf\" stroke-width=\"5\"/>\n      <path d=\"M751 486h48m28 0h20m161 0h47m-282 35h30m110 0h51m40 0h19\" fill=\"none\" stroke=\"#78dace\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".65\"/>\n    </g>\n    <path d=\"M721 265H1090\" stroke=\"#e3f4f3\" stroke-width=\"2.5\" stroke-dasharray=\"8 8\" opacity=\".8\"/>\n    <g id=\"marker\">\n      <path d=\"M859 455h92l-13 20h-66z\" fill=\"#ffc464\" stroke=\"#142a32\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n      <path d=\"M894 455v-26a11 11 0 0 1 22 0v26\" fill=\"#ffc464\" stroke=\"#142a32\" stroke-width=\"3\"/>\n      <path d=\"M883 467h45\" stroke=\"#ae6a2e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    </g>\n  </g>\n  <rect x=\"720\" y=\"210\" width=\"370\" height=\"345\" rx=\"26\" fill=\"none\" stroke=\"#53727a\" stroke-width=\"3\"/>\n  <path d=\"M1092 265h20m-20 50h10m-10 50h20m-20 50h10m-10 50h20m-20 50h10\" fill=\"none\" stroke=\"#96b8bf\" stroke-width=\"2.5\"/>\n  <g font-family=\"Segoe UI\" fill=\"#cfe0de\" font-size=\"27\">\n    <text x=\"1125\" y=\"274\">30</text>\n    <text x=\"1125\" y=\"374\">20</text>\n    <text x=\"1125\" y=\"474\">10</text>\n  </g>\n  <path d=\"M730 597h356\" stroke=\"#30505a\" stroke-width=\"2\"/>\n  <text x=\"908\" y=\"622\" text-anchor=\"middle\" font-family=\"Segoe UI\" font-size=\"21\" fill=\"#a6c7c8\">The scale stays fixed</text>\n</svg>\n",
+          "animations": [
+            {
+              "target": "water",
+              "property": "translate_y",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": -200
+                },
+                {
+                  "at": 0.19,
+                  "value": -200
+                },
+                {
+                  "at": 0.79,
+                  "value": 0
+                },
+                {
+                  "at": 1,
+                  "value": 0
+                }
+              ]
+            },
+            {
+              "target": "marker",
+              "property": "translate_y",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": -200
+                },
+                {
+                  "at": 0.19,
+                  "value": -200
+                },
+                {
+                  "at": 0.79,
+                  "value": 0
+                },
+                {
+                  "at": 1,
+                  "value": 0
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

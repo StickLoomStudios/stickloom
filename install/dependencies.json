@@ -1,0 +1,37 @@
+{
+  "python": {
+    "label": "Python 3.12.16 (Astral Python Build Standalone; PSF and bundled notices)",
+    "bytes": 22379892,
+    "sha256": "952f83b16f7e8023bac5e1c48dba9e4c1b9a14d63341eb5433c05869093acb97",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.12.16%2B20261201-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+    "file": "python.tar.gz"
+  },
+  "ffmpeg": {
+    "label": "FFmpeg (BtbN shared GPL build)",
+    "bytes": 92527455,
+    "sha256": "0cad1b18be7c4b2f33bca6f64d2218259a04758fce08b0f7ca590b128176000e",
+    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45/ffmpeg-N-129410-g7deb6639f9-win64-gpl-shared.zip",
+    "file": "ffmpeg.zip"
+  },
+  "blender": {
+    "label": "Blender 4.5.17 LTS (GPL)",
+    "bytes": 398351060,
+    "sha256": "282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260c94bbec93803d",
+    "url": "https://download.blender.org/release/Blender4.5/blender-4.5.17-windows-x64.zip",
+    "file": "blender.zip"
+  },
+  "model": {
+    "label": "Kokoro FP16 ONNX (Apache-2.0)",
+    "bytes": 163527961,
+    "sha256": "f3a290d384fbb27966d462905c71a46cef9e5fd00516b40df32a0b4afe77ac96",
+    "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.fp16.onnx",
+    "file": "kokoro-v1.0.fp16.onnx"
+  },
+  "voices": {
+    "label": "Kokoro voice vectors (see model license guide)",
+    "bytes": 28214398,
+    "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+    "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin",
+    "file": "voices-v1.0.bin"
+  }
+}

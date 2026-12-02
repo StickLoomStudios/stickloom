@@ -1,0 +1,11 @@
+# Cache design
+
+The renderer has three stored stages. Exact exports reuse a verified MP4 and regenerate captions for the frame schedule. Speech clips are reused by content and model identity. Windows picture caching reuses independent lossless FFV1 clips when a film has an edit.
+
+The picture key records the selected artwork, animated tracks, layout, orientation, output dimensions, frame rate, per-scene frame count and local renderer identity. Full-canvas captions and narration are timed separately. In a diagram that paints the spoken line into the scene, that line participates in the picture key. SVG embeds its shapes and definitions with scene-local references. Default Windows font files, font registry values, FFmpeg binaries and renderer source affect the rendering signature. Custom Fontconfig bypasses picture reuse. The renderer preserves ordered cut timing by joining the lossless pictures and encoding the final sequence once.
+
+Receipts cover the frame count, size and SHA-256 of each stored picture. If a local cache record is damaged, the renderer redraws that scene. If the native tool cannot complete the picture path, the regular SVG path renders the film. Within a narration render, identical lines reuse the first generated clip with or without a disk cache. `stickloom cache-info DIRECTORY` counts pictures, movies and speech clips. `--cache-max-mib` limits writes by cooperating processes and defaults to 1024 MiB. The cap may skip caching while delivery continues. [Measured case](PERFORMANCE.md)
+
+## RC4 Windows qualification
+
+Nineteen rendered-and-decoded verification cases exercised unchanged delivery, artwork, silent captions, Puck transcript edits, retiming, a shared palette edit, orientation, resolution, installed-font inventory, renderer identity, file corruption and concurrent jobs against the installed Windows wheel. A middle-scene edit reused 152 of 228 lossless picture frames. A silent caption edit reused all pictures and retained identical MP4 bytes. A spoken transcript edit reused all pictures and two of three narration clips. Two overlapping jobs and the subsequent cache-only export reproduced the cold MP4 SHA-256. Font inventory changes and switching raster engines used separate entries. [Matrix runner](../benchmarks/oxide/verify_cache_matrix.py)

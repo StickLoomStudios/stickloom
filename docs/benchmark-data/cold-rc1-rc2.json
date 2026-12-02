@@ -1,0 +1,211 @@
+{
+  "project_sha256": "889eb9fff8375955bb3ec6bacaa4102dea16a01f89b298aa93b702465e78dcf8",
+  "ffmpeg": "ffmpeg version N-129410-g7deb6639f9-20261130 Copyright (c) 2000-2026 the FFmpeg developers",
+  "system": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 12,
+  "runs": [
+    {
+      "round": 1,
+      "candidate": "before",
+      "seconds": 49.65995590000057,
+      "receipt": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "frames": 399,
+        "scene_frames": [
+          133,
+          133,
+          133
+        ],
+        "narration": false,
+        "sha256": "b0bd118d81ecc779210681b7215555f0d08b779d1ca160908b01f324b6039387",
+        "cache_hit": false,
+        "reused_narration_scenes": 0,
+        "rendered_frames": 399,
+        "wall_seconds": 49.111499900000126,
+        "stages": {
+          "setup_and_lookup_seconds": 0.0025870000008580973,
+          "schedule_and_narration_seconds": 2.6300000172341242e-05,
+          "compose_seconds": 0.7527541999988898,
+          "encode_seconds": 47.84648729999935,
+          "verify_seconds": 0.4029389000006631
+        }
+      },
+      "decoded": "SHA256=cdd70f957e26e858b78ba25ef28764841704ccc1007bf9a6e6e2aa668cc1eab2"
+    },
+    {
+      "round": 1,
+      "candidate": "after",
+      "seconds": 27.719327500000873,
+      "receipt": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "frames": 399,
+        "scene_frames": [
+          133,
+          133,
+          133
+        ],
+        "narration": false,
+        "sha256": "b0bd118d81ecc779210681b7215555f0d08b779d1ca160908b01f324b6039387",
+        "cache_hit": false,
+        "reused_narration_scenes": 0,
+        "rendered_frames": 399,
+        "raster_workers": 2,
+        "serial_fallback": false,
+        "wall_seconds": 27.22333769999932,
+        "stages": {
+          "setup_and_lookup_seconds": 0.008639399999083253,
+          "schedule_and_narration_seconds": 2.4599999960628338e-05,
+          "compose_seconds": 0.15541490000032354,
+          "encode_seconds": 26.486459100000502,
+          "lane_layout_seconds": 0.11957249999977648,
+          "verify_seconds": 0.35687159999906726
+        }
+      },
+      "decoded": "SHA256=cdd70f957e26e858b78ba25ef28764841704ccc1007bf9a6e6e2aa668cc1eab2"
+    },
+    {
+      "round": 2,
+      "candidate": "after",
+      "seconds": 28.199921900000845,
+      "receipt": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "frames": 399,
+        "scene_frames": [
+          133,
+          133,
+          133
+        ],
+        "narration": false,
+        "sha256": "b0bd118d81ecc779210681b7215555f0d08b779d1ca160908b01f324b6039387",
+        "cache_hit": false,
+        "reused_narration_scenes": 0,
+        "rendered_frames": 399,
+        "raster_workers": 2,
+        "serial_fallback": false,
+        "wall_seconds": 27.718238499999643,
+        "stages": {
+          "setup_and_lookup_seconds": 0.0018139000003429828,
+          "schedule_and_narration_seconds": 1.9800001609837636e-05,
+          "compose_seconds": 0.15081020000070566,
+          "encode_seconds": 26.97913630000039,
+          "lane_layout_seconds": 0.11031249999905413,
+          "verify_seconds": 0.38289350000013656
+        }
+      },
+      "decoded": "SHA256=cdd70f957e26e858b78ba25ef28764841704ccc1007bf9a6e6e2aa668cc1eab2"
+    },
+    {
+      "round": 2,
+      "candidate": "before",
+      "seconds": 51.7489530999992,
+      "receipt": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "frames": 399,
+        "scene_frames": [
+          133,
+          133,
+          133
+        ],
+        "narration": false,
+        "sha256": "b0bd118d81ecc779210681b7215555f0d08b779d1ca160908b01f324b6039387",
+        "cache_hit": false,
+        "reused_narration_scenes": 0,
+        "rendered_frames": 399,
+        "wall_seconds": 51.315823299999465,
+        "stages": {
+          "setup_and_lookup_seconds": 0.001938999999765656,
+          "schedule_and_narration_seconds": 2.320000021427404e-05,
+          "compose_seconds": 0.5433671999999206,
+          "encode_seconds": 50.29834269999992,
+          "verify_seconds": 0.3768966999996337
+        }
+      },
+      "decoded": "SHA256=cdd70f957e26e858b78ba25ef28764841704ccc1007bf9a6e6e2aa668cc1eab2"
+    },
+    {
+      "round": 3,
+      "candidate": "before",
+      "seconds": 51.180043399999704,
+      "receipt": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "frames": 399,
+        "scene_frames": [
+          133,
+          133,
+          133
+        ],
+        "narration": false,
+        "sha256": "b0bd118d81ecc779210681b7215555f0d08b779d1ca160908b01f324b6039387",
+        "cache_hit": false,
+        "reused_narration_scenes": 0,
+        "rendered_frames": 399,
+        "wall_seconds": 50.72006429999965,
+        "stages": {
+          "setup_and_lookup_seconds": 0.0017748000009305542,
+          "schedule_and_narration_seconds": 1.6999998479150236e-05,
+          "compose_seconds": 0.5719670000016777,
+          "encode_seconds": 49.67310219999854,
+          "verify_seconds": 0.3714305000012246
+        }
+      },
+      "decoded": "SHA256=cdd70f957e26e858b78ba25ef28764841704ccc1007bf9a6e6e2aa668cc1eab2"
+    },
+    {
+      "round": 3,
+      "candidate": "after",
+      "seconds": 33.1745475000007,
+      "receipt": {
+        "width": 1280,
+        "height": 720,
+        "fps": 30,
+        "frames": 399,
+        "scene_frames": [
+          133,
+          133,
+          133
+        ],
+        "narration": false,
+        "sha256": "b0bd118d81ecc779210681b7215555f0d08b779d1ca160908b01f324b6039387",
+        "cache_hit": false,
+        "reused_narration_scenes": 0,
+        "rendered_frames": 399,
+        "raster_workers": 2,
+        "serial_fallback": false,
+        "wall_seconds": 32.546876300000804,
+        "stages": {
+          "setup_and_lookup_seconds": 0.0019501000006130198,
+          "schedule_and_narration_seconds": 2.029999996011611e-05,
+          "compose_seconds": 0.18518539999968198,
+          "encode_seconds": 31.740962200001377,
+          "lane_layout_seconds": 0.1207457999989856,
+          "verify_seconds": 0.3863707999989856
+        }
+      },
+      "decoded": "SHA256=cdd70f957e26e858b78ba25ef28764841704ccc1007bf9a6e6e2aa668cc1eab2"
+    }
+  ],
+  "summary": {
+    "before": {
+      "median_seconds": 51.180043399999704,
+      "min_seconds": 49.65995590000057,
+      "max_seconds": 51.7489530999992,
+      "sample_sd_seconds": 1.0799871570231174
+    },
+    "after": {
+      "median_seconds": 28.199921900000845,
+      "min_seconds": 27.719327500000873,
+      "max_seconds": 33.1745475000007,
+      "sample_sd_seconds": 3.020411011928767
+    }
+  }
+}

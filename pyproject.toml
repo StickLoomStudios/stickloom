@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stickloom"
+version = "0.1.0rc4"
+description = "Local animation production with editable data-only projects"
+readme = "README.md"
+license = "Apache-2.0 AND GPL-3.0-or-later"
+license-files = ["LICENSE", "LICENSES/*.txt", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic>=2.13.4,<3"]
+
+[project.optional-dependencies]
+narration = ["kokoro-onnx==0.6.1"]
+three-d = ["jsonschema>=4.24,<5", "Pillow>=13,<14", "numpy>=2.2,<3"]
+
+[project.scripts]
+stickloom = "stickloom.cli:main"
+
+[tool.setuptools.package-data]
+stickloom = ["examples/*.json", "examples/*.md", "schemas/*.json", "studio_assets/*"]
+
+"stickloom.threed" = ["production.schema.json"]

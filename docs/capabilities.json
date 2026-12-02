@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0rc4",
+  "runtime_probe": "stickloom doctor",
+  "extended_probe": "python release/check_environment.py",
+  "platforms": {
+    "windows_x64": "guided install and 2D/3D qualified",
+    "ubuntu_24_04_wsl2": "wheel, 2D, narration and 3D validation qualified",
+    "macos": "unqualified"
+  },
+  "formats": {
+    "stickloom_mixed_v1": {
+      "validate": "stickloom validate PROJECT",
+      "schema": "stickloom schema",
+      "preview": "stickloom render PROJECT NEW_DIRECTORY --resolution 360p",
+      "resolutions": [
+        "360p",
+        "720p",
+        "1080p"
+      ],
+      "fps": 30
+    },
+    "stickloom_3d_v1": {
+      "validate": "stickloom 3d validate PROJECT",
+      "schema": "../src/stickloom/threed/production.schema.json",
+      "preview": "stickloom 3d --output JOB_DIRECTORY --profile preview run PROJECT"
+    },
+    "stickloom_montage_v1": {
+      "validate": "stickloom mix PROJECT UNUSED_DIRECTORY --validate",
+      "fps": 30,
+      "composition": "ordered separate clips"
+    }
+  },
+  "outputs": [
+    "MP4",
+    "WebVTT",
+    "editable JSON",
+    "render receipt"
+  ],
+  "examples": "stickloom example --help",
+  "windows_native": {
+    "studio": "Laravel Rust loopback server in the guided Windows bundle",
+    "renderer": "native SVG on eligible complex 2D projects with the native renderer installed",
+    "compatibility_export": "stickloom render PROJECT NEW_DIRECTORY --raster compatibility"
+  },
+  "boundaries": [
+    "data-only SVG allowlist and local targets",
+    "data-only Blender geometry and tracks",
+    "no layered mixed compositions",
+    "local execution required to render"
+  ],
+  "dependency_probe_installs": false
+}

@@ -1,0 +1,15 @@
+name: Feature request
+description: Describe a creative or engineering workflow StickLoom should support.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: The project or workflow
+      description: Describe what you are trying to make and the current difficulty.
+    validations:
+      required: true
+  - type: textarea
+    id: fit
+    attributes:
+      label: How you would verify it
+      description: A small example and an observable outcome are welcome.

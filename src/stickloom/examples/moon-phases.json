@@ -1,0 +1,587 @@
+{
+  "format": "stickloom_mixed_v1",
+  "composition": "full_canvas",
+  "title": "Why the Moon changes shape",
+  "summary": "An overhead diagram and an Earth-view inset explain lunar phases. Sizes and distances are schematic.",
+  "fiction": false,
+  "pacing": "natural",
+  "assets": [],
+  "scenes": [
+    {
+      "renderer": "fframes",
+      "title": "Sunlight on the Moon",
+      "line": "Half the Moon is lit by the Sun. From Earth, we see different portions of that lit half.",
+      "speaker": "Puck",
+      "explanation": "Illustrate the beat in Sunlight on the Moon.",
+      "duration_frames": 225,
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg viewBox=\"0 0 1280 720\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"1280\" height=\"720\" fill=\"url(#bg)\" /><circle cx=\"1076\" cy=\"376\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"824\" cy=\"41\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"113\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"340\" cy=\"23\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"923\" cy=\"402\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"929\" cy=\"404\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"678\" cy=\"299\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"807\" cy=\"559\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"750\" cy=\"53\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"554\" cy=\"213\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1102\" cy=\"677\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1116\" cy=\"655\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1010\" cy=\"323\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"40\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"362\" cy=\"261\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"944\" cy=\"258\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1112\" cy=\"389\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1184\" cy=\"282\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"854\" cy=\"710\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1279\" cy=\"520\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1209\" cy=\"0\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"610\" cy=\"193\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"973\" cy=\"59\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"966\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"779\" cy=\"202\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"199\" cy=\"399\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"388\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"209\" cy=\"173\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"446\" cy=\"574\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"922\" cy=\"213\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"212\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"749\" cy=\"131\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"609\" cy=\"684\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"73\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1278\" cy=\"259\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"513\" cy=\"43\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"868\" cy=\"564\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"16\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"9\" cy=\"280\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"839\" cy=\"492\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"245\" cy=\"240\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1000\" cy=\"656\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"431\" cy=\"537\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1028\" cy=\"555\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1045\" cy=\"559\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1174\" cy=\"292\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"25\" cy=\"434\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1273\" cy=\"553\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"24\" cy=\"166\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"533\" cy=\"646\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1204\" cy=\"33\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"918\" cy=\"676\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1150\" cy=\"206\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"96\" y=\"68\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"96\" y=\"125\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"61\" font-weight=\"600\" text-anchor=\"start\">One side stays lit</text><circle cx=\"127\" cy=\"389\" r=\"41\" fill=\"#ffd299\" /><text x=\"127\" y=\"459\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"182\" y1=\"337\" x2=\"471\" y2=\"337\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 337 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"389\" x2=\"471\" y2=\"389\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 389 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"441\" x2=\"471\" y2=\"441\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 441 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"678\" cy=\"389\" r=\"171\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"678\" cy=\"389\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"668\" cy=\"382\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"693\" cy=\"397\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"678\" y=\"461\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(678 389)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"171\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"171\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"507\" cy=\"389\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M507 357 A32 32 0 0 0 507 421Z\" fill=\"#ffe2b8\"/><circle cx=\"507\" cy=\"389\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"951\" y=\"279\" width=\"248\" height=\"220\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"1075\" y=\"306\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"1075\" cy=\"399\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><text x=\"1075\" y=\"485\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">New Moon</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 220
+                },
+                {
+                  "at": 1,
+                  "value": 188
+                }
+              ]
+            }
+          ]
+        },
+        "vertical": {
+          "svg": "<svg viewBox=\"0 0 720 1280\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"720\" height=\"1280\" fill=\"url(#bg)\" /><circle cx=\"538\" cy=\"753\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"412\" cy=\"82\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"226\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"170\" cy=\"46\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"805\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"808\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"339\" cy=\"598\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"403\" cy=\"1118\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"375\" cy=\"106\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"277\" cy=\"427\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"456\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"655\" cy=\"1252\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"505\" cy=\"647\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"20\" cy=\"867\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"181\" cy=\"523\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"472\" cy=\"516\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"653\" cy=\"1112\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"579\" cy=\"1184\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"640\" cy=\"854\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"710\" cy=\"588\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"520\" cy=\"332\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"0\" cy=\"610\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"502\" cy=\"973\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"119\" cy=\"966\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"779\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"661\" cy=\"199\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"232\" cy=\"776\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"104\" cy=\"346\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"223\" cy=\"1148\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"427\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"424\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"374\" cy=\"263\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"609\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"155\" cy=\"73\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"10\" cy=\"1278\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"286\" cy=\"513\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"577\" cy=\"868\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"193\" cy=\"16\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"44\" cy=\"9\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"539\" cy=\"839\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"225\" cy=\"245\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"600\" cy=\"1000\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"261\" cy=\"431\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"116\" cy=\"1028\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"238\" cy=\"1045\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"559\" cy=\"5\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"292\" cy=\"25\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"220\" cy=\"1273\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"322\" cy=\"24\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"240\" cy=\"533\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"21\" cy=\"1204\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"590\" cy=\"918\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"1150\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"54\" y=\"97\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"54\" y=\"154\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"46\" font-weight=\"600\" text-anchor=\"start\">One side stays lit</text><circle cx=\"64\" cy=\"589\" r=\"41\" fill=\"#ffd299\" /><text x=\"64\" y=\"659\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"119\" y1=\"537\" x2=\"184\" y2=\"537\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 537 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"589\" x2=\"184\" y2=\"589\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 589 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"641\" x2=\"184\" y2=\"641\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 641 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"396\" cy=\"589\" r=\"176\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"396\" cy=\"589\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"386\" cy=\"582\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"411\" cy=\"597\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"396\" y=\"661\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(396 589)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"176\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"176\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"220\" cy=\"589\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M220 557 A32 32 0 0 0 220 621Z\" fill=\"#ffe2b8\"/><circle cx=\"220\" cy=\"589\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"132\" y=\"889\" width=\"456\" height=\"182\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"360\" y=\"916\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"360\" cy=\"990\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><text x=\"360\" y=\"1057\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">New Moon</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 220
+                },
+                {
+                  "at": 1,
+                  "value": 188
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "renderer": "fframes",
+      "title": "New Moon",
+      "line": "At new moon, the Moon is roughly between Earth and the Sun. The bright half faces away from us.",
+      "speaker": "Puck",
+      "explanation": "Illustrate the beat in New Moon.",
+      "duration_frames": 225,
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg viewBox=\"0 0 1280 720\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"1280\" height=\"720\" fill=\"url(#bg)\" /><circle cx=\"1076\" cy=\"376\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"824\" cy=\"41\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"113\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"340\" cy=\"23\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"923\" cy=\"402\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"929\" cy=\"404\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"678\" cy=\"299\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"807\" cy=\"559\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"750\" cy=\"53\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"554\" cy=\"213\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1102\" cy=\"677\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1116\" cy=\"655\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1010\" cy=\"323\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"40\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"362\" cy=\"261\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"944\" cy=\"258\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1112\" cy=\"389\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1184\" cy=\"282\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"854\" cy=\"710\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1279\" cy=\"520\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1209\" cy=\"0\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"610\" cy=\"193\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"973\" cy=\"59\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"966\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"779\" cy=\"202\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"199\" cy=\"399\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"388\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"209\" cy=\"173\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"446\" cy=\"574\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"922\" cy=\"213\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"212\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"749\" cy=\"131\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"609\" cy=\"684\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"73\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1278\" cy=\"259\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"513\" cy=\"43\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"868\" cy=\"564\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"16\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"9\" cy=\"280\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"839\" cy=\"492\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"245\" cy=\"240\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1000\" cy=\"656\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"431\" cy=\"537\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1028\" cy=\"555\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1045\" cy=\"559\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1174\" cy=\"292\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"25\" cy=\"434\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1273\" cy=\"553\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"24\" cy=\"166\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"533\" cy=\"646\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1204\" cy=\"33\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"918\" cy=\"676\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1150\" cy=\"206\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"96\" y=\"68\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"96\" y=\"125\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"61\" font-weight=\"600\" text-anchor=\"start\">New Moon</text><circle cx=\"127\" cy=\"389\" r=\"41\" fill=\"#ffd299\" /><text x=\"127\" y=\"459\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"182\" y1=\"337\" x2=\"471\" y2=\"337\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 337 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"389\" x2=\"471\" y2=\"389\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 389 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"441\" x2=\"471\" y2=\"441\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 441 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"678\" cy=\"389\" r=\"171\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"678\" cy=\"389\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"668\" cy=\"382\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"693\" cy=\"397\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"678\" y=\"461\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(678 389)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"171\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"171\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"507\" cy=\"389\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M507 357 A32 32 0 0 0 507 421Z\" fill=\"#ffe2b8\"/><circle cx=\"507\" cy=\"389\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"951\" y=\"279\" width=\"248\" height=\"220\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"1075\" y=\"306\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"1075\" cy=\"399\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><text x=\"1075\" y=\"485\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">New Moon</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 220
+                },
+                {
+                  "at": 1,
+                  "value": 188
+                }
+              ]
+            }
+          ]
+        },
+        "vertical": {
+          "svg": "<svg viewBox=\"0 0 720 1280\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"720\" height=\"1280\" fill=\"url(#bg)\" /><circle cx=\"538\" cy=\"753\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"412\" cy=\"82\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"226\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"170\" cy=\"46\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"805\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"808\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"339\" cy=\"598\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"403\" cy=\"1118\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"375\" cy=\"106\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"277\" cy=\"427\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"456\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"655\" cy=\"1252\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"505\" cy=\"647\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"20\" cy=\"867\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"181\" cy=\"523\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"472\" cy=\"516\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"653\" cy=\"1112\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"579\" cy=\"1184\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"640\" cy=\"854\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"710\" cy=\"588\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"520\" cy=\"332\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"0\" cy=\"610\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"502\" cy=\"973\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"119\" cy=\"966\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"779\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"661\" cy=\"199\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"232\" cy=\"776\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"104\" cy=\"346\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"223\" cy=\"1148\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"427\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"424\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"374\" cy=\"263\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"609\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"155\" cy=\"73\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"10\" cy=\"1278\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"286\" cy=\"513\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"577\" cy=\"868\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"193\" cy=\"16\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"44\" cy=\"9\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"539\" cy=\"839\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"225\" cy=\"245\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"600\" cy=\"1000\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"261\" cy=\"431\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"116\" cy=\"1028\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"238\" cy=\"1045\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"559\" cy=\"5\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"292\" cy=\"25\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"220\" cy=\"1273\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"322\" cy=\"24\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"240\" cy=\"533\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"21\" cy=\"1204\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"590\" cy=\"918\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"1150\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"54\" y=\"97\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"54\" y=\"154\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"46\" font-weight=\"600\" text-anchor=\"start\">New Moon</text><circle cx=\"64\" cy=\"589\" r=\"41\" fill=\"#ffd299\" /><text x=\"64\" y=\"659\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"119\" y1=\"537\" x2=\"184\" y2=\"537\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 537 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"589\" x2=\"184\" y2=\"589\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 589 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"641\" x2=\"184\" y2=\"641\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 641 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"396\" cy=\"589\" r=\"176\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"396\" cy=\"589\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"386\" cy=\"582\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"411\" cy=\"597\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"396\" y=\"661\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(396 589)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"176\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"176\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"220\" cy=\"589\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M220 557 A32 32 0 0 0 220 621Z\" fill=\"#ffe2b8\"/><circle cx=\"220\" cy=\"589\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"132\" y=\"889\" width=\"456\" height=\"182\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"360\" y=\"916\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"360\" cy=\"990\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><text x=\"360\" y=\"1057\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">New Moon</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 220
+                },
+                {
+                  "at": 1,
+                  "value": 188
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "renderer": "fframes",
+      "title": "First quarter",
+      "line": "A week later, we see half of the sunlit face. This is first quarter, one quarter of the way round.",
+      "speaker": "Puck",
+      "explanation": "Illustrate the beat in First quarter.",
+      "duration_frames": 225,
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg viewBox=\"0 0 1280 720\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"1280\" height=\"720\" fill=\"url(#bg)\" /><circle cx=\"1076\" cy=\"376\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"824\" cy=\"41\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"113\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"340\" cy=\"23\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"923\" cy=\"402\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"929\" cy=\"404\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"678\" cy=\"299\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"807\" cy=\"559\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"750\" cy=\"53\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"554\" cy=\"213\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1102\" cy=\"677\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1116\" cy=\"655\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1010\" cy=\"323\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"40\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"362\" cy=\"261\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"944\" cy=\"258\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1112\" cy=\"389\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1184\" cy=\"282\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"854\" cy=\"710\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1279\" cy=\"520\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1209\" cy=\"0\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"610\" cy=\"193\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"973\" cy=\"59\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"966\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"779\" cy=\"202\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"199\" cy=\"399\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"388\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"209\" cy=\"173\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"446\" cy=\"574\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"922\" cy=\"213\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"212\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"749\" cy=\"131\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"609\" cy=\"684\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"73\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1278\" cy=\"259\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"513\" cy=\"43\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"868\" cy=\"564\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"16\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"9\" cy=\"280\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"839\" cy=\"492\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"245\" cy=\"240\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1000\" cy=\"656\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"431\" cy=\"537\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1028\" cy=\"555\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1045\" cy=\"559\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1174\" cy=\"292\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"25\" cy=\"434\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1273\" cy=\"553\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"24\" cy=\"166\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"533\" cy=\"646\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1204\" cy=\"33\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"918\" cy=\"676\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1150\" cy=\"206\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"96\" y=\"68\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"96\" y=\"125\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"61\" font-weight=\"600\" text-anchor=\"start\">First quarter</text><circle cx=\"127\" cy=\"389\" r=\"41\" fill=\"#ffd299\" /><text x=\"127\" y=\"459\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"182\" y1=\"337\" x2=\"471\" y2=\"337\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 337 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"389\" x2=\"471\" y2=\"389\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 389 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"441\" x2=\"471\" y2=\"441\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 441 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"678\" cy=\"389\" r=\"171\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"678\" cy=\"389\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"668\" cy=\"382\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"693\" cy=\"397\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"678\" y=\"461\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(678 389)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"171\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"171\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"678\" cy=\"560\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M678 528 A32 32 0 0 0 678 592Z\" fill=\"#ffe2b8\"/><circle cx=\"678\" cy=\"560\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"951\" y=\"279\" width=\"248\" height=\"220\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"1075\" y=\"306\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"1075\" cy=\"399\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><path d=\"M1075 351 A48 48 0 0 1 1075 447Z\" fill=\"#ffe2b8\"/><text x=\"1075\" y=\"485\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">First quarter</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 130
+                },
+                {
+                  "at": 1,
+                  "value": 98
+                }
+              ]
+            }
+          ]
+        },
+        "vertical": {
+          "svg": "<svg viewBox=\"0 0 720 1280\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"720\" height=\"1280\" fill=\"url(#bg)\" /><circle cx=\"538\" cy=\"753\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"412\" cy=\"82\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"226\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"170\" cy=\"46\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"805\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"808\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"339\" cy=\"598\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"403\" cy=\"1118\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"375\" cy=\"106\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"277\" cy=\"427\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"456\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"655\" cy=\"1252\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"505\" cy=\"647\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"20\" cy=\"867\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"181\" cy=\"523\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"472\" cy=\"516\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"653\" cy=\"1112\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"579\" cy=\"1184\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"640\" cy=\"854\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"710\" cy=\"588\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"520\" cy=\"332\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"0\" cy=\"610\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"502\" cy=\"973\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"119\" cy=\"966\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"779\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"661\" cy=\"199\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"232\" cy=\"776\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"104\" cy=\"346\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"223\" cy=\"1148\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"427\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"424\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"374\" cy=\"263\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"609\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"155\" cy=\"73\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"10\" cy=\"1278\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"286\" cy=\"513\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"577\" cy=\"868\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"193\" cy=\"16\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"44\" cy=\"9\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"539\" cy=\"839\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"225\" cy=\"245\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"600\" cy=\"1000\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"261\" cy=\"431\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"116\" cy=\"1028\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"238\" cy=\"1045\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"559\" cy=\"5\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"292\" cy=\"25\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"220\" cy=\"1273\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"322\" cy=\"24\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"240\" cy=\"533\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"21\" cy=\"1204\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"590\" cy=\"918\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"1150\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"54\" y=\"97\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"54\" y=\"154\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"46\" font-weight=\"600\" text-anchor=\"start\">First quarter</text><circle cx=\"64\" cy=\"589\" r=\"41\" fill=\"#ffd299\" /><text x=\"64\" y=\"659\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"119\" y1=\"537\" x2=\"184\" y2=\"537\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 537 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"589\" x2=\"184\" y2=\"589\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 589 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"641\" x2=\"184\" y2=\"641\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 641 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"396\" cy=\"589\" r=\"176\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"396\" cy=\"589\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"386\" cy=\"582\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"411\" cy=\"597\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"396\" y=\"661\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(396 589)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"176\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"176\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"396\" cy=\"765\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M396 733 A32 32 0 0 0 396 797Z\" fill=\"#ffe2b8\"/><circle cx=\"396\" cy=\"765\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"132\" y=\"889\" width=\"456\" height=\"182\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"360\" y=\"916\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"360\" cy=\"990\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><path d=\"M360 942 A48 48 0 0 1 360 1038Z\" fill=\"#ffe2b8\"/><text x=\"360\" y=\"1057\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">First quarter</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 130
+                },
+                {
+                  "at": 1,
+                  "value": 98
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "renderer": "fframes",
+      "title": "Full Moon",
+      "line": "When the Moon is opposite the Sun in our sky, the side facing Earth looks fully lit.",
+      "speaker": "Puck",
+      "explanation": "Illustrate the beat in Full Moon.",
+      "duration_frames": 225,
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg viewBox=\"0 0 1280 720\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"1280\" height=\"720\" fill=\"url(#bg)\" /><circle cx=\"1076\" cy=\"376\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"824\" cy=\"41\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"113\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"340\" cy=\"23\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"923\" cy=\"402\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"929\" cy=\"404\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"678\" cy=\"299\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"807\" cy=\"559\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"750\" cy=\"53\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"554\" cy=\"213\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1102\" cy=\"677\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1116\" cy=\"655\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1010\" cy=\"323\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"40\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"362\" cy=\"261\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"944\" cy=\"258\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1112\" cy=\"389\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1184\" cy=\"282\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"854\" cy=\"710\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1279\" cy=\"520\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1209\" cy=\"0\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"610\" cy=\"193\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"973\" cy=\"59\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"966\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"779\" cy=\"202\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"199\" cy=\"399\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"388\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"209\" cy=\"173\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"446\" cy=\"574\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"922\" cy=\"213\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"212\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"749\" cy=\"131\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"609\" cy=\"684\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"73\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1278\" cy=\"259\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"513\" cy=\"43\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"868\" cy=\"564\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"16\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"9\" cy=\"280\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"839\" cy=\"492\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"245\" cy=\"240\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1000\" cy=\"656\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"431\" cy=\"537\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1028\" cy=\"555\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1045\" cy=\"559\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1174\" cy=\"292\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"25\" cy=\"434\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1273\" cy=\"553\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"24\" cy=\"166\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"533\" cy=\"646\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1204\" cy=\"33\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"918\" cy=\"676\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1150\" cy=\"206\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"96\" y=\"68\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"96\" y=\"125\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"61\" font-weight=\"600\" text-anchor=\"start\">Full Moon</text><circle cx=\"127\" cy=\"389\" r=\"41\" fill=\"#ffd299\" /><text x=\"127\" y=\"459\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"182\" y1=\"337\" x2=\"471\" y2=\"337\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 337 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"389\" x2=\"471\" y2=\"389\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 389 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"441\" x2=\"471\" y2=\"441\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 441 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"678\" cy=\"389\" r=\"171\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"678\" cy=\"389\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"668\" cy=\"382\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"693\" cy=\"397\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"678\" y=\"461\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(678 389)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"171\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"171\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"849\" cy=\"389\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M849 357 A32 32 0 0 0 849 421Z\" fill=\"#ffe2b8\"/><circle cx=\"849\" cy=\"389\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"951\" y=\"279\" width=\"248\" height=\"220\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"1075\" y=\"306\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"1075\" cy=\"399\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><circle cx=\"1075\" cy=\"399\" r=\"48\" fill=\"#ffe2b8\" /><text x=\"1075\" y=\"485\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">Full Moon</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 40
+                },
+                {
+                  "at": 1,
+                  "value": 8
+                }
+              ]
+            }
+          ]
+        },
+        "vertical": {
+          "svg": "<svg viewBox=\"0 0 720 1280\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"720\" height=\"1280\" fill=\"url(#bg)\" /><circle cx=\"538\" cy=\"753\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"412\" cy=\"82\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"226\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"170\" cy=\"46\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"805\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"808\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"339\" cy=\"598\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"403\" cy=\"1118\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"375\" cy=\"106\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"277\" cy=\"427\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"456\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"655\" cy=\"1252\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"505\" cy=\"647\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"20\" cy=\"867\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"181\" cy=\"523\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"472\" cy=\"516\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"653\" cy=\"1112\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"579\" cy=\"1184\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"640\" cy=\"854\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"710\" cy=\"588\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"520\" cy=\"332\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"0\" cy=\"610\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"502\" cy=\"973\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"119\" cy=\"966\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"779\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"661\" cy=\"199\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"232\" cy=\"776\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"104\" cy=\"346\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"223\" cy=\"1148\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"427\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"424\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"374\" cy=\"263\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"609\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"155\" cy=\"73\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"10\" cy=\"1278\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"286\" cy=\"513\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"577\" cy=\"868\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"193\" cy=\"16\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"44\" cy=\"9\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"539\" cy=\"839\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"225\" cy=\"245\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"600\" cy=\"1000\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"261\" cy=\"431\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"116\" cy=\"1028\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"238\" cy=\"1045\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"559\" cy=\"5\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"292\" cy=\"25\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"220\" cy=\"1273\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"322\" cy=\"24\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"240\" cy=\"533\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"21\" cy=\"1204\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"590\" cy=\"918\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"1150\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"54\" y=\"97\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"54\" y=\"154\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"46\" font-weight=\"600\" text-anchor=\"start\">Full Moon</text><circle cx=\"64\" cy=\"589\" r=\"41\" fill=\"#ffd299\" /><text x=\"64\" y=\"659\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"119\" y1=\"537\" x2=\"184\" y2=\"537\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 537 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"589\" x2=\"184\" y2=\"589\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 589 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"641\" x2=\"184\" y2=\"641\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 641 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"396\" cy=\"589\" r=\"176\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"396\" cy=\"589\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"386\" cy=\"582\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"411\" cy=\"597\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"396\" y=\"661\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(396 589)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"176\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"176\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"572\" cy=\"589\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M572 557 A32 32 0 0 0 572 621Z\" fill=\"#ffe2b8\"/><circle cx=\"572\" cy=\"589\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"132\" y=\"889\" width=\"456\" height=\"182\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"360\" y=\"916\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"360\" cy=\"990\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><circle cx=\"360\" cy=\"990\" r=\"48\" fill=\"#ffe2b8\" /><text x=\"360\" y=\"1057\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">Full Moon</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 40
+                },
+                {
+                  "at": 1,
+                  "value": 8
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "renderer": "fframes",
+      "title": "Last quarter",
+      "line": "At last quarter we again see half a disk, but the opposite side is bright.",
+      "speaker": "Puck",
+      "explanation": "Illustrate the beat in Last quarter.",
+      "duration_frames": 225,
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg viewBox=\"0 0 1280 720\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"1280\" height=\"720\" fill=\"url(#bg)\" /><circle cx=\"1076\" cy=\"376\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"824\" cy=\"41\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"113\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"340\" cy=\"23\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"923\" cy=\"402\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"929\" cy=\"404\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"678\" cy=\"299\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"807\" cy=\"559\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"750\" cy=\"53\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"554\" cy=\"213\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1102\" cy=\"677\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1116\" cy=\"655\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1010\" cy=\"323\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"40\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"362\" cy=\"261\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"944\" cy=\"258\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1112\" cy=\"389\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1184\" cy=\"282\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"854\" cy=\"710\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1279\" cy=\"520\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1209\" cy=\"0\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"610\" cy=\"193\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"973\" cy=\"59\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"966\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"779\" cy=\"202\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"199\" cy=\"399\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"388\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"209\" cy=\"173\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"446\" cy=\"574\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"922\" cy=\"213\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"212\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"749\" cy=\"131\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"609\" cy=\"684\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"73\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1278\" cy=\"259\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"513\" cy=\"43\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"868\" cy=\"564\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"16\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"9\" cy=\"280\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"839\" cy=\"492\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"245\" cy=\"240\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1000\" cy=\"656\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"431\" cy=\"537\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1028\" cy=\"555\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1045\" cy=\"559\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1174\" cy=\"292\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"25\" cy=\"434\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1273\" cy=\"553\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"24\" cy=\"166\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"533\" cy=\"646\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1204\" cy=\"33\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"918\" cy=\"676\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1150\" cy=\"206\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"96\" y=\"68\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"96\" y=\"125\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"61\" font-weight=\"600\" text-anchor=\"start\">Last quarter</text><circle cx=\"127\" cy=\"389\" r=\"41\" fill=\"#ffd299\" /><text x=\"127\" y=\"459\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"182\" y1=\"337\" x2=\"471\" y2=\"337\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 337 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"389\" x2=\"471\" y2=\"389\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 389 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"441\" x2=\"471\" y2=\"441\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 441 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"678\" cy=\"389\" r=\"171\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"678\" cy=\"389\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"668\" cy=\"382\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"693\" cy=\"397\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"678\" y=\"461\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(678 389)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"171\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"171\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"678\" cy=\"218\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M678 186 A32 32 0 0 0 678 250Z\" fill=\"#ffe2b8\"/><circle cx=\"678\" cy=\"218\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"951\" y=\"279\" width=\"248\" height=\"220\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"1075\" y=\"306\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"1075\" cy=\"399\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><path d=\"M1075 351 A48 48 0 0 0 1075 447Z\" fill=\"#ffe2b8\"/><text x=\"1075\" y=\"485\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">Last quarter</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": -50
+                },
+                {
+                  "at": 1,
+                  "value": -82
+                }
+              ]
+            }
+          ]
+        },
+        "vertical": {
+          "svg": "<svg viewBox=\"0 0 720 1280\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"720\" height=\"1280\" fill=\"url(#bg)\" /><circle cx=\"538\" cy=\"753\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"412\" cy=\"82\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"226\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"170\" cy=\"46\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"805\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"808\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"339\" cy=\"598\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"403\" cy=\"1118\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"375\" cy=\"106\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"277\" cy=\"427\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"456\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"655\" cy=\"1252\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"505\" cy=\"647\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"20\" cy=\"867\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"181\" cy=\"523\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"472\" cy=\"516\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"653\" cy=\"1112\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"579\" cy=\"1184\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"640\" cy=\"854\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"710\" cy=\"588\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"520\" cy=\"332\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"0\" cy=\"610\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"502\" cy=\"973\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"119\" cy=\"966\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"779\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"661\" cy=\"199\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"232\" cy=\"776\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"104\" cy=\"346\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"223\" cy=\"1148\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"427\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"424\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"374\" cy=\"263\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"609\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"155\" cy=\"73\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"10\" cy=\"1278\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"286\" cy=\"513\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"577\" cy=\"868\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"193\" cy=\"16\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"44\" cy=\"9\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"539\" cy=\"839\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"225\" cy=\"245\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"600\" cy=\"1000\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"261\" cy=\"431\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"116\" cy=\"1028\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"238\" cy=\"1045\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"559\" cy=\"5\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"292\" cy=\"25\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"220\" cy=\"1273\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"322\" cy=\"24\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"240\" cy=\"533\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"21\" cy=\"1204\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"590\" cy=\"918\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"1150\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"54\" y=\"97\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"54\" y=\"154\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"46\" font-weight=\"600\" text-anchor=\"start\">Last quarter</text><circle cx=\"64\" cy=\"589\" r=\"41\" fill=\"#ffd299\" /><text x=\"64\" y=\"659\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"119\" y1=\"537\" x2=\"184\" y2=\"537\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 537 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"589\" x2=\"184\" y2=\"589\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 589 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"641\" x2=\"184\" y2=\"641\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 641 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"396\" cy=\"589\" r=\"176\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"396\" cy=\"589\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"386\" cy=\"582\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"411\" cy=\"597\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"396\" y=\"661\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(396 589)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"176\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"176\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"396\" cy=\"413\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M396 381 A32 32 0 0 0 396 445Z\" fill=\"#ffe2b8\"/><circle cx=\"396\" cy=\"413\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"132\" y=\"889\" width=\"456\" height=\"182\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"360\" y=\"916\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"360\" cy=\"990\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><path d=\"M360 942 A48 48 0 0 0 360 1038Z\" fill=\"#ffe2b8\"/><text x=\"360\" y=\"1057\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">Last quarter</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": -50
+                },
+                {
+                  "at": 1,
+                  "value": -82
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "renderer": "fframes",
+      "title": "The pattern repeats",
+      "line": "The Moon returns to the new phase after about twenty-nine and a half days. Then the pattern begins again.",
+      "speaker": "Puck",
+      "explanation": "Illustrate the beat in The pattern repeats.",
+      "duration_frames": 225,
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg viewBox=\"0 0 1280 720\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"1280\" height=\"720\" fill=\"url(#bg)\" /><circle cx=\"1076\" cy=\"376\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"824\" cy=\"41\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"113\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"340\" cy=\"23\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"923\" cy=\"402\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"929\" cy=\"404\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"678\" cy=\"299\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"807\" cy=\"559\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"750\" cy=\"53\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"554\" cy=\"213\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1102\" cy=\"677\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1116\" cy=\"655\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1010\" cy=\"323\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"40\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"362\" cy=\"261\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"944\" cy=\"258\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1112\" cy=\"389\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1184\" cy=\"282\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"854\" cy=\"710\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1279\" cy=\"520\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1209\" cy=\"0\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"610\" cy=\"193\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"973\" cy=\"59\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"966\" cy=\"433\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"779\" cy=\"202\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"199\" cy=\"399\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"388\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"209\" cy=\"173\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"446\" cy=\"574\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"922\" cy=\"213\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"658\" cy=\"212\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"749\" cy=\"131\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"609\" cy=\"684\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"73\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1278\" cy=\"259\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"513\" cy=\"43\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"868\" cy=\"564\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"16\" cy=\"548\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"9\" cy=\"280\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"839\" cy=\"492\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"245\" cy=\"240\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1000\" cy=\"656\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"431\" cy=\"537\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1028\" cy=\"555\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1045\" cy=\"559\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1174\" cy=\"292\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"25\" cy=\"434\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1273\" cy=\"553\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"24\" cy=\"166\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"533\" cy=\"646\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1204\" cy=\"33\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"918\" cy=\"676\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"1150\" cy=\"206\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"96\" y=\"68\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"96\" y=\"125\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"61\" font-weight=\"600\" text-anchor=\"start\">A repeating cycle</text><circle cx=\"127\" cy=\"389\" r=\"41\" fill=\"#ffd299\" /><text x=\"127\" y=\"459\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"182\" y1=\"337\" x2=\"471\" y2=\"337\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 337 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"389\" x2=\"471\" y2=\"389\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 389 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"182\" y1=\"441\" x2=\"471\" y2=\"441\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M471 441 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"678\" cy=\"389\" r=\"171\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"678\" cy=\"389\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"668\" cy=\"382\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"693\" cy=\"397\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"678\" y=\"461\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(678 389)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"171\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"171\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"507\" cy=\"389\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M507 357 A32 32 0 0 0 507 421Z\" fill=\"#ffe2b8\"/><circle cx=\"507\" cy=\"389\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"951\" y=\"279\" width=\"248\" height=\"220\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"1075\" y=\"306\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"1075\" cy=\"399\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><text x=\"1075\" y=\"485\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">New Moon</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 220
+                },
+                {
+                  "at": 1,
+                  "value": 188
+                }
+              ]
+            }
+          ]
+        },
+        "vertical": {
+          "svg": "<svg viewBox=\"0 0 720 1280\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#091823\" stop-opacity=\"1\"/><stop offset=\"1\" stop-color=\"#193149\" stop-opacity=\"1\"/></linearGradient></defs><rect x=\"0\" y=\"0\" width=\"720\" height=\"1280\" fill=\"url(#bg)\" /><circle cx=\"538\" cy=\"753\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"412\" cy=\"82\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"226\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"170\" cy=\"46\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"805\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"464\" cy=\"808\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"339\" cy=\"598\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"403\" cy=\"1118\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"375\" cy=\"106\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"277\" cy=\"427\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"456\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"655\" cy=\"1252\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"505\" cy=\"647\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"20\" cy=\"867\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"181\" cy=\"523\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"472\" cy=\"516\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"653\" cy=\"1112\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"579\" cy=\"1184\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"640\" cy=\"854\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"710\" cy=\"588\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"520\" cy=\"332\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"0\" cy=\"610\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"502\" cy=\"973\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"119\" cy=\"966\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"551\" cy=\"779\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"661\" cy=\"199\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"232\" cy=\"776\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"104\" cy=\"346\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"223\" cy=\"1148\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"461\" cy=\"427\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"329\" cy=\"424\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"374\" cy=\"263\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"609\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"155\" cy=\"73\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"10\" cy=\"1278\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"286\" cy=\"513\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"577\" cy=\"868\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"193\" cy=\"16\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"44\" cy=\"9\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"539\" cy=\"839\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"225\" cy=\"245\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"600\" cy=\"1000\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"261\" cy=\"431\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"116\" cy=\"1028\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"238\" cy=\"1045\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"559\" cy=\"5\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"292\" cy=\"25\" r=\"1\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"220\" cy=\"1273\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"322\" cy=\"24\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"240\" cy=\"533\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"21\" cy=\"1204\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"590\" cy=\"918\" r=\"1.4\" fill=\"#becdd4\" opacity=\".42\"/><circle cx=\"650\" cy=\"1150\" r=\"0.6\" fill=\"#becdd4\" opacity=\".42\"/><text x=\"54\" y=\"97\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"17\" font-weight=\"730\" text-anchor=\"start\">A STICKLOOM EXPLAINER</text><text x=\"54\" y=\"154\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"46\" font-weight=\"600\" text-anchor=\"start\">A repeating cycle</text><circle cx=\"64\" cy=\"589\" r=\"41\" fill=\"#ffd299\" /><text x=\"64\" y=\"659\" fill=\"#ffe2b8\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">SUN</text><line x1=\"119\" y1=\"537\" x2=\"184\" y2=\"537\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 537 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"589\" x2=\"184\" y2=\"589\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 589 l-8 -5 v10Z\" fill=\"#e8b573\"/><line x1=\"119\" y1=\"641\" x2=\"184\" y2=\"641\" stroke=\"#e8b573\" stroke-width=\"2\" stroke-dasharray=\"5 7\"/><path d=\"M184 641 l-8 -5 v10Z\" fill=\"#e8b573\"/><circle cx=\"396\" cy=\"589\" r=\"176\" fill=\"none\" stroke=\"#6e8a97\" stroke-width=\"2\" stroke-dasharray=\"4 8\"/><circle cx=\"396\" cy=\"589\" r=\"45\" fill=\"#358c9f\" /><ellipse cx=\"386\" cy=\"582\" rx=\"23\" ry=\"15\" fill=\"#8fd2b0\" /><ellipse cx=\"411\" cy=\"597\" rx=\"10\" ry=\"19\" fill=\"#8fd2b0\" /><text x=\"396\" y=\"661\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">EARTH</text><g id=\"orbitMarker\" transform=\"translate(396 589)\"><g id=\"orbitGuide\" transform=\"\"><circle cx=\"176\" cy=\"0\" r=\"7\" fill=\"#79d8c9\" /><circle cx=\"176\" cy=\"0\" r=\"12\" fill=\"none\" stroke=\"#5daaaa\"/></g></g><g id=\"orbitalMoon\" transform=\"\"><circle cx=\"220\" cy=\"589\" r=\"32\" fill=\"#3b536e\" stroke=\"#c5d4de\" stroke-width=\"2\"/><path d=\"M220 557 A32 32 0 0 0 220 621Z\" fill=\"#ffe2b8\"/><circle cx=\"220\" cy=\"589\" r=\"43\" fill=\"none\" stroke=\"#84dbca\" stroke-width=\"2\"/></g><rect x=\"132\" y=\"889\" width=\"456\" height=\"182\" fill=\"#132633\" rx=\"20\" stroke=\"#446371\"/><text x=\"360\" y=\"916\" fill=\"#79d8c9\" font-family=\"Segoe UI\" font-size=\"15\" font-weight=\"700\" text-anchor=\"middle\">VIEW FROM EARTH</text><circle cx=\"360\" cy=\"990\" r=\"49\" fill=\"#263b50\" stroke=\"#7e99a7\" stroke-width=\"1\"/><text x=\"360\" y=\"1057\" fill=\"#fff0d9\" font-family=\"Segoe UI\" font-size=\"16\" font-weight=\"600\" text-anchor=\"middle\">New Moon</text></svg>",
+          "animations": [
+            {
+              "target": "orbitalMoon",
+              "property": "opacity",
+              "easing": "smooth",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 0.4
+                },
+                {
+                  "at": 0.17,
+                  "value": 1
+                },
+                {
+                  "at": 0.65,
+                  "value": 1
+                },
+                {
+                  "at": 1,
+                  "value": 0.8
+                }
+              ]
+            },
+            {
+              "target": "orbitGuide",
+              "property": "rotate",
+              "easing": "linear",
+              "keyframes": [
+                {
+                  "at": 0,
+                  "value": 220
+                },
+                {
+                  "at": 1,
+                  "value": 188
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

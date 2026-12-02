@@ -1,0 +1,104 @@
+{
+  "seed": {
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 216,
+      "scene_frames": [
+        72,
+        72,
+        72
+      ],
+      "narration": true,
+      "sha256": "2fd93a700a00b3d9588cfaebf60f780bfcb77a86ec7baeab716bc96cf267db63",
+      "cache_hit": false,
+      "reused_narration_scenes": 0,
+      "reused_picture_scenes": 0,
+      "reused_picture_frames": 0,
+      "rendered_frames": 216,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 29.94222179999997,
+      "stages": {
+        "setup_and_lookup_seconds": 0.2002169999996113,
+        "schedule_and_narration_seconds": 5.143371899999693,
+        "picture_cache_and_encode_seconds": 24.478785100000096
+      }
+    },
+    "checksums": [
+      "SHA256=aeb83060528c02977a28d9216b191ac173448be85bbbb095e3bd3435f3c5afb4",
+      "SHA256=c416d974640e140503b7a466061e9f85dd5e4c032d6a2f129fda6776f25047d5"
+    ],
+    "caption_sha256": "2cb906f62874c526eb153adb7fc84bcfb74c21940baa5425692d1b023eab27ea"
+  },
+  "retimed": {
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 235,
+      "scene_frames": [
+        72,
+        91,
+        72
+      ],
+      "narration": true,
+      "sha256": "fff5d07fb2af33c1dec2c317e5bcec8f3ee5749073467d91fb60b20e4d665e16",
+      "cache_hit": false,
+      "reused_narration_scenes": 3,
+      "reused_picture_scenes": 2,
+      "reused_picture_frames": 144,
+      "rendered_frames": 91,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 15.67201969999951,
+      "stages": {
+        "setup_and_lookup_seconds": 0.16236389999903622,
+        "schedule_and_narration_seconds": 0.03063539999857312,
+        "picture_cache_and_encode_seconds": 15.333704800001215
+      }
+    },
+    "checksums": [
+      "SHA256=ad0248baafd342cd005fea65fe899104f3f9ea057b8b07e7532b808531645caf",
+      "SHA256=d197a82a4c9157e4ea1ca1e2d293bca35436784c6b42dc4338a67d822cfcdb94"
+    ],
+    "caption_sha256": "ad325207f57e0c997a47db0dac8513a2e59f062cfdadf3d098312c81ff9e4bd5"
+  },
+  "fresh": {
+    "receipt": {
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "frames": 235,
+      "scene_frames": [
+        72,
+        91,
+        72
+      ],
+      "narration": true,
+      "sha256": "fff5d07fb2af33c1dec2c317e5bcec8f3ee5749073467d91fb60b20e4d665e16",
+      "cache_hit": false,
+      "reused_narration_scenes": 0,
+      "reused_picture_scenes": 0,
+      "reused_picture_frames": 0,
+      "rendered_frames": 235,
+      "raster_workers": 2,
+      "serial_fallback": false,
+      "wall_seconds": 27.705883799999356,
+      "stages": {
+        "setup_and_lookup_seconds": 0.14010249999955704,
+        "schedule_and_narration_seconds": 4.369929200000115,
+        "compose_seconds": 0.11556019999989076,
+        "encode_seconds": 22.555874600000607,
+        "lane_layout_seconds": 0.06732299999930547,
+        "verify_seconds": 0.3353743999996368
+      }
+    },
+    "checksums": [
+      "SHA256=ad0248baafd342cd005fea65fe899104f3f9ea057b8b07e7532b808531645caf",
+      "SHA256=d197a82a4c9157e4ea1ca1e2d293bca35436784c6b42dc4338a67d822cfcdb94"
+    ],
+    "caption_sha256": "ad325207f57e0c997a47db0dac8513a2e59f062cfdadf3d098312c81ff9e4bd5"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "StickLoom": {
+    "median_seconds": 3.541364099999555,
+    "min_seconds": 3.165352100000746,
+    "max_seconds": 5.824930599999789,
+    "sample_sd_seconds": 1.4392948957576173
+  },
+  "HyperFrames": {
+    "median_seconds": 22.148883799998657,
+    "min_seconds": 20.700457000000824,
+    "max_seconds": 24.480846500000553,
+    "sample_sd_seconds": 1.9073251340057489
+  },
+  "Explainroo": {
+    "median_seconds": 4.074532499998895,
+    "min_seconds": 3.9228652000001603,
+    "max_seconds": 4.385721799999374,
+    "sample_sd_seconds": 0.23596538675779188
+  },
+  "Motion Canvas": {
+    "median_seconds": 5.574670899999546,
+    "min_seconds": 5.424761099999159,
+    "max_seconds": 11.057815500000288,
+    "sample_sd_seconds": 3.209845518765286
+  }
+}
