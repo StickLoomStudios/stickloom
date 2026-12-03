@@ -10,6 +10,13 @@ import tomllib
 from . import ORIENTATIONS, contracts, montage, narration_guidance, vector
 
 CONTRACT_VERSION = 1
+ROTATION_EXAMPLE = {
+    "svg": '<svg viewBox="0 0 1280 720"><g transform="translate(340 230)"><g id="arm">'
+           '<path d="M 0 0 L 76 0" stroke="#c8f099" stroke-width="14" stroke-linecap="round"/>'
+           '</g></g></svg>',
+    "animations": [{"target": "arm", "property": "rotate",
+                    "keyframes": [{"at": 0, "value": -35}, {"at": 1, "value": 55}]}],
+}
 
 GUIDANCE = {
     "2d": (
@@ -28,6 +35,12 @@ GUIDANCE = {
         "that SVG. Keyframes use normalized at values, beginning at 0 and ending at 1. "
         "Values must change. Smooth uses cubic smoothstep between keys; linear uses a straight "
         "interpolation. A repeat restarts the track; the last sample holds the last key.",
+        "Put a joint or hinge at (0, 0) in an inner SVG group and place the group with a static "
+        "parent translate(x y). Animate the inner group to keep the shoulder, axle or hinge attached. "
+        "For artwork already drawn away from its local origin, an optional rotate track pivot [x, y] "
+        "specifies the joint in the target's local SVG coordinates. A rotate track without a pivot still uses (0, 0). "
+        "For articulated parts, nest translated joint groups so a lower joint follows its parent. "
+        "Preview the beginning, middle and end of the motion.",
         "Use duration_frames for intentional timing at 30 fps. The total authored duration "
         "is at most 3600 frames. Without explicit durations the engine derives timing from "
         "the lines or local narration.",
@@ -104,6 +117,7 @@ def contract():
         "maximum_project_bytes": contracts.MAX_BYTES,
         "maximum_story_frames": contracts.MAX_STORY_FRAMES,
         "animation_properties": sorted(vector.PROPERTIES),
+        "rotation_example": ROTATION_EXAMPLE,
         "svg_elements": sorted(vector.TAGS),
         "svg_attributes": sorted(vector.ATTRS),
         "narration": narration_guidance.guidance(),

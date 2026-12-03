@@ -1,9 +1,11 @@
 """Send validated Studio work to the existing renderer over private standard I/O."""
 import argparse
 import json
+import os
 from pathlib import Path
 import sqlite3
 import sys
+import subprocess
 
 from . import authoring, contracts, voice
 from .project_library import LibraryConflict, WorkspaceLibrary
@@ -34,7 +36,26 @@ def dispatch(message, jobs, examples, catalogue, workspace_library):
     if action == "capabilities":
         models = jobs.models
         return json_reply(200, {"narration": bool(models and all((models / name).is_file()
-                                                                 for name in voice.MODEL_FILES))})
+                                                                 for name in voice.MODEL_FILES)),
+                                "windows_components": bool(os.getenv("STICKLOOM_WINDOWS_ROOT"))})
+    if action in ("windows-components", "close-studio"):
+        root = os.getenv("STICKLOOM_WINDOWS_ROOT")
+        if not root:
+            return json_reply(404, {"error": "This action is available in the managed Windows installation."})
+        from .windows_app import CREATE_NO_WINDOW, managed, own
+
+        root = Path(root)
+        own(root)
+        if action == "close-studio":
+            with jobs.lock:
+                if any(job["state"] in {"queued", "rendering", "stopping"} for job in jobs.jobs.values()):
+                    raise ValueError("Finish or cancel active renders before closing Studio.")
+                managed(root, "Data/config/studio-stop").touch()
+        else:
+            pythonw = Path(sys.executable).with_name("pythonw.exe")
+            subprocess.Popen([str(pythonw), "-I", "-B", "-m", "stickloom.windows_app", "components", str(root)],
+                             creationflags=CREATE_NO_WINDOW)
+        return json_reply(200, {"ok": True})
     if action == "library":
         return json_reply(200, workspace_library.home())
     if action == "history":

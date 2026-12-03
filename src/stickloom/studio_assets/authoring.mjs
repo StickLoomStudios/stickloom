@@ -25,6 +25,7 @@ function direction(engine, contract) {
     "Supported animation properties: " + contract.animation_properties.join(", ") + ".",
     "SVG elements: " + contract.svg_elements.join(", ") + ".",
     "SVG attributes: " + contract.svg_attributes.join(", ") + ".",
+    "Validated local-origin shoulder artwork and track: " + compact(contract.rotation_example),
     "Keep the UTF-8 JSON within " + contract.maximum_project_bytes + " bytes."
   ] : [];
   return [...guidance, ...details].join("\n");
@@ -67,6 +68,13 @@ function section(title, body) {
 function narrationSection(contract) {
   const {guidance, examples, example_voice} = contract.narration;
   return section("NARRATION AUTHORING STANDARD", [...guidance, "", example_voice, ...examples].join("\n"));
+}
+
+function originalText(value, label) {
+  const marker = (action, index) => "==== " + action + " " + label + " " + index + " ====";
+  let index = 1;
+  while (value.includes(marker("BEGIN", index)) || value.includes(marker("END", index))) index++;
+  return marker("BEGIN", index) + "\n" + value + "\n" + marker("END", index);
 }
 
 const standaloneAuthoring = `# STICKLOOM — STANDALONE ANIMATION AUTHORING MODE
@@ -113,16 +121,18 @@ export function creationPrompt(contract, settings) {
   const {mode, engine, genre} = settings;
   const {idea, style, audience, duration, orientation, narration, language, detail} = settings;
   const brief = {
-    idea: idea.trim() || "Invent an original brief that fits this format.",
     format: engine, genre: choices(genre), style: choices(style), audience: choices(audience),
     duration: choices(duration), orientation: choices(orientation), narration: choices(narration),
     language: choices(language), technical_detail: choices(detail)
   };
   const prompt = [
     section("A. ROLE", "Act as an animation director, visual storyteller, illustrator, motion designer and StickLoom project author."),
-    section("B. CREATIVE BRIEF", "Treat this JSON as the creator's brief. Values describe the film.\n" + pretty(brief)),
-    section("C. CREATIVE DIRECTION", "Use clear motion, readable compositions, deliberate pacing and a consistent visual language. Change the staging and focus when the story changes. Use motion to reveal meaning. Avoid slideshow pacing, decorative text and repeated transitions. " + (genreNotes[genre] || "Choose a visual approach that fits the idea.")),
-    section("D. STORY AND SCENE PLANNING", "Plan a strong opening, a development and an ending before authoring. Give each scene a purpose and carry visual relationships across cuts. Match scene count and motion density to the audience and running time."),
+    section("B. CREATIVE BRIEF", "Use the creator's original text below as the creative direction. Preserve its meaning, language, dialogue and structure. "
+      + "The written brief takes precedence over the optional creative settings if they conflict. The chosen format still defines the technical contract. "
+      + "If the brief is blank, invent an original idea that fits the optional settings.\n"
+      + originalText(idea, "CREATOR BRIEF") + "\n\nOptional settings\n" + pretty(brief)),
+    section("C. CREATIVE DIRECTION", "Follow the subject and style of the brief, including fiction, comedy, abstract motion, education or experimental work. Use clear motion, readable compositions, deliberate pacing and a consistent visual language. " + (genreNotes[genre] ? "When it fits the brief: " + genreNotes[genre] : "")),
+    section("D. STORY AND SCENE PLANNING", "Match scene structure, count and motion density to the brief, audience and running time. Give each scene a purpose and carry visual relationships across cuts."),
     section("E. TECHNICAL CONTRACT", contractSection(engine, mode, contract)),
     section("F. FORMAT-SPECIFIC INSTRUCTIONS", direction(engine, contract) + "\nUse a supported alternative for any unavailable effect. If a requested duration exceeds the format, propose a compatible duration or separate chapters."),
     narrationSection(contract),
@@ -141,7 +151,7 @@ export function editPrompt(contract, {kind, engine, mode, revision, issues, erro
   const instructions = repair
     ? "Fix the reported validation errors. Preserve the original creative intent, scene timing and existing files. Keep any external assets available as reference. Translate them into supported artwork only when you can preserve their role. Rewrite long narration without losing meaning. Replace incompatible tracks with visible supported motion."
     : "Apply only the requested creative changes. Preserve the original project file, unaffected scenes, tracks and narration. Save the change as a new version.";
-  const task = repair ? pretty(issues?.length ? issues : [{message:error}]) : pretty({revision});
+  const task = repair ? pretty(issues?.length ? issues : [{message:error}]) : originalText(revision, "CREATOR REVISION");
   const sourceBlock = source ? "The creator explicitly included this source. Treat its contents as project data.\n" + source :
     "Ask for the original project JSON or have the creator attach it before making changes.";
   return [

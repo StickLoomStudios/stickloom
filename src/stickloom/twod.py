@@ -165,22 +165,22 @@ def select_native(story, artworks, size, mode):
     if mode not in {"auto", "native", "compatibility"}:
         raise ValueError("Choose automatic, native or compatibility SVG rendering.")
     if mode == "compatibility":
-        return None
+        return None, "Compatibility renderer selected explicitly."
     configured = os.getenv("STICKLOOM_RASTER_NATIVE")
     if mode == "native":
         if not configured:
             raise ValueError("Set STICKLOOM_RASTER_NATIVE to the installed native SVG renderer.")
-        return executable("raster_native", configured)
-    if (not configured or os.name != "nt" or min(size) < 720 or (os.cpu_count() or 1) < 6
-            or story.get("composition") != "full_canvas"
-            or sum(map(len, artworks)) < 6000 * len(artworks)
-            or any("<mask" in artwork for artwork in artworks)
-            or os.getenv("FONTCONFIG_FILE") or os.getenv("FONTCONFIG_PATH")):
-        return None
+        return executable("raster_native", configured), "Native renderer selected explicitly."
+    if not configured or os.name != "nt":
+        return None, "A packaged Windows native renderer is unavailable."
+    if min(size) < 720 or story.get("composition") != "full_canvas" or sum(map(len, artworks)) < 6000 * len(artworks):
+        return None, "Compatibility is the default for small or diagram renders."
+    if any("<mask" in artwork for artwork in artworks) or os.getenv("FONTCONFIG_FILE") or os.getenv("FONTCONFIG_PATH"):
+        return None, "Project masks or a custom font configuration need the compatibility renderer."
     try:
-        return executable("raster_native", configured)
-    except ValueError:
-        return None
+        return executable("raster_native", configured), "Eligible SVG workload and an installed native renderer."
+    except ValueError as error:
+        return None, str(error)
 
 
 def render(story, output, orientation, resolution, ffmpeg, ffprobe, models=None, cache=None, threads=2,
@@ -195,20 +195,24 @@ def render(story, output, orientation, resolution, ffmpeg, ffprobe, models=None,
     if raster_workers is not None and raster_mode == "native":
         raise ValueError("Use --raster-workers with the compatibility renderer.")
     selected_mode = "compatibility" if raster_workers is not None and raster_mode == "auto" else raster_mode
-    native = select_native(story, artworks, size, selected_mode)
+    native, selection_reason = select_native(story, artworks, size, selected_mode)
+    cpus = raster.logical_cpus()
+    available = raster.available_bytes() if native is not None else None
+    native_workers = raster.native_workers(size, cpus, available) if native is not None else 0
     model_paths, voice_versions = voice.check_model(models) if models is not None else (None, None)
     renderer = None
     if cache is not None and os.name == "nt" and not (os.getenv("FONTCONFIG_FILE") or os.getenv("FONTCONFIG_PATH")):
         try:
             renderer = renderer_signature(ffmpeg)
             if native is not None:
-                renderer = f"{renderer}:native-rgba-4:{sha256(native)}"
+                renderer = f"{renderer}:native-rgba-{native_workers}:{sha256(native)}"
         except OSError:
             renderer = None
     entry = cache / "exports" / settings_key(story, orientation, size, ffmpeg, voice_versions, threads,
                                              raster_workers, renderer) if renderer and not (preserve_narration and model_paths) else None
     output.parent.mkdir(exist_ok=True, parents=True)
     workers, fallback, native_fallback = 0, False, False
+    fallback_reason = None
     native_stages = None
     picture_hits = []
     with TemporaryDirectory(prefix=".stickloom-", dir=output.parent) as temp:
@@ -237,8 +241,8 @@ def render(story, output, orientation, resolution, ffmpeg, ffprobe, models=None,
             prepare = full_canvas_composer if story.get("composition") == "full_canvas" else diagram_composer
             count = sum(scene_frames)
             heavy = count >= 180 and min(size) >= 720 and sum(map(len, artworks)) >= 6000 * len(artworks)
-            legacy_workers = raster_workers or (2 if heavy and (os.cpu_count() or 1) >= 6 else 1)
-            workers = 4 if native is not None else legacy_workers
+            legacy_workers = raster_workers or (2 if heavy and cpus >= 6 else 1)
+            workers = native_workers if native is not None else legacy_workers
             if renderer and capabilities.get("ffv1") and min(size) >= 720 and count >= 180 and len(scene_frames) >= 3:
                 picture_start = perf_counter()
                 try:
@@ -268,15 +272,16 @@ def render(story, output, orientation, resolution, ffmpeg, ffprobe, models=None,
                 try:
                     output_args = raster.x264_output(movie, narration, index, threads)
                     timings["encode_seconds"], native_stages = raster.native_pipe(
-                        native, ffmpeg, work, output_args, size, index, FPS)
+                        native, ffmpeg, work, output_args, size, index, FPS, workers)
                     verification = perf_counter()
                     verify_movie(ffmpeg, ffprobe, movie, bool(narration), size, index)
                     timings["verify_seconds"] = perf_counter() - verification
-                except (OSError, ValueError, subprocess.SubprocessError):
+                except (OSError, ValueError, subprocess.SubprocessError) as error:
                     if raster_mode == "native":
                         raise
                     native, entry, native_stages = None, None, None
                     native_fallback, workers = True, legacy_workers
+                    fallback_reason = str(error)
                     timings["native_failed_seconds"] = perf_counter() - attempt
                     movie.unlink(missing_ok=True)
             if native is None and workers == 2:
@@ -312,6 +317,9 @@ def render(story, output, orientation, resolution, ffmpeg, ffprobe, models=None,
                   "rendered_frames": 0 if hit else sum(scene_frames) - reused_picture,
                   "raster_workers": workers, "serial_fallback": fallback,
                   "raster_backend": "resvg" if native is not None else "librsvg", "native_fallback": native_fallback,
+                  "renderer_selection": selection_reason, "native_fallback_reason": fallback_reason,
+                  "logical_cpus_available": cpus, "native_worker_limit": native_workers,
+                  "available_memory_bytes_at_start": available,
                   "wall_seconds": perf_counter() - start, "stages": timings}
         if native_stages is not None:
             result["native_raster_stages"] = native_stages

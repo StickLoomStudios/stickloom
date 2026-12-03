@@ -90,7 +90,7 @@ def wait_for_listener(server, origin):
         raise ValueError("Native Studio did not start within 20 seconds.") from error
 
 
-def launch(configured, workspace, port, models, open_browser):
+def launch(configured, workspace, port, models, open_browser, stop_file=None):
     if os.name != "nt":
         raise ValueError("The packaged native Studio currently targets Windows.")
     binary = executable("studio_native", configured)
@@ -109,9 +109,18 @@ def launch(configured, workspace, port, models, open_browser):
         job.assign(server.pid)
         wait_for_listener(server, origin)
         print(origin, flush=True)
-        if open_browser:
+        if callable(open_browser):
+            open_browser(origin)
+        elif open_browser:
             import webbrowser
             webbrowser.open(origin)
+        if stop_file:
+            while not stop_file.exists():
+                try:
+                    return server.wait(timeout=.5)
+                except subprocess.TimeoutExpired:
+                    continue
+            return 0
         return server.wait()
     except KeyboardInterrupt:
         if server is not None:

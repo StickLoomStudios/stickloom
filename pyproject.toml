@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stickloom"
-version = "0.1.0rc6.dev0"
+version = "0.1.0rc6"
 description = "Local animation production with editable data-only projects"
 readme = "README.md"
 license = "Apache-2.0 AND GPL-3.0-or-later"

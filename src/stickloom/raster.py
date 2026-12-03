@@ -9,6 +9,50 @@ from time import perf_counter
 from .media import job_cancel_file
 
 
+def logical_cpus():
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+
+        kernel = ctypes.WinDLL("kernel32")
+        kernel.GetCurrentProcess.restype = wintypes.HANDLE
+        kernel.GetProcessAffinityMask.argtypes = (
+            wintypes.HANDLE, ctypes.POINTER(ctypes.c_size_t), ctypes.POINTER(ctypes.c_size_t)
+        )
+        process, system = ctypes.c_size_t(), ctypes.c_size_t()
+        if kernel.GetProcessAffinityMask(kernel.GetCurrentProcess(), ctypes.byref(process), ctypes.byref(system)):
+            return process.value.bit_count()
+    elif hasattr(os, "sched_getaffinity"):
+        return len(os.sched_getaffinity(0))
+    return os.cpu_count() or 1
+
+
+def available_bytes():
+    if os.name != "nt":
+        return None
+    import ctypes
+
+    class MemoryStatus(ctypes.Structure):
+        _fields_ = [("length", ctypes.c_uint32), ("load", ctypes.c_uint32),
+                    ("total_phys", ctypes.c_uint64), ("avail_phys", ctypes.c_uint64),
+                    ("total_page", ctypes.c_uint64), ("avail_page", ctypes.c_uint64),
+                    ("total_virtual", ctypes.c_uint64), ("avail_virtual", ctypes.c_uint64),
+                    ("avail_extended_virtual", ctypes.c_uint64)]
+
+    status = MemoryStatus()
+    status.length = ctypes.sizeof(status)
+    return status.avail_phys if ctypes.WinDLL("kernel32").GlobalMemoryStatusEx(ctypes.byref(status)) else None
+
+
+def native_workers(size, cpus, available):
+    # Keep at least one lane, accounting for the live pixmap and queued frame.
+    workers = min(4, max(1, cpus - 2))
+    if available is not None:
+        bytes_per_lane = 64 * 1024**2 + size[0] * size[1] * 12
+        workers = min(workers, max(1, (available - 256 * 1024**2) // bytes_per_lane))
+    return workers
+
+
 class NativeRasterError(ValueError):
     """The configured SVG renderer or its consumer could not finish."""
 

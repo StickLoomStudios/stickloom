@@ -102,7 +102,7 @@ class ReleaseRiskTests(unittest.TestCase):
             movie.write_bytes(b"compatibility movie")
             return .02
 
-        with patch.object(twod, "select_native", return_value=native), \
+        with patch.object(twod, "select_native", return_value=(native, "Eligible test artwork")), \
              patch.object(twod, "renderer_signature", return_value="media witness"), \
              patch.object(twod, "ffmpeg_capabilities", return_value={"librsvg": True, "libx264": True}), \
              patch.object(twod.raster, "native_pipe", side_effect=broken), \
@@ -114,6 +114,7 @@ class ReleaseRiskTests(unittest.TestCase):
                             Path("ffprobe"), cache=exports, raster_mode="native")
         self.assertEqual(result["raster_backend"], "librsvg")
         self.assertTrue(result["native_fallback"])
+        self.assertEqual(result["native_fallback_reason"], "worker exited")
         self.assertEqual((self.root / "automatic/film.mp4").read_bytes(), b"compatibility movie")
         self.assertFalse((self.root / "explicit").exists())
         self.assertFalse((exports / "exports").exists())

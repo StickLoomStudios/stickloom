@@ -125,6 +125,14 @@
       <div id="hidden-examples"></div>
       <button id="restore-examples" class="quiet">Restore all examples</button>
     </section>
+    <section id="windows-components" class="panel example-settings" hidden>
+      <h2>Windows Studio</h2>
+      <div class="actions">
+        <button id="install-components" class="quiet">Install or repair components</button>
+        <button id="close-studio" class="quiet">Close Studio</button>
+      </div>
+      <p id="windows-status" class="muted" role="status"></p>
+    </section>
   </section>
 
   <section id="creation" class="creation" aria-labelledby="creation-title" hidden>
@@ -135,11 +143,12 @@
     <div class="creation-layout">
       <div class="panel ai-card" id="creation-prompt">
         <h2>Create with AI</h2>
-        <p>Describe your idea and copy a prompt for your AI.</p>
-        <label for="idea">What would you like to animate? <span>Optional</span></label>
-        <textarea id="idea" rows="4" maxlength="4000" placeholder="A tiny robot learns to draw a perfect circle."></textarea>
+        <p>Write or paste an idea, script or scene plan and copy a prompt for your AI.</p>
+        <label for="idea">Creative brief <span>Optional</span></label>
+        <textarea id="idea" rows="9" placeholder="A tiny robot learns to draw a perfect circle."></textarea>
         <details class="creative-settings">
-          <summary>Customize the film</summary>
+          <summary>Optional film settings</summary>
+          <p class="muted">Your written brief takes precedence over creative settings. Choose the project format separately.</p>
           <div class="settings-grid">
             <label>Project format
               <select id="authoring-engine"><option value="2d">2D illustration and SVG</option><option value="3d">Mechanical 3D</option><option value="montage">Ordered 2D and 3D montage</option></select>
@@ -227,7 +236,7 @@
     <p id="ai-edit-summary" class="muted"></p>
     <ul id="ai-diagnostics" class="diagnostics" hidden></ul>
     <label id="revision-field" for="revision">What should change?</label>
-    <textarea id="revision" rows="3" maxlength="4000" placeholder="Give the opening scene more time to breathe."></textarea>
+    <textarea id="revision" rows="5" placeholder="Give the opening scene more time to breathe."></textarea>
     <label class="edit-label">Prompt for <select id="edit-mode"><option value="chat">Chat AI</option><option value="agent">Local coding agent</option></select></label>
     <label class="check"><input id="include-source" type="checkbox"> Include the project JSON in the copied prompt</label>
     <p class="muted">Only include source you are comfortable sharing with your AI. The original file stays in place.</p>

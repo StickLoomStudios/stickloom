@@ -1,0 +1,153 @@
+Unicode true
+RequestExecutionLevel user
+Name "StickLoom Studio RC6"
+OutFile "${OUTPUT}"
+InstallDir "$LOCALAPPDATA\StickLoom Studios\Studio RC6"
+Icon "stickloom.ico"
+UninstallIcon "stickloom.ico"
+SetCompressor /SOLID lzma
+ShowInstDetails show
+ShowUninstDetails show
+VIProductVersion "0.1.0.6"
+VIAddVersionKey "ProductName" "StickLoom Studio"
+VIAddVersionKey "CompanyName" "StickLoom Studios"
+VIAddVersionKey "LegalCopyright" "StickLoom Studios"
+VIAddVersionKey "FileDescription" "StickLoom Studio x64 setup"
+VIAddVersionKey "FileVersion" "0.1.0 RC6"
+
+!include "MUI2.nsh"
+!include "LogicLib.nsh"
+!include "FileFunc.nsh"
+!include "x64.nsh"
+
+!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\StickLoomStudioRC6"
+!define MUI_ICON "stickloom.ico"
+!define MUI_UNICON "stickloom.ico"
+!define MUI_WELCOMEPAGE_TITLE "Install StickLoom Studio RC6"
+!define MUI_WELCOMEPAGE_TEXT "Create animations locally. The setup includes everything needed for 2D. You can add narration and Blender now or later in Studio Settings.$\r$\n$\r$\nChoose the same installation folder to repair it. Your projects and exports stay in the Data folder."
+!define MUI_FINISHPAGE_RUN
+!define MUI_FINISHPAGE_RUN_TEXT "Open StickLoom Studio"
+!define MUI_FINISHPAGE_RUN_FUNCTION LaunchStudio
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_COMPONENTS
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+!insertmacro MUI_LANGUAGE "English"
+
+Var Isolated
+Var Narration
+Var Blender
+Var LaunchSilent
+Var Args
+
+Section "StickLoom Studio and 2D tools" Core
+    SectionIn RO
+SectionEnd
+
+Section /o "Local Puck narration (183 MiB download)" Speak
+    StrCpy $Narration "--narration"
+SectionEnd
+
+Section /o "Blender 4.5 LTS (380 MiB download)" ThreeD
+    StrCpy $Blender "--blender"
+SectionEnd
+
+Section "Desktop shortcut" Shortcut
+SectionEnd
+
+Section "-Install"
+    SetShellVarContext current
+    InitPluginsDir
+    SetOutPath "$PLUGINSDIR\payload"
+    File /r "${PAYLOAD}\*.*"
+    DetailPrint "Installing and verifying the local StickLoom runtime."
+    nsExec::ExecToLog '"$PLUGINSDIR\payload\runtime\python\python.exe" -I -B -m stickloom.windows_app install "$INSTDIR" --source "$PLUGINSDIR\payload" $Narration $Blender'
+    Pop $0
+    ${If} $0 == "10"
+        DetailPrint "Studio is ready for 2D. See the details above for optional component repair."
+        IfSilent +2
+            MessageBox MB_ICONEXCLAMATION "An optional component needs attention. Studio can open for 2D. Use Settings to retry the selected component."
+    ${ElseIf} $0 != "0"
+        SetErrorLevel 1
+        Abort "Setup could not finish. Check the setup details, then rerun setup to repair."
+    ${EndIf}
+    SetOutPath "$INSTDIR"
+    WriteUninstaller "$INSTDIR\Uninstall.exe"
+    ${If} $Isolated != 1
+        WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "StickLoom Studio RC6"
+        WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "0.1.0rc6"
+        WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "StickLoom Studios"
+        WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
+        WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
+        WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\app\StickLoom Studio.exe"
+        WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
+        WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
+        CreateShortCut "$SMPROGRAMS\StickLoom Studio RC6.lnk" "$INSTDIR\app\StickLoom Studio.exe"
+        ${If} ${SectionIsSelected} ${Shortcut}
+            CreateShortCut "$DESKTOP\StickLoom Studio RC6.lnk" "$INSTDIR\app\StickLoom Studio.exe"
+        ${EndIf}
+    ${EndIf}
+    ${If} $LaunchSilent == 1
+        Call LaunchStudio
+    ${EndIf}
+SectionEnd
+
+Function .onInit
+    ${IfNot} ${RunningX64}
+        MessageBox MB_ICONSTOP "StickLoom RC6 requires x64 Windows."
+        Abort
+    ${EndIf}
+    ${GetParameters} $Args
+    ClearErrors
+    ${GetOptions} $Args "/ISOLATED" $0
+    ${IfNot} ${Errors}
+        StrCpy $Isolated 1
+    ${Else}
+        ReadRegStr $0 HKCU "${UNINSTALL_KEY}" "InstallLocation"
+        ${If} $0 != ""
+            StrCpy $INSTDIR $0
+        ${EndIf}
+    ${EndIf}
+    ClearErrors
+    ${GetOptions} $Args "/NARRATION" $0
+    ${IfNot} ${Errors}
+        !insertmacro SelectSection ${Speak}
+    ${EndIf}
+    ClearErrors
+    ${GetOptions} $Args "/BLENDER" $0
+    ${IfNot} ${Errors}
+        !insertmacro SelectSection ${ThreeD}
+    ${EndIf}
+    ClearErrors
+    ${GetOptions} $Args "/LAUNCH" $0
+    ${IfNot} ${Errors}
+        IfSilent 0 +2
+            StrCpy $LaunchSilent 1
+    ${EndIf}
+FunctionEnd
+
+Function LaunchStudio
+    Exec '"$INSTDIR\app\StickLoom Studio.exe"'
+FunctionEnd
+
+Section "Uninstall"
+    SetShellVarContext current
+    nsExec::ExecToLog '"$INSTDIR\app\runtime\python\python.exe" -I -B -m stickloom.windows_app check-remove "$INSTDIR"'
+    Pop $0
+    ${If} $0 != "0"
+        SetErrorLevel 1
+        Abort "Close Studio and any active renders, then try again."
+    ${EndIf}
+    ReadRegStr $0 HKCU "${UNINSTALL_KEY}" "InstallLocation"
+    ${If} $0 == $INSTDIR
+        Delete "$SMPROGRAMS\StickLoom Studio RC6.lnk"
+        Delete "$DESKTOP\StickLoom Studio RC6.lnk"
+        DeleteRegKey HKCU "${UNINSTALL_KEY}"
+    ${EndIf}
+    RMDir /r "$INSTDIR\app"
+    Delete "$INSTDIR\Uninstall.exe"
+    DetailPrint "Projects, preferences, exports and optional component files remain in $INSTDIR\Data."
+SectionEnd

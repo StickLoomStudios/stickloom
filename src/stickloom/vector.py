@@ -2,7 +2,7 @@
 import math
 import re
 import xml.etree.ElementTree as ET
-from typing import Literal
+from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 TAGS = {'svg','g','rect','circle','ellipse','line','polyline','polygon','path','text','tspan',
@@ -32,17 +32,25 @@ class Keyframe(Contract):
     value: float = Field(ge=-10000, le=10000)
 
 
+Coordinate = Annotated[float, Field(ge=-10000, le=10000, strict=True)]
+
+
 class Animation(Contract):
     target: str = Field(min_length=1, max_length=64)
     property: str = Field(json_schema_extra={"enum": sorted(PROPERTIES)})
     keyframes: list[Keyframe] = Field(min_length=2, max_length=30)
     easing: Literal['linear','smooth'] = 'smooth'
     repeat: int = Field(default=1, ge=1, le=20)
+    pivot: tuple[Coordinate, Coordinate] | None = Field(
+        default=None, description="Optional rotation centre [x, y] in the target's local SVG coordinates."
+    )
 
     @model_validator(mode='after')
     def supported(self):
         if self.property not in PROPERTIES:
             raise ValueError('Unsupported animation property; use '+', '.join(sorted(PROPERTIES)))
+        if self.pivot is not None and self.property != 'rotate':
+            raise ValueError('Only a rotate track can have a pivot')
         points=[k.at for k in self.keyframes]
         if points[0]!=0 or points[-1]!=1 or any(a>=b for a,b in zip(points,points[1:])):
             raise ValueError('Keyframes must start at0, end at1, and increase strictly')
@@ -190,18 +198,31 @@ def value_at(track,u):
     return keys[-1]['value']
 
 
+def animated_transform(base, values, pivot):
+    parts = [base]
+    if "translate_x" in values or "translate_y" in values:
+        parts.append(f"translate({values.get('translate_x', 0)} {values.get('translate_y', 0)})")
+    if "rotate" in values:
+        centre = f" {pivot[0]} {pivot[1]}" if pivot is not None else ""
+        parts.append(f"rotate({values['rotate']}{centre})")
+    if "scale" in values:
+        parts.append(f"scale({values['scale']})")
+    return " ".join(parts).strip()
+
+
 def draw(scene,u):
     root=ET.fromstring(scene['svg']);ids={n.get('id'):n for n in root.iter() if n.get('id')};transforms={}
+    pivots = {}
     for a in scene['animations']:
         q=(u*a.get('repeat',1))%1 if u<1 else 1;v=value_at(a,q);node=ids[a['target']];prop=a['property']
-        if prop in {'translate_x','translate_y','rotate','scale'}:transforms.setdefault(a['target'],{})[prop]=v
+        if prop in {'translate_x','translate_y','rotate','scale'}:
+            transforms.setdefault(a['target'], {})[prop] = v
+            if prop == 'rotate':
+                pivots[a['target']] = a.get('pivot')
         else:node.set(prop,str(v))
     for key,attrs in transforms.items():
-        n=ids[key];parts=[n.get('transform','')]
-        if 'translate_x' in attrs or 'translate_y' in attrs:parts.append(f"translate({attrs.get('translate_x',0)} {attrs.get('translate_y',0)})")
-        if 'rotate' in attrs:parts.append(f"rotate({attrs['rotate']})")
-        if 'scale' in attrs:parts.append(f"scale({attrs['scale']})")
-        n.set('transform',' '.join(parts).strip())
+        node = ids[key]
+        node.set('transform', animated_transform(node.get('transform', ''), attrs, pivots.get(key)))
     return root
 
 
@@ -226,16 +247,11 @@ def compile_svg(scene, root_attributes=None):
         return value_at(track, position)
 
     def make_transform(base, tracks):
+        pivot = tracks.get("rotate", {}).get("pivot")
+
         def interpolate(at):
             values = {attr: number(track, at) for attr, track in tracks.items()}
-            parts = [base]
-            if "translate_x" in values or "translate_y" in values:
-                parts.append(f"translate({values.get('translate_x', 0)} {values.get('translate_y', 0)})")
-            if "rotate" in values:
-                parts.append(f"rotate({values['rotate']})")
-            if "scale" in values:
-                parts.append(f"scale({values['scale']})")
-            return " ".join(parts).strip()
+            return animated_transform(base, values, pivot)
         return interpolate
 
     for track in scene["animations"]:

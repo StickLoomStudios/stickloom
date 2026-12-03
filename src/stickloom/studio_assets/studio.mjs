@@ -101,7 +101,8 @@ function previewMessage(text) {
 function narrationControl() {
   by("speak").disabled = !state.narration;
   by("voice-note").textContent = state.narration ? "Generate speech locally from the scene transcript." :
-    "Kokoro setup is optional. Run the Windows launcher with -Action Setup -WithKokoro, or start Studio with --models.";
+    by("windows-components").hidden ? "Kokoro setup is optional. Start Studio with --models to enable it." :
+      "Optional. Open Settings to install or repair local narration.";
 }
 
 function sameNarration(settings) {
@@ -736,8 +737,8 @@ click("reimport", () => {
 });
 click("copy-edit", async () => {
   const kind = by("ai-edit").dataset.kind;
-  const revision = by("revision").value.trim();
-  if (kind === "revision" && !revision) {
+  const revision = by("revision").value;
+  if (kind === "revision" && !revision.trim()) {
     by("edit-status").textContent = "Describe the change you want.";
     by("revision").focus();
     return;
@@ -911,6 +912,7 @@ for (const id of ["position", "orientation"]) {
 (async () => {
   const [gallery, capabilities] = await Promise.all([data("/api/examples"), data("/api/capabilities")]);
   state.narration = capabilities.narration;
+  by("windows-components").hidden = !capabilities.windows_components;
   narrationControl();
   await showPage(pageFromAddress(), {updateAddress:false, focus:false});
   workspace.setExamples(gallery.examples);
@@ -918,3 +920,12 @@ for (const id of ["position", "orientation"]) {
   const job = stored(jobKey);
   if (job) await poll(job);
 })().catch(error => message(error.message));
+
+click("install-components", async () => {
+  await data("/api/windows-components", {});
+  by("windows-status").textContent = "Choose what to install in the StickLoom components window.";
+});
+click("close-studio", async () => {
+  await data("/api/close-studio", {});
+  by("windows-status").textContent = "Studio closed. You can close this browser window.";
+});
