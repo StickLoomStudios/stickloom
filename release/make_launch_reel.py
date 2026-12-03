@@ -69,8 +69,8 @@ def main():
     ff("-i",master,"-vf","scale=1280:720","-c:v","libx264","-crf","25","-preset","veryfast",
        "-c:a","aac","-b:a","80k","-movflags","+faststart",web)
     shutil.copyfile(web,args.delivery/web.name)
-    ff("-ss","0","-i",master,"-t","8","-an","-vf","fps=12,scale=760:-2:flags=lanczos",
-       "-c:v","libwebp_anim","-quality","74","-loop","0",showcase/"showreel-loop.webp")
+    ff("-ss","0","-i",master,"-t","8","-an","-vf","fps=11,scale=700:-2:flags=lanczos",
+       "-c:v","libwebp_anim","-quality","68","-loop","0",showcase/"showreel-loop.webp")
     ff("-ss","1.12","-i",master,"-frames:v","1","-vf","scale=960:-2","-q:v","3",showcase/"showreel-poster.jpg")
     for slug,_,_ in CUTS:
         previous=args.media_root/slug/"original.mp4"
