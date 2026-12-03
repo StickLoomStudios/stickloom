@@ -1,124 +1,88 @@
-# StickLoom
-
 <picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/brand/hero-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/hero-light.svg">
-  <img src="docs/assets/brand/hero-default.svg" width="100%" alt="StickLoom Open Animation Workshop. The cup and its stationery band take the stage in The Missing Beat.">
+  <img src="docs/assets/brand/hero-default.svg" width="100%" alt="StickLoom. The cup, spoon, paper fan and stapler perform under spotlights in The Missing Beat.">
 </picture>
 
-**Make animation. Own every frame.**
+# Make animation. Own every frame.
 
-StickLoom is an open-source animation studio and CLI that turns editable JSON scenes into illustrated 2D and mechanical 3D films on your computer.
+StickLoom is an open-source animation studio and CLI for turning editable JSON scenes into illustrated 2D and mechanical 3D films on your computer.
 
-[Quickstart](#quickstart) · [Showcase](#showcase) · [Examples](examples/) · [Documentation](#documentation) · [Releases](https://github.com/StickLoomStudios/stickloom/releases)
+**[Download for Windows](https://stickloom-studios.pages.dev/download/)** · **[Quickstart](#quickstart)** · **[Documentation](#documentation)**
 
-[Windows 11 x64 · RC6 early access](https://github.com/StickLoomStudios/stickloom/releases/tag/v0.1.0rc6) · [License](LICENSE)
+Windows 11 x64 · [RC6 early access](https://github.com/StickLoomStudios/stickloom/releases/tag/v0.1.0rc6) · [License](LICENSE)
 
-[![Release contract checks](https://github.com/StickLoomStudios/stickloom/actions/workflows/ci.yml/badge.svg)](https://github.com/StickLoomStudios/stickloom/actions/workflows/ci.yml)
+**A 13.3-second film rendered in 12.85 seconds cold and 1.03 seconds cached.** RC6 rendered Lantern current at 1080p on a Ryzen 5 6600H laptop using the CPU SVG renderer. [See the measurements](#performance-on-one-laptop)
 
 ## Watch StickLoom in action
 
 <a href="docs/assets/showcase/showreel-web.mp4">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/showcase/showreel-poster.jpg">
-    <img src="docs/assets/showcase/showreel-loop.webp" width="760" alt="A cup and its stationery band find the beat, followed by a breakfast space mission. Watch the full showreel.">
+    <img src="docs/assets/showcase/showreel-loop.webp" width="700" alt="The Missing Beat opens the showreel with a cup and band on stage, followed by Operation Toast.">
   </picture>
 </a>
 
-[Watch or download the 25-second showreel](docs/assets/showcase/showreel-web.mp4) · [Static poster](docs/assets/showcase/showreel-poster.jpg)
+[Play the 21-second showreel with sound](docs/assets/showcase/showreel-web.mp4) · [Static poster](docs/assets/showcase/showreel-poster.jpg)
 
-The reel edits together real local StickLoom renders. Its original synthesized score was added in the edit.
+The scene footage was rendered in StickLoom. The soundtrack, titles and cuts are part of the edit.
 
 ## Showcase
 
-### The Missing Beat
+<table>
+  <tr>
+    <td width="50%"><a href="docs/assets/showcase/missing-beat.mp4"><img src="docs/assets/showcase/missing-beat.jpg" width="100%" alt="Cup, paper fan and stapler on a stationery stage"><br><strong>The Missing Beat</strong></a><br>A tabletop band finds its missing player.</td>
+    <td width="50%"><a href="docs/assets/showcase/operation-toast.mp4"><img src="docs/assets/showcase/operation-toast.jpg" width="100%" alt="A slice of toast launches above a retro toaster"><br><strong>Operation Toast</strong></a><br>Breakfast gets a full mission control.</td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/assets/showcase/version-me.mp4"><img src="docs/assets/showcase/version-me.jpg" width="100%" alt="An umbrella and a bright bridge span a dark channel"><br><strong>Version Me</strong></a><br>A small detail is worth keeping.</td>
+    <td width="50%"><a href="docs/assets/showcase/smallest-lighthouse.mp4"><img src="docs/assets/showcase/smallest-lighthouse.jpg" width="100%" alt="A lighthouse beam guides a sailboat along a dark coast"><br><strong>The Smallest Lighthouse</strong></a><br>A small light changes a boat’s course.</td>
+  </tr>
+</table>
 
-[<img src="docs/assets/showcase/missing-beat.jpg" width="560" alt="A cup, stapler and paper fan perform under spotlights on a stationery stage.">](docs/assets/showcase/missing-beat.mp4)
-
-A tabletop band finds its missing player. This project has landscape and portrait exports. [Watch the landscape film](docs/assets/showcase/missing-beat.mp4)
-
-### Operation Toast
-
-[<img src="docs/assets/showcase/operation-toast.jpg" width="560" alt="A slice of toast launches above a retro toaster in a sunlit kitchen.">](docs/assets/showcase/operation-toast.mp4)
-
-Mission control treats breakfast like a space launch. [Watch the film](docs/assets/showcase/operation-toast.mp4)
-
-### Version Me
-
-[<img src="docs/assets/showcase/version-me.jpg" width="560" alt="A courier with an umbrella on a rain-soaked bridge beside a small lighthouse.">](docs/assets/showcase/version-me.mp4)
-
-A creator fixes a broken crossing while keeping the one detail worth saving. [Watch the film](docs/assets/showcase/version-me.mp4)
-
-### The Smallest Lighthouse
-
-[<img src="docs/assets/showcase/smallest-lighthouse.jpg" width="560" alt="A lighthouse beam guides a small sailboat toward rocky shore at night.">](docs/assets/showcase/smallest-lighthouse.mp4)
-
-A small light changes the course of a boat on a dark coast. [Watch the film](docs/assets/showcase/smallest-lighthouse.mp4)
-
-Try the workflow with the [bundled editable examples](docs/SHOWCASE.md) or the [small source example below](#from-json-to-film).
-
-## Quickstart
-
-1. Download and open [StickLoom Setup for Windows](https://stickloom-studios.pages.dev/download/). The first installation needs internet to fetch and check the video tools.
-2. In Studio, open **Lantern current** from the home screen.
-3. Select **Render video**. When it finishes, use **Play saved video**. A standard Windows installation also saves the MP4 in Downloads.
-
-[Setup, repair and portable ZIP](docs/RC6_WINDOWS.md) · [Copyable CLI walkthrough](docs/getting-started.md#render-from-powershell) · [Troubleshooting](docs/getting-started.md#troubleshooting)
+[More editable projects and films](docs/SHOWCASE.md) · [Explore the bundled Planetary gearbox](src/stickloom/examples/planetary-gearbox.json)
 
 ## From JSON to film
 
-![Editable scene data passes through validation, SVG or Blender rendering, optional local speech, and MP4 and WebVTT delivery.](docs/assets/diagrams/json-to-film.svg)
+<a href="docs/assets/showcase/cup-revision.mp4"><img src="docs/assets/showcase/cup-revision.svg" width="880" alt="The same frame before and after an edit. In the original the cup sits on its platform. In the revised render the cup jumps above it."></a>
 
-**Pull a thread** is a three-second example with two SVG scenes. Each track targets an SVG element by ID and maps its property over the scene’s duration. The same document supplies timing, artwork, and caption text.
+In **The Missing Beat**, one new `translate_y` track gives the cup two bounces. Both versions were imported and rendered in RC6. The scene length and the other tracks stay the same.
 
-```json
-{
-  "target": "shuttle",
-  "property": "translate_x",
-  "keyframes": [
-    { "at": 0, "value": 0 },
-    { "at": 1, "value": 690 }
-  ]
-}
-```
+[Open the source and reproduce the edit](examples/the-missing-beat/README.md) · [Watch both renders side by side](docs/assets/showcase/cup-revision.mp4) · [Try the smaller source example](examples/first-film.json)
 
-[<img src="docs/assets/showcase/pull-a-thread.jpg" width="560" alt="A lime shuttle draws a thread across a dark horizontal frame.">](docs/assets/showcase/pull-a-thread.mp4)
+## Inside StickLoom Studio
 
-[Open the complete valid JSON](examples/first-film.json) · [Watch the rendered result](docs/assets/showcase/pull-a-thread.mp4) · [Read the authoring contract](docs/AUTHORING_CONTRACT.md)
+<a href="docs/assets/showcase/studio-workflow.mp4"><img src="docs/assets/showcase/studio-preview.jpg" width="880" alt="Actual StickLoom Studio playing The Missing Beat, with saved-video controls."></a>
 
-## Why StickLoom
+[Watch the recorded Studio workflow](docs/assets/showcase/studio-workflow.mp4). Open a bundled example, paste editable JSON, render locally and play the saved animation.
 
-- **Keep the source.** Change scene timing, shapes and keyframes in editable JSON. Render scene revisions on your own computer and reopen a saved render from Studio.
-- **Work locally.** SVG illustration renders through the 2D pipeline. Mechanical 3D uses Blender. Optional Puck narration synthesizes speech locally, and captions export as WebVTT.
-- **Reuse verified work.** Matching exports can reuse the final MP4. Eligible Windows projects can reuse unchanged lossless scene pictures when you edit a scene.
-- **Use the authoring tools you choose.** Write JSON by hand, generate it from code, or give Studio’s prompt to an AI assistant. Bring the JSON back to Studio for validation, preview and rendering. The renderer produces frames from authored scene data.
+## Quickstart
 
-## Performance on ordinary hardware
+1. [Download StickLoom Setup for Windows](https://stickloom-studios.pages.dev/download/) and open it. The first installation downloads and verifies the video tools. The early-access installer is unsigned. [What Windows might show](docs/RC6_WINDOWS.md#windows-security-prompts)
+2. In Studio, select **Open Lantern current** to see its storyboard and preview.
+3. Select **Render video**, then **Play saved video**. Standard Windows installs save the MP4 in Downloads.
 
-![Median of three Windows RC6 trials. Cold render 12.85 seconds, cached 1.03 seconds, single edit 8.21 seconds.](docs/assets/benchmarks/rc6-render-timings.svg)
+Use **Create with AI** to copy a prompt into your preferred assistant. Bring the JSON back to Studio to validate and render.
 
-On a Ryzen 5 6600H laptop, RC6 rendered **Lantern current**, a 399-frame film at 1080p and 30 fps, in **12.85 s** median across three cold runs. The identical cached render took **1.03 s**. Changing one scene took **8.21 s** and reused **266 of 399** picture frames. The timings measure the render command and exclude setup and authoring. [Hardware, settings, receipts and reproduction](docs/rc6-launch-benchmarks.md)
+**Prefer the CLI?** Open PowerShell in a source checkout and follow the [copyable RC6 runtime and rendering commands](docs/getting-started.md#render-from-powershell). [Portable ZIP and setup help](docs/RC6_WINDOWS.md)
 
-## Built for creators and developers
+## Performance on one laptop
 
-Start with short stories like [Version Me](docs/assets/showcase/version-me.mp4), build educational explainers from [Moon phases](src/stickloom/examples/moon-phases.json), or explore a mechanical cutaway with [Planetary gearbox](src/stickloom/examples/planetary-gearbox.json). The [CLI walkthrough](docs/getting-started.md#render-from-powershell) gives production scripts the same editable inputs.
+![Lantern current is 13.3 seconds long. Median cold render 12.85 seconds, cached export 1.03 seconds, and 266 of 399 picture frames reused after a scene edit.](docs/assets/benchmarks/rc6-render-timings.svg)
+
+Three runs on Windows 11 using CPU resvg and a Ryzen 5 6600H. The silent example was 1080p at 30 fps. Editing one scene produced an 8.21-second median render and reused 266 of 399 frames. Timing covers the CLI render command. [Hardware, settings, receipts and reproduction](docs/rc6-launch-benchmarks.md) · [Cache scope](docs/CACHE_DESIGN.md)
 
 ## Documentation
 
-- [Install, make a first animation and troubleshoot](docs/getting-started.md)
-- [Studio workflow](docs/STUDIO.md) and [AI authoring quickstart](docs/AGENT_QUICK_START.md)
-- [Project format, scene timing, narration and captions](docs/AUTHORING.md)
-- [Example projects and reproduction](docs/SHOWCASE.md)
-- [Architecture](ARCHITECTURE.md) and [contributing](CONTRIBUTING.md)
+- [Getting started and troubleshooting](docs/getting-started.md) · [Studio workflow](docs/STUDIO.md)
+- [Project format, timing, narration and captions](docs/AUTHORING.md) · [AI authoring](docs/AGENT_QUICK_START.md)
+- [Editable examples](examples/) · [Architecture](ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
 ## Project status
 
-**Available in RC6 early access** · Windows 11 x64 setup, illustrated SVG 2D, optional Blender 3D and local narration, the Studio and CLI.
-
-**Compatibility evidence** · Previous releases qualified selected Python CLI workflows on Ubuntu under WSL2. See [platform verification](docs/PLATFORMS.md) for the tested versions and scope.
-
-**Planned** · See the [roadmap](docs/ROADMAP.md) for work beyond RC6 and the [known limits](docs/KNOWN_ISSUES.md) for current boundaries.
+**RC6 early access** includes Windows 11 x64 Setup, Studio and CLI, SVG 2D, optional mechanical Blender 3D and optional local speech. Previous releases verified selected CLI workflows on Ubuntu under WSL2. See [platform evidence](docs/PLATFORMS.md), [known limits](docs/KNOWN_ISSUES.md) and the [roadmap](docs/ROADMAP.md).
 
 ## Contribute
 
-Report a reproducible bug or propose a feature in [GitHub Issues](https://github.com/StickLoomStudios/stickloom/issues/new/choose). For usage questions, start by searching [existing issues](https://github.com/StickLoomStudios/stickloom/issues). Original examples and focused fixes are welcome. [Contribution guide](CONTRIBUTING.md) · [Security reports](SECURITY.md) · [License scopes](LICENSE)
+[Report a bug or propose a feature](https://github.com/StickLoomStudios/stickloom/issues/new/choose) · [Search existing issues](https://github.com/StickLoomStudios/stickloom/issues) · [Contribute an original example or focused fix](CONTRIBUTING.md) · [Report security issues](SECURITY.md)

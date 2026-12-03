@@ -2,6 +2,10 @@
 
 Open **StickLoom-Setup-x64.exe**, select the installation folder and choose any optional components. Setup includes Python and both Rust binaries. The first installation needs internet to download and verify the FFmpeg video tools (about 92 MB). Rendering runs locally after setup. The Windows wizard opens Studio at the end when **Open StickLoom Studio** is selected. Windows 11 x64 is the supported target.
 
+## Windows security prompts
+
+The RC6 preview setup is unsigned. Windows may identify the publisher as unknown. Microsoft Defender SmartScreen may display a reputation warning, and Smart App Control or a managed Windows policy may block the installer. Download only from the [official release](https://github.com/StickLoomStudios/stickloom/releases/tag/v0.1.0rc6) and compare the SHA-256 digest with the `SHA256SUMS` file from that release. A matching checksum identifies the release file. It does not add a publisher signature or override an organization’s policy. If the file differs, the warning is unclear, or Windows blocks it, stop and use the [official support route](https://stickloom-studios.pages.dev/contact/). Keep Windows protections enabled. [Microsoft’s Windows Security guide](https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app)
+
 ## Components and maintenance
 
 - Local Puck speech uses a 183 MiB download. Setup verifies both files and generates a real local audio sample before enabling Puck. If synthesis fails, silent 2D projects remain available. Use **Settings**, **Install or repair components** to retry. Reopen Studio after an optional component changes.

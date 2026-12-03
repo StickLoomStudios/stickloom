@@ -9,3 +9,5 @@
 | [Planetary gearbox](../src/stickloom/examples/planetary-gearbox.json) | Mechanical 3D | Adjust the compatible assembly or select a Blender composition. |
 
 [Render a first film](../docs/getting-started.md) · [Project contracts](../docs/AUTHORING_CONTRACT.md) · [Full example gallery](../docs/SHOWCASE.md)
+
+[The Missing Beat](the-missing-beat/README.md) is an illustrated six-scene film with an editable before-and-after tutorial.

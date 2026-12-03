@@ -1,0 +1,35 @@
+{
+  "target": "h5-cup",
+  "property": "translate_y",
+  "easing": "smooth",
+  "keyframes": [
+    {
+      "at": 0,
+      "value": 0
+    },
+    {
+      "at": 0.26,
+      "value": 0
+    },
+    {
+      "at": 0.36,
+      "value": -145
+    },
+    {
+      "at": 0.47,
+      "value": 0
+    },
+    {
+      "at": 0.57,
+      "value": -90
+    },
+    {
+      "at": 0.68,
+      "value": 0
+    },
+    {
+      "at": 1,
+      "value": 0
+    }
+  ]
+}
