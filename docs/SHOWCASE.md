@@ -1,6 +1,20 @@
 # Made with StickLoom
 
-The five original films ship as editable JSON and verified MP4 in the showcase download. Each production includes its transcript, caption track, poster, contact sheet, animated preview, authoring prompt, asset notes and render receipt. Browse the films locally from the showcase archive.
+## GitHub showcase
+
+| Film | Watch | Editable project |
+| --- | --- | --- |
+| The Missing Beat | [Film](assets/showcase/missing-beat.mp4) | [Original, revised JSON and cup-bounce tutorial](../examples/the-missing-beat/README.md) · Apache-2.0 |
+| Please Do Not Fold | [Film](assets/showcase/please-do-not-fold.mp4) | Private source |
+| Operation Toast | [Film](assets/showcase/operation-toast.mp4) | Private source |
+| Version Me | [Film](assets/showcase/version-me.mp4) | Private source |
+| The Smallest Lighthouse | [Film](assets/showcase/smallest-lighthouse.mp4) | Private source |
+
+[Launch showreel](assets/showcase/showreel-web.mp4) combines rendered clips with an original edit score and includes a short shot from the bundled [Planetary gearbox](../src/stickloom/examples/planetary-gearbox.json). See [asset licenses](ASSET_LICENSES.md) for the scope of the edit and example sources.
+
+## Bundled examples and showcase archive
+
+The earlier showcase archive includes five productions with editable projects and verified MP4s. It also includes transcripts, captions, posters, contact sheets, preview loops, authoring prompts, asset notes and render receipts. The GitHub films above have the source availability listed separately.
 
 | Film | What to look for |
 | --- | --- |

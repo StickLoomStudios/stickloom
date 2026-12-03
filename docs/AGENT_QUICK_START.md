@@ -1,12 +1,12 @@
 # Create with an AI coding agent
 
-Give a coding assistant this release's link or local folder and one instruction.
+Give your preferred coding assistant this release's link or local folder, the [project contract](AUTHORING_CONTRACT.md), and one instruction. Agents that support packaged skills can use the [StickLoom authoring skill](../skills/stickloom/SKILL.md).
 
 > Read the StickLoom repository at [link or folder]. Follow its public agent instructions and ask before installing anything. Make a 20-second animated film about how a mechanical watch works. Deliver the finished MP4 and editable project.
 
-A coding agent needs local filesystem and shell access to render. A chat assistant without execution can help write the storyboard or project.
+A coding agent with local shell and file access can write, validate and render an editable project using your installed release. A chat assistant can return the complete JSON for you to save or paste into Studio. The installed validator checks the actual project before rendering.
 
-In Studio select **Create with AI**, choose **Local coding agent**, and copy the generated prompt. Provide the matching installed release or its authoring kit to the agent. The command `stickloom authoring-contract` returns the schema, runtime constraints and current examples. Give the creator the editable project and point them to the real Studio preview, render and export controls.
+In Studio select **Create with AI**, enter your brief, and use **Copy Coding Agent Prompt**. Provide the matching installed release or its authoring kit to the agent. The command `stickloom authoring-contract` returns the schema, runtime constraints and current examples. Give the creator the editable project and point them to the real Studio preview, render and export controls.
 
 ## Create with AI in Studio
 
@@ -15,28 +15,9 @@ Use **Copy AI Prompt** with ChatGPT, Claude and other compatible chat models. Us
 
 ## Install and discover
 
-- For Windows x64, follow [guided installation](../install/README.md). Pass `-InstallDir` to every launcher command if an isolated path is needed. Use installed Python with `-m stickloom.cli` if the command is absent from PATH.
-- For RC6 Setup, see the [Windows package guide](RC6_WINDOWS.md) and the [copyable CLI walkthrough](getting-started.md#render-from-powershell). For a contributor checkout, use the [source setup](getting-started.md#build-from-source).
-- `stickloom doctor` emits JSON. Exit 0 indicates 2D readiness. Use `python release/check_environment.py` from the source snapshot for optional dependencies. Pass `--require 3d` and/or `--require narration --models PATH`. The probe installs nothing. See [capabilities](capabilities.json).
+Use the [RC6 Windows package guide](RC6_WINDOWS.md) and the [copyable CLI walkthrough](getting-started.md#render-from-powershell) to run the installed CLI without changing system PATH. For the older guided installer and its different runtime layout, use [managed paths](../install/README.md#managed-paths-for-coding-agents). A contributor can use the [source setup](getting-started.md#build-from-source).
 
-After guided installation in a chosen directory on Windows, run:
-
-```powershell
-$root = (Resolve-Path ".\stickloom-local").Path
-$python = Join-Path $root "runtime\python\python.exe"
-$media = Join-Path $root "runtime\media\bin"
-$env:STICKLOOM_STUDIO_NATIVE = Join-Path $root "runtime\native\stickloom-studio.exe"
-$env:STICKLOOM_RASTER_NATIVE = Join-Path $root "runtime\native\stickloom-svg-probe.exe"
-if (Test-Path (Join-Path $media "ffmpeg.exe")) {
-    $env:STICKLOOM_FFMPEG = Join-Path $media "ffmpeg.exe"
-    $env:STICKLOOM_FFPROBE = Join-Path $media "ffprobe.exe"
-}
-function stickloom { & $python -I -m stickloom.cli @args }
-stickloom doctor
-stickloom --help
-```
-
-Replace `stickloom-local` with the directory passed to `-InstallDir`. The default uses `$env:LOCALAPPDATA\StickLoomRC5Candidate`. The temporary `stickloom` function uses this managed installation for the current PowerShell session. Keep your own compatible FFmpeg pair on PATH if setup reused it. For pixel-compatible exports add `--raster compatibility`. See [managed paths](../install/README.md#managed-paths-for-coding-agents).
+In the examples below, use the installed CLI invocation from that walkthrough if the `stickloom` command is missing. Start with `stickloom doctor` to check 2D readiness. See [release capabilities](capabilities.json) for the optional features and their requirements. Use `--raster compatibility` when matching earlier compatibility raster output.
 
 | Mode | Starter | Validate |
 | --- | --- | --- |

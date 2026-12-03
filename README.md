@@ -9,7 +9,7 @@
 
 An open-source animation studio and CLI for turning editable JSON scenes into illustrated 2D and mechanical 3D films on your computer.
 
-**[Download for Windows](https://stickloom-studios.pages.dev/download/)** · **[Quickstart](#quickstart)** · **[Documentation](#documentation)**
+**[Download for Windows](https://stickloom-studios.pages.dev/download/)** · **[Quickstart](#quickstart)** · **[Documentation](#documentation)** · **[AI coding agents](#create-with-ai)**
 
 Windows 11 x64 · [RC6 early access](https://github.com/StickLoomStudios/stickloom/releases/tag/v0.1.0rc6) · [License](LICENSE)
 
@@ -30,6 +30,12 @@ The scene footage was rendered in StickLoom. The soundtrack, titles and cuts are
 
 ## Showcase
 
+### Recently rendered · Please Do Not Fold
+
+<a href="docs/assets/showcase/please-do-not-fold.mp4"><img src="docs/assets/showcase/please-do-not-fold.jpg" width="560" alt="Two hands fold an envelope into a paper boat. Play Please Do Not Fold."></a>
+
+[Watch Please Do Not Fold](docs/assets/showcase/please-do-not-fold.mp4). A tiny seaside town folds into an envelope that becomes a paper boat.
+
 <table>
   <tr>
     <td width="50%"><a href="docs/assets/showcase/missing-beat.mp4"><img src="docs/assets/showcase/missing-beat.jpg" width="100%" alt="Cup, paper fan and stapler on a stationery stage"><br><strong>The Missing Beat</strong></a><br>A tabletop band finds its missing player.</td>
@@ -41,9 +47,16 @@ The scene footage was rendered in StickLoom. The soundtrack, titles and cuts are
   </tr>
 </table>
 
-**Recently rendered** · [Please Do Not Fold](docs/assets/showcase/please-do-not-fold.mp4) follows a tiny seaside town as it folds into an envelope that becomes a paper boat. [Still from the film](docs/assets/showcase/please-do-not-fold.jpg)
+The Missing Beat includes [editable JSON and the cup-bounce tutorial](examples/the-missing-beat/README.md). The other four featured films are watch-only. [Source and film index](docs/SHOWCASE.md)
 
-[More editable projects and films](docs/SHOWCASE.md) · [Explore the bundled Planetary gearbox](src/stickloom/examples/planetary-gearbox.json)
+
+## Create with AI
+
+1. In Studio, choose **Create with AI**, describe the film, and copy the prompt into your preferred assistant. Ask it for one complete StickLoom JSON project that follows the contract for your installed version.
+2. Paste the returned JSON into Studio with **Import Project → Paste JSON**. Validate it, resolve any reported fields, preview the scenes, then render. Keep the editable JSON alongside the MP4.
+3. For a local coding agent, choose **Copy Coding Agent Prompt**, point it to the release or authoring kit, and have it validate the file with the local CLI before previewing or rendering.
+
+[Authoring quickstart](docs/AGENT_QUICK_START.md) · [Project contract](docs/AUTHORING_CONTRACT.md) · [Installable agent skill](skills/stickloom/SKILL.md)
 
 ## From JSON to film
 
@@ -64,8 +77,6 @@ In **The Missing Beat**, one new `translate_y` track gives the cup two bounces. 
 1. [Download StickLoom Setup for Windows](https://stickloom-studios.pages.dev/download/) and open it. The first installation downloads and verifies the video tools. The early-access installer is unsigned. [What Windows might show](docs/RC6_WINDOWS.md#windows-security-prompts)
 2. In Studio, select **Open Lantern current** to see its storyboard and preview.
 3. Select **Render video**, then **Play saved video**. Standard Windows installs save the MP4 in Downloads.
-
-Use **Create with AI** to copy a prompt into your preferred assistant. Bring the JSON back to Studio to validate and render.
 
 **Prefer the CLI?** Open PowerShell in a source checkout and follow the [copyable RC6 runtime and rendering commands](docs/getting-started.md#render-from-powershell). [Portable ZIP and setup help](docs/RC6_WINDOWS.md)
 
