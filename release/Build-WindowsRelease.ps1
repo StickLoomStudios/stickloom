@@ -44,6 +44,7 @@ $vs = Invoke-Checked $vswhere @('-latest', '-products', '*', '-requires',
 if (-not $vs) { throw 'Visual Studio x64 build tools are required.' }
 & "$vs/Common7/Tools/Launch-VsDevShell.ps1" -VsInstallationPath $vs -Arch amd64 -HostArch amd64 -SkipAutomaticLocation -NoLogo
 $crt = Get-ChildItem -LiteralPath "$vs/VC/Redist/MSVC" -Directory |
+    Where-Object { $_.Name -match '^\d+\.\d+\.\d+(?:\.\d+)?$' } |
     Sort-Object { [version]$_.Name } -Descending |
     ForEach-Object { Join-Path $_.FullName 'x64/Microsoft.VC145.CRT' } |
     Where-Object { Test-Path -LiteralPath $_ -PathType Container } |
