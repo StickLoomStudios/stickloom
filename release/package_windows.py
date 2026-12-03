@@ -1,4 +1,4 @@
-"""Assemble the offline Windows core and the NSIS single-file setup."""
+"""Assemble the Windows core and NSIS single-file setup."""
 import argparse
 import json
 from pathlib import Path
@@ -26,8 +26,10 @@ def unpack_pinned(pins, name, source, target):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for arg in ("python-archive", "ffmpeg-archive", "native", "crt", "wheelhouse", "wheel", "nsis", "output", "source", "nsis-license"):
+    for arg in ("python-archive", "native", "crt", "wheelhouse", "wheel", "nsis", "output", "source", "nsis-license"):
         parser.add_argument("--" + arg, type=lambda value: Path(value).resolve(), required=True)
+    parser.add_argument("--ffmpeg-archive", type=lambda value: Path(value).resolve(),
+                        help="Include the pinned archive when building an offline package with corresponding source")
     args = parser.parse_args()
     checkout = Path(__file__).resolve().parents[1]
     if args.wheel.name != f"stickloom-{VERSION}-py3-none-any.whl":
@@ -51,9 +53,10 @@ def main():
     install = checkout / "install"
     pins = json.loads((install / "dependencies.json").read_bytes())
     unpack_pinned(pins, "python", args.python_archive, runtime)
-    unpack_pinned(pins, "ffmpeg", args.ffmpeg_archive, runtime)
-    media, = runtime.glob("ffmpeg-*")
-    media.rename(runtime / "media")
+    if args.ffmpeg_archive:
+        unpack_pinned(pins, "ffmpeg", args.ffmpeg_archive, runtime)
+        media, = runtime.glob("ffmpeg-*")
+        media.rename(runtime / "media")
     python = runtime / "python/python.exe"
     pip = [str(python), "-I", "-B", "-m", "pip", "--isolated", "--disable-pip-version-check",
            "install", "--no-index", "--no-compile", "--only-binary=:all:"]
@@ -90,7 +93,8 @@ def main():
     shutil.copyfile(launcher, portable / launcher.name)
     manifest(payload, (file for file in payload.rglob("*") if file.is_file()))
     exe = output / "StickLoom-Setup-x64.exe"
-    compile_nsis("Windows-Setup.nsi", exe, f"/DPAYLOAD={payload}")
+    media_definition = ("/DOFFLINE_MEDIA",) if args.ffmpeg_archive else ()
+    compile_nsis("Windows-Setup.nsi", exe, f"/DPAYLOAD={payload}", *media_definition)
     portable_zip = output / f"stickloom-{VERSION}-portable-windows-x64.zip"
     archive(portable, portable_zip, (file for file in portable.rglob("*") if file.is_file()))
     source_zip = output / f"stickloom-{VERSION}-source.zip"

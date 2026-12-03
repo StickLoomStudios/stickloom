@@ -19,11 +19,11 @@ The founder confirmed the DeepSeek standalone instructions helped in their test.
 
 ## Install on Windows
 
-1. Verify the candidate ZIP against `SHA256SUMS` and extract it into a new writable folder.
-2. Double-click **Try-StickLoom-RC5.cmd**. The launcher requests approval before a fresh setup.
-3. In Studio, choose **Open Lantern current**, then **Render video**. Play the finished film or export the MP4 and captions.
+1. Download [StickLoom for Windows](https://stickloom-studios.pages.dev/download/) on a Windows 11 x64 PC.
+2. Open **StickLoom-Setup-x64.exe** and leave **Open StickLoom Studio** selected at the end of setup.
+3. In Studio, open **Lantern current** and select **Render video**. Finished MP4s save to Downloads, and **Play saved video** reopens a matching render.
 
-Setup uses a per-user folder and includes the prebuilt native Studio and SVG renderer. It needs no admin credentials or account. Blender and Kokoro are optional. [Download and license details, repair, uninstall](install/README.md)
+Setup includes the native Studio and SVG renderer. First install needs internet to download and verify the video tools. Rendering runs locally after setup. No administrator account or subscription is required. Local narration and Blender are optional. [Download details, checksums, repair and uninstall](install/README.md)
 
 [Platform verification](docs/PLATFORMS.md) records the separate Ubuntu WSL2 trial.
 

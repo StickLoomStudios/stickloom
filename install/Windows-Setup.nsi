@@ -25,7 +25,12 @@ VIAddVersionKey "FileVersion" "0.1.0 RC6"
 !define MUI_UNICON "stickloom.ico"
 !define MUI_WELCOMEFINISHPAGE_BITMAP "setup-welcome.bmp"
 !define MUI_WELCOMEPAGE_TITLE "Install StickLoom Studio RC6"
-!define MUI_WELCOMEPAGE_TEXT "Create animations locally. The setup includes everything needed for 2D. You can add narration and Blender now or later in Studio Settings.$\r$\n$\r$\nChoose the same installation folder to repair it. Projects stay in the Data folder. Completed films are saved in Downloads."
+!ifdef OFFLINE_MEDIA
+    !define MEDIA_SETUP_TEXT "Setup includes the video tools needed for 2D."
+!else
+    !define MEDIA_SETUP_TEXT "On first install, Setup downloads and verifies the video tools (about 92 MB)."
+!endif
+!define MUI_WELCOMEPAGE_TEXT "Create animations locally. ${MEDIA_SETUP_TEXT} You can add narration and Blender now or later in Studio Settings.$\r$\n$\r$\nChoose the same installation folder to repair it. Projects stay in the Data folder. Completed films are saved in Downloads."
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_TEXT "Open StickLoom Studio"
 !define MUI_FINISHPAGE_RUN_FUNCTION LaunchStudio

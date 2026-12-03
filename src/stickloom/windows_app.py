@@ -200,13 +200,18 @@ def check_speech(app, data):
 
 
 def fetch_asset(asset, data, report):
-    cache = managed(data, "downloads")
-    cache.mkdir(exist_ok=True)
+    cache = managed(data, "cache/downloads")
+    cache.mkdir(parents=True, exist_ok=True)
     final = managed(cache, asset["file"])
-    if final.is_file() and final.stat().st_size == asset["bytes"] and sha256(final) == asset["sha256"]:
-        report(f"Verified cached {asset['label']}.")
-        return final
+    retained = managed(data, f"downloads/{asset['file']}")
+    for verified in (final, retained):
+        if verified.is_file() and verified.stat().st_size == asset["bytes"] and sha256(verified) == asset["sha256"]:
+            report(f"Verified cached {asset['label']}.")
+            return verified
     partial = managed(cache, f"{final.name}.{asset['sha256']}.part")
+    previous_partial = managed(retained.parent, partial.name)
+    if not partial.exists() and previous_partial.is_file():
+        shutil.copyfile(previous_partial, partial)
     curl = str(Path(os.environ["SystemRoot"]) / "System32/curl.exe")
     cmd = [curl, "-q", "--proto", "=https", "--proto-redir", "=https", "--fail", "--location", "--silent",
            "--show-error", "--connect-timeout", "15", "--speed-limit", "1024", "--speed-time", "45",
@@ -238,21 +243,52 @@ def fetch_asset(asset, data, report):
     return final
 
 
+def extract_runtime_archive(archive, stage, required, label):
+    with ZipFile(archive) as bundle:
+        expanded = sum(info.file_size for info in bundle.infolist())
+        if shutil.disk_usage(stage).free < expanded:
+            raise ValueError(f"Free disk space to extract {label}.")
+        for info in bundle.infolist():
+            target = (stage / info.filename).resolve()
+            if not target.is_relative_to(stage.resolve()) or stat.S_ISLNK(info.external_attr >> 16):
+                raise ValueError(f"The {label} archive has an unexpected entry.")
+        bundle.extractall(stage)
+    folders = list(stage.iterdir())
+    if len(folders) != 1 or any(not (folders[0] / file).is_file() for file in required):
+        raise ValueError(f"The {label} archive has an unexpected layout.")
+    return folders[0]
+
+
 def install_blender(asset, data, report):
     archive = fetch_asset(asset, data, report)
     report("Extracting the verified Blender archive.")
     with TemporaryDirectory(dir=managed(data, "extras"), prefix="blender-") as temporary:
-        stage = Path(temporary)
-        with ZipFile(archive) as bundle:
-            for info in bundle.infolist():
-                target = (stage / info.filename).resolve()
-                if not target.is_relative_to(stage) or stat.S_ISLNK(info.external_attr >> 16):
-                    raise ValueError("The Blender archive has an unexpected entry.")
-            bundle.extractall(stage)
-        folders = list(stage.iterdir())
-        if len(folders) != 1 or not (folders[0] / "blender.exe").is_file():
-            raise ValueError("The Blender archive has an unexpected layout.")
-        publish_directory(folders[0], managed(data, "extras/blender"))
+        prepared = extract_runtime_archive(archive, Path(temporary), ("blender.exe",), "Blender")
+        publish_directory(prepared, managed(data, "extras/blender"))
+
+
+def ensure_media(app, data, report):
+    runtime = managed(app, "runtime")
+    media = managed(runtime, "media")
+    ffmpeg, ffprobe = "bin/ffmpeg.exe", "bin/ffprobe.exe"
+    if (media / ffmpeg).is_file() and (media / ffprobe).is_file():
+        return
+    asset = json.loads((app / "dependencies.json").read_bytes())["ffmpeg"]
+    if shutil.disk_usage(data).free < asset["bytes"]:
+        raise ValueError("Free disk space to download the required video tools.")
+    report("Preparing the required video tools.")
+    archive = fetch_asset(asset, data, report)
+    report("Extracting and checking the verified video tools.")
+    with TemporaryDirectory(dir=extended_file_path(runtime), prefix=".media-") as temporary:
+        prepared = extract_runtime_archive(archive, Path(temporary), (ffmpeg, ffprobe), "FFmpeg")
+        verify_media(prepared / ffmpeg)
+        publish_directory(prepared, extended_file_path(media))
+
+
+def verify_media(ffmpeg):
+    caps = ffmpeg_capabilities(ffmpeg)
+    if not all(caps[key] for key in ("librsvg", "libx264", "aac")):
+        raise ValueError("The video tools could not pass the media check.")
 
 
 def install_extras(app, data, narration, blender, report):
@@ -304,17 +340,16 @@ def install(source, root, narration, blender, user_downloads=False):
     data = managed(root, "Data")
     data.mkdir(exist_ok=True)
     with exclusive(data / "studio.lock"), exclusive(data / "components.lock"):
-        print("Verifying the embedded Python, media and application files.", flush=True)
+        print("Verifying the application files and the Python runtime.", flush=True)
         verify_payload(source)
         if shutil.disk_usage(root).free < sum(p.stat().st_size for p in source.rglob("*") if p.is_file()):
             raise ValueError("Free disk space to install or repair StickLoom.")
         with TemporaryDirectory(dir=extended_file_path(root), prefix=".setup-") as staging:
             staged = Path(staging) / "app"
             shutil.copytree(source, staged)
+            ensure_media(staged, data, lambda text: print(text, flush=True))
             stage_executable = root / staged.parent.name / "app/runtime/media/bin/ffmpeg.exe"
-            caps = ffmpeg_capabilities(stage_executable)
-            if not all(caps[key] for key in ("librsvg", "libx264", "aac")):
-                raise ValueError("The embedded FFmpeg build could not pass the media check.")
+            verify_media(stage_executable)
             publish_directory(staged, extended_file_path(upcoming))
         marker = managed(root, USER_DOWNLOADS)
         if user_downloads:
@@ -452,6 +487,7 @@ def main():
             with exclusive(data / "studio.lock"):
                 if gui:
                     sys.stdout = sys.stderr = (data / "logs/studio.log").open("w", encoding="utf-8", buffering=1)
+                ensure_media(app, data, lambda text: print(text, file=sys.stderr, flush=True))
                 browser = None if args.no_browser else lambda origin: open_browser(origin, data)
                 models = data / "extras/kokoro" if narration_ready(app, data) else None
                 stop = managed(data, "config/studio-stop")
