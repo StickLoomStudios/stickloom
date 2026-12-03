@@ -4,6 +4,8 @@ import hashlib
 import json
 import math
 import os
+import subprocess
+import sys
 from tempfile import NamedTemporaryFile
 from pathlib import Path
 import wave
@@ -22,6 +24,16 @@ MODEL_HASHES = (
     "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
 )
 
+PHONEMIZE = """
+import os, sys
+from espeakng_loader import get_library_path
+from phonemizer import phonemize
+from phonemizer.backend.espeak.wrapper import EspeakWrapper
+
+EspeakWrapper.set_library(os.environ.get('PHONEMIZER_ESPEAK_LIBRARY') or get_library_path())
+print(phonemize(sys.stdin.read(), 'en-us', preserve_punctuation=True, with_stress=True))
+"""
+
 
 def check_model(folder):
     paths = tuple(folder / name for name in MODEL_FILES)
@@ -38,7 +50,25 @@ def check_model(folder):
     return paths, versions
 
 
+def phonemize_windows(line, folder):
+    # eSpeak uses narrow paths on Windows. Give its child process a relative data path
+    # so Unicode profile names and long absolute paths stay outside that interface.
+    env = dict(os.environ, ESPEAK_DATA_PATH=".")
+    env.pop("PHONEMIZER_ESPEAK_DATA_PATH", None)
+    python = Path(sys.executable)
+    if python.name.lower() == "pythonw.exe":
+        python = python.with_name("python.exe")
+    try:
+        process = subprocess.run([python, "-I", "-B", "-X", "utf8", "-c", PHONEMIZE],
+                                 cwd=folder, env=env, input=line.strip(), encoding="utf-8", capture_output=True,
+                                 timeout=30, check=True, creationflags=subprocess.CREATE_NO_WINDOW)
+    except (OSError, subprocess.SubprocessError) as error:
+        raise ValueError("Local narration could not read its phoneme files. Open Settings to repair narration.") from error
+    return process.stdout.strip()
+
+
 def synthesizer(models):
+    from espeakng_loader import get_data_path
     from kokoro_onnx import Kokoro
     import onnxruntime as ort
 
@@ -49,13 +79,22 @@ def synthesizer(models):
     options.log_severity_level = 3
     model, audio_voices = models
     session = ort.InferenceSession(str(model), options, providers=["CPUExecutionProvider"])
-    return Kokoro.from_session(session, str(audio_voices))
+    narrator = Kokoro.from_session(session, str(audio_voices))
+    data_path = Path(get_data_path())
+    relative = os.name == "nt" and (not str(data_path).isascii() or len(str(data_path)) >= 230)
+
+    def speak(line):
+        if relative:
+            line = narrator.tokenizer.known(phonemize_windows(line, data_path.parent)).strip()
+        return narrator.create(line, voice="am_puck", speed=.92, lang="en-us", is_phonemes=relative)
+
+    return speak
 
 
 def pcm_for_line(narrator, line):
     import numpy as np
 
-    audio, rate = narrator.create(line, voice="am_puck", speed=.92, lang="en-us")
+    audio, rate = narrator(line)
     samples = np.asarray(audio)
     if (rate != RATE or samples.ndim != 1 or not 0 < len(samples) <= 120 * RATE
             or not np.isfinite(samples).all()):
