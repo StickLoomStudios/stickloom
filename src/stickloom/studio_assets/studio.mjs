@@ -1,5 +1,5 @@
 import {authoringKit, creationPrompt, editPrompt, narrationRepairPrompt} from "/authoring.mjs";
-import {connectLibrary, renderTime} from "/library.mjs";
+import {connectLibrary, renderTime, showOutputLocation} from "/library.mjs";
 
 const by = id => document.getElementById(id);
 const state = {document:"", scene:0, project:null, job:null, timer:0, imageURL:"", awaiting:null,
@@ -310,7 +310,7 @@ async function loadDocument(getText, {save = false, entry = null, render = null}
     showEditor();
     storyboard();
     updateJob();
-    await setView("scene").catch(error => {
+    await setView(selectedRender() ? "film" : "scene").catch(error => {
       if (generation === state.request) message("Project opened. " + error.message);
     });
     return generation === state.request;
@@ -673,16 +673,21 @@ function updateJob() {
   by("job-panel").hidden = !shown && !hasOtherOutput;
   updateRenderReturn();
   by("render").disabled = !state.project || state.opening || state.submitting || running;
+  by("render").textContent = delivery ? "Play saved video" : "Render video";
+  by("render-again").hidden = !delivery || recovery;
+  by("render-again").disabled = by("render").disabled;
   by("film-view").disabled = !delivery;
   by("download-video").hidden = !delivery;
   by("download-captions").hidden = !delivery?.captions;
+  by("saved-video-location").hidden = !delivery?.output;
   by("job-title").textContent = shown?.title ?? state.project?.title ?? "";
   by("job-settings").hidden = !shown;
   by("job-settings").textContent = shown ? [
     {horizontal:"Landscape", vertical:"Portrait"}[shown.orientation] || shown.orientation,
     shown.profile, shown.narration ? "Narrated" : "",
   ].filter(Boolean).join(" · ") : "";
-  const detail = shown?.detail ?? (shown ? "Previously rendered." : "No saved video matches these settings.");
+  const detail = shown === delivery && delivery ? "Video saved on this device." :
+    shown?.detail ?? "No saved video matches these settings.";
   if (by("status").textContent !== detail) by("status").textContent = detail;
   by("progress").hidden = !running;
   by("cancel").hidden = !["queued", "rendering"].includes(job?.state);
@@ -695,9 +700,10 @@ function updateJob() {
     const url = "/api/jobs/" + delivery.id + "/video";
     if (film.getAttribute("src") !== url) film.src = url;
     by("download-video").href = url;
-    by("download-video").download = titleFile(delivery.title) + ".mp4";
+    const filename = titleFile(delivery.title) + "-" + delivery.id.slice(0, 8);
+    by("download-video").download = filename + ".mp4";
     by("download-captions").href = "/api/jobs/" + delivery.id + "/captions";
-    by("download-captions").download = titleFile(delivery.title) + ".vtt";
+    by("download-captions").download = filename + ".vtt";
   } else if (film.hasAttribute("src")) {
     film.removeAttribute("src");
     film.load();
@@ -904,7 +910,7 @@ by("narration-repair-form").addEventListener("submit", async event => {
     button.disabled = false;
   }
 });
-click("render", async () => {
+async function renderVideo() {
   message();
   state.submitting = true;
   updateJob();
@@ -928,7 +934,14 @@ click("render", async () => {
     state.submitting = false;
     updateJob();
   }
+}
+click("render", async () => {
+  if (!selectedRender()) return renderVideo();
+  await setView("film");
+  await by("film").play();
 });
+click("render-again", renderVideo);
+click("saved-video-location", () => showOutputLocation(selectedRender().output));
 for (const action of ["cancel", "recover"]) click(action, async () => {
   showJob(await data("/api/jobs/" + state.job.id + "/" + action, {}));
 });
@@ -966,6 +979,11 @@ window.addEventListener("drop", event => {
   }
 });
 by("film").addEventListener("loadedmetadata", updatePreviewAspect);
+by("film").addEventListener("error", () => {
+  if (state.view === "film" && by("film").getAttribute("src")) {
+    previewMessage("Studio could not play this saved video. Use Export MP4 to open it in another player.");
+  }
+});
 by("position").addEventListener("input", selectScene);
 for (const id of ["position", "orientation"]) {
   by(id).addEventListener("change", () => {

@@ -76,12 +76,12 @@ async function exportURL() {
   return page.$eval("#download-video", node => node.hidden ? null : node.getAttribute("href"));
 }
 
-async function rendered(orientation, observeTimer = false) {
+async function rendered(orientation, observeTimer = false, control = "#render") {
   await page.select("#orientation", orientation);
   await page.select("#resolution", "1080p");
   await page.waitForSelector("#render:enabled");
   const response = page.waitForResponse(result => result.url() === origin + "/api/render" && result.request().method() === "POST");
-  await page.click("#render");
+  await page.click(control);
   const job = await (await response).json();
   const url = "/api/jobs/" + job.id + "/video";
   if (observeTimer) {
@@ -110,10 +110,25 @@ async function expectVariant(id, portrait) {
   assert.deepEqual(dimensions,portrait?[1080,1920]:[1920,1080]);
 }
 
+async function playSaved(id) {
+  assert.equal(await page.$eval("#render", node => node.textContent), "Play saved video");
+  await page.click("#scene-view");
+  await page.click("#render");
+  await page.waitForFunction(() => {
+    const film = document.querySelector("#film");
+    return !film.hidden && !film.paused && film.currentTime > .25;
+  });
+  await page.$eval("#film", node => node.pause());
+  assert.equal(await exportURL(), "/api/jobs/" + id + "/video");
+}
+
 (async () => {
   for (const name of ["tmp", "profile/local", "profile/roaming"]) await fs.mkdir(path.join(root,name),{recursive:true});
-  browser = await puppeteer.launch({headless:"shell", executablePath:process.env.STICKLOOM_BROWSER,
-    userDataDir:path.join(root,"chromium"),env,defaultViewport:{width:1380,height:920},
+  const regularChrome = process.env.STICKLOOM_REGULAR_CHROME === "1";
+  const browserEnv = regularChrome ? {...process.env, TMP:env.TMP, TEMP:env.TEMP} : env;
+  browser = await puppeteer.launch({headless:regularChrome ? true : "shell",
+    executablePath:process.env.STICKLOOM_BROWSER,
+    userDataDir:path.join(root,"chromium"),env:browserEnv,defaultViewport:{width:1380,height:920},
     args:["--disable-background-networking","--disable-sync","--no-first-run"]});
   page = await browser.newPage();
   page.on("pageerror", error => receipt.browserErrors.push(error.message));
@@ -141,6 +156,13 @@ async function expectVariant(id, portrait) {
     await expectVariant(portrait,true);
     assert.equal((await get("/api/jobs/"+landscape)).elapsed_seconds,started.elapsed_seconds);
     assert.equal((await get("/api/history")).renders.length,2);
+    const landscapeFile = started.output;
+    const portraitFile = (await get("/api/jobs/" + portrait)).output;
+    assert.match(landscapeFile, /exports[\\/].*-landscape-1080p-.*\.mp4$/i);
+    assert.match(portraitFile, /exports[\\/].*-portrait-1080p-.*\.mp4$/i);
+    const priorBytes = await fs.readFile(portraitFile);
+    await playSaved(portrait);
+    assert.equal((await get("/api/history")).renders.length,2);
 
     // Rewrite only scratch job metadata to mirror an RC5 render and make sure it reopens cleanly.
     await stop();
@@ -149,24 +171,38 @@ async function expectVariant(id, portrait) {
     delete legacy.source_key;
     delete legacy.elapsed_seconds;
     await fs.writeFile(legacyFile,JSON.stringify(legacy));
+    await fs.rename(landscapeFile, landscapeFile + ".qa-moved");
     await start();
     await page.click("#nav-projects");
     await page.waitForSelector(`#user-projects button[aria-label="Open ${title}"]`);
     await page.click(`#user-projects button[aria-label="Open ${title}"]`);
     await page.waitForSelector("#project:not([hidden])");
     await page.waitForSelector("#render:enabled");
+    assert.equal(await page.$eval("#film-view", node => node.getAttribute("aria-pressed")), "true");
     await expectVariant(portrait,true);
+    await playSaved(portrait);
     await page.select("#orientation","horizontal");
     await expectVariant(landscape,false);
+    await playSaved(landscape);
     assert.equal(await page.$eval("#job-elapsed",node=>node.hidden),true);
+    assert.match((await get("/api/jobs/"+landscape)).output, /jobs[\\/]/i);
+    await page.select("#orientation","vertical");
+    const repeated = await rendered("vertical", false, "#render-again");
+    assert.notEqual(repeated, portrait);
+    const repeatedFile = (await get("/api/jobs/" + repeated)).output;
+    assert.notEqual(repeatedFile, portraitFile);
+    assert.deepEqual(await fs.readFile(portraitFile), priorBytes);
+    assert((await fs.stat(repeatedFile)).size > 0);
+    await playSaved(repeated);
     const revision=project();
     revision.scenes[0].line="This changed project needs its own render.";
     await paste(revision);
     assert.equal(await exportURL(),null);
-    assert.equal((await get("/api/history")).renders.length,2);
+    assert.equal((await get("/api/history")).renders.length,3);
     receipt.verified = ["elapsed counter runs and then freezes", "landscape and portrait reuse their own MP4",
       "settings without a saved render keep Export hidden", "both outputs reappear after restart",
-      "older jobs without timing metadata remain playable", "new project version cannot use a stale render"];
+      "older jobs without timing metadata remain playable after moving an export", "new project version cannot use a stale render",
+      "Play saved video advances the actual film without adding a render", "Render again keeps both MP4 versions"];
   }
   assert.deepEqual(receipt.browserErrors,[]);
   receipt.jobIds={landscape,portrait};

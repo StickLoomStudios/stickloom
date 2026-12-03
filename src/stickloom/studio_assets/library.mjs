@@ -36,6 +36,12 @@ export function renderTime(seconds) {
   return Math.floor(minutes / 60) + ":" + String(minutes % 60).padStart(2, "0") + ":" + tail;
 }
 
+export function showOutputLocation(path) {
+  by("output-path").value = path;
+  by("output-status").textContent = "";
+  by("output-location").showModal();
+}
+
 function withTitle(source, title) {
   const document = JSON.parse(source.replace(/^\uFEFF/, ""));
   document.title = title;
@@ -226,11 +232,7 @@ export function connectLibrary({data, openProject, openExample, saveExample, ope
         controls.append(fileLink("Export MP4", jobRoute(render) + "/video", filename + "-" + render.id.slice(0, 8) + ".mp4"));
         if (render.captions) controls.append(fileLink("Captions", jobRoute(render) + "/captions",
           filename + "-" + render.id.slice(0, 8) + ".vtt"));
-        controls.append(button("Output location", () => {
-          by("output-path").value = render.output;
-          by("output-status").textContent = "";
-          by("output-location").showModal();
-        }, report));
+        controls.append(button("Output location", () => showOutputLocation(render.output), report));
       }
       controls.append(button("Open project", () => openSnapshot(render), report));
       row.append(copy, controls);

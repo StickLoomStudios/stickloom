@@ -12,6 +12,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from time import sleep
+from uuid import UUID
 from zipfile import ZipFile
 
 from . import native_studio, voice
@@ -19,7 +20,9 @@ from .media import ffmpeg_capabilities, sha256
 
 OWNER = ".stickloom-rc6"
 SIGNATURE = "StickLoom Studio Windows RC6"
+USER_DOWNLOADS = "Data/config/use-windows-downloads"
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+DRIVE_FIXED = 3
 
 
 def ordinary(path):
@@ -45,6 +48,41 @@ def extended_file_path(path):
     if value.startswith("\\\\"):
         return Path("\\\\?\\UNC\\" + value[2:])
     return Path("\\\\?\\" + value)
+
+
+def windows_downloads():
+    identifier = (ctypes.c_byte * 16).from_buffer_copy(UUID("374de290-123f-4565-9164-39c4925e467b").bytes_le)
+    lookup = ctypes.windll.shell32.SHGetKnownFolderPath
+    lookup.argtypes = (ctypes.c_void_p, wintypes.DWORD, wintypes.HANDLE, ctypes.POINTER(ctypes.c_void_p))
+    release = ctypes.windll.ole32.CoTaskMemFree
+    release.argtypes = (ctypes.c_void_p,)
+    release.restype = None
+    address = ctypes.c_void_p()
+    try:
+        if lookup(ctypes.byref(identifier), 0, None, ctypes.byref(address)) != 0 or not address:
+            raise OSError("Windows Downloads folder is unavailable.")
+        return Path(ctypes.wstring_at(address))
+    finally:
+        release(address)
+
+
+def downloads_folder(root, data):
+    if managed(root, USER_DOWNLOADS).is_file():
+        try:
+            folder = windows_downloads()
+            # A mapped network drive or a reparse point must not receive automatic exports.
+            drive_type = ctypes.windll.kernel32.GetDriveTypeW
+            drive_type.argtypes = (wintypes.LPCWSTR,)
+            drive_type.restype = wintypes.UINT
+            if folder.is_absolute() and drive_type(folder.anchor) == DRIVE_FIXED:
+                ordinary(folder)
+                if folder.is_dir():
+                    return folder
+        except (OSError, ValueError):
+            pass
+    fallback = managed(data, "Downloads")
+    fallback.mkdir(exist_ok=True)
+    return fallback
 
 
 def own(root, create=False):
@@ -90,7 +128,7 @@ def publish_directory(stage, target):
 
 def configure(root):
     app, data = managed(root, "app"), managed(root, "Data")
-    for name in ("temp", "config", "cache", "projects", "exports", "browser", "logs"):
+    for name in ("temp", "config", "cache", "projects", "browser", "logs"):
         managed(data, name).mkdir(parents=True, exist_ok=True)
     for key in tuple(os.environ):
         if key.startswith(("STICKLOOM_", "BLENDER_USER_", "FONTCONFIG_", "PHONEMIZER_")):
@@ -101,6 +139,7 @@ def configure(root):
         "STICKLOOM_STUDIO_NATIVE": str(app / "runtime/native/stickloom-studio.exe"),
         "STICKLOOM_RASTER_NATIVE": str(app / "runtime/native/stickloom-svg-probe.exe"),
         "STICKLOOM_WINDOWS_ROOT": str(root),
+        "STICKLOOM_WINDOWS_EXPORTS": str(downloads_folder(root, data)),
         "TEMP": str(data / "temp"),
         "TMP": str(data / "temp"),
         "BLENDER_USER_CONFIG": str(data / "config/blender"),
@@ -259,7 +298,7 @@ def verify_payload(source):
             raise ValueError(f"Installer payload check failed for {name}.")
 
 
-def install(source, root, narration, blender):
+def install(source, root, narration, blender, user_downloads=False):
     own(root, create=True)
     upcoming = managed(root, "app")
     data = managed(root, "Data")
@@ -277,6 +316,12 @@ def install(source, root, narration, blender):
             if not all(caps[key] for key in ("librsvg", "libx264", "aac")):
                 raise ValueError("The embedded FFmpeg build could not pass the media check.")
             publish_directory(staged, extended_file_path(upcoming))
+        marker = managed(root, USER_DOWNLOADS)
+        if user_downloads:
+            marker.parent.mkdir(exist_ok=True)
+            marker.touch()
+        else:
+            marker.unlink(missing_ok=True)
         # Test speech with the final executable so app-local DLL paths can be checked.
         requested = narration or len(model_stats(data)) == len(voice.MODEL_FILES)
         command = [str(upcoming / "runtime/python/python.exe"), "-I", "-B", "-m", "stickloom.windows_app",
@@ -314,7 +359,7 @@ def open_browser(origin, data):
         defaults.mkdir(parents=True, exist_ok=True)
         prefs = managed(defaults, "Preferences")
         if not prefs.exists():
-            prefs.write_text(json.dumps({"download": {"default_directory": str(data / "exports"),
+            prefs.write_text(json.dumps({"download": {"default_directory": os.environ["STICKLOOM_WINDOWS_EXPORTS"],
                                                        "directory_upgrade": True}}), encoding="utf-8")
         subprocess.Popen([str(binary), f"--user-data-dir={profile}", "--no-first-run", "--no-default-browser-check",
                           "--disable-extensions", "--disable-sync", "--new-window", origin])
@@ -382,12 +427,13 @@ def main():
     parser.add_argument("--source", type=lambda value: Path(value).resolve())
     parser.add_argument("--narration", action="store_true")
     parser.add_argument("--blender", action="store_true")
+    parser.add_argument("--user-downloads", action="store_true")
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     gui = sys.stdout is None
     try:
         if args.action == "install":
-            return install(args.source, args.root, args.narration, args.blender)
+            return install(args.source, args.root, args.narration, args.blender, args.user_downloads)
         own(args.root)
         app, data = configure(args.root)
         if args.action == "components":

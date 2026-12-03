@@ -9,6 +9,7 @@ from pathlib import Path
 from queue import Queue
 import re
 import secrets
+import shutil
 import signal
 import sqlite3
 import subprocess
@@ -195,10 +196,44 @@ def explorer_path(path):
     return text.removeprefix(namespace)
 
 
+def publish_export(source, destination):
+    # Prefer a second name for the same file so saving a film does not double its disk usage.
+    try:
+        os.link(source, destination)
+        return
+    except FileExistsError:
+        raise
+    except OSError:
+        if os.name != "nt":
+            raise
+    # Windows Downloads can be on a different drive. Rename fails if the final name already exists.
+    with source.open("rb") as original, NamedTemporaryFile(dir=destination.parent, suffix=".partial", delete=False) as stream:
+        pending = Path(stream.name)
+        try:
+            shutil.copyfileobj(original, stream)
+            stream.close()
+            pending.rename(destination)
+        finally:
+            stream.close()
+            pending.unlink(missing_ok=True)
+
+
 class Jobs:
     def __init__(self, root, models):
         self.root = root
         self.models = models
+        workspace = root.parent
+        windows_root = os.getenv("STICKLOOM_WINDOWS_ROOT")
+        downloads = os.getenv("STICKLOOM_WINDOWS_EXPORTS")
+        self.exports = workspace / "exports"
+        if windows_root and downloads:
+            try:
+                if workspace.samefile(Path(windows_root) / "Data/projects"):
+                    from .windows_app import extended_file_path
+
+                    self.exports = extended_file_path(Path(downloads))
+            except OSError:
+                pass
         root.mkdir(parents=True, exist_ok=True)
         self.queue = Queue()
         self.lock = Lock()
@@ -280,7 +315,10 @@ class Jobs:
         started = self.started
         if job["state"] in {"rendering", "stopping"} and self.active == id_ and started is not None:
             result["elapsed_seconds"] = monotonic() - started
-        result["available"] = job["state"] == "complete" and self.media(id_) is not None
+        video = self.media(id_)
+        result["available"] = video is not None
+        if video is not None:
+            result["output"] = self.output(id_, video)
         result["captions"] = job.get("captions", False)
         attempt = job.get("attempt")
         if attempt and re.fullmatch(r"attempt-[a-z0-9_]+", attempt) and job["state"] == "rendering":
@@ -322,6 +360,48 @@ class Jobs:
         except (OSError, RuntimeError):
             return None
 
+    def export_path(self, job, suffix):
+        context = render_context(job)
+        orientation = {"horizontal": "landscape", "vertical": "portrait"}.get(context["orientation"], context["orientation"])
+        parts = ((job["title"], 46), (orientation, 18), (context["profile"], 18))
+        labels = [re.sub(r"[^a-z0-9]+", "-", value.lower())[:limit].strip("-")
+                  for value, limit in parts if isinstance(value, str)]
+        stem = "-".join(filter(None, labels)) or "stickloom"
+        return self.exports / f"{stem}-{job['id']}{suffix}"
+
+    def save_export(self, job, video):
+        try:
+            if self.exports.is_symlink() or self.exports.is_junction():
+                return None
+            self.exports.mkdir(exist_ok=True)
+            export = self.export_path(job, ".mp4")
+            publish_export(video, export)
+        except OSError:
+            # The project still owns a playable copy when a visible export cannot be created.
+            return None
+        captions = video.with_name("captions.vtt")
+        try:
+            if captions.is_file() and captions.resolve().is_relative_to(video.parent.resolve()):
+                publish_export(captions, self.export_path(job, ".vtt"))
+        except OSError:
+            pass
+        return explorer_path(export)
+
+    def output(self, id_, video):
+        if video is None:
+            return None
+        job = self.jobs[id_]
+        export = self.export_path(job, ".mp4")
+        try:
+            if (not self.exports.is_symlink() and not self.exports.is_junction()
+                    and not export.is_symlink() and export.is_file()):
+                path = explorer_path(export)
+                if export.samefile(video) or (job.get("saved_output") == path and export.stat().st_size == video.stat().st_size):
+                    return path
+        except OSError:
+            pass
+        return explorer_path(video)
+
     def history(self):
         with self.lock:
             completed = [job for job in self.jobs.values() if job.get("state") == "complete"]
@@ -341,7 +421,7 @@ class Jobs:
                 **render_context(job), "available":video is not None,
                 "poster": self.poster(id_) is not None,
                 "captions": self.media(id_, captions=True) is not None,
-                "output": explorer_path(video) if video is not None else None,
+                "output": self.output(id_, video),
             })
         return sorted(history, key=lambda row: (row["finished"] or "", row["id"]), reverse=True)
 
@@ -476,9 +556,10 @@ class Jobs:
                         self.set(id_, state="cancelled", detail="Stopped by the operator.", elapsed_seconds=elapsed)
                     elif self.jobs[id_]["state"] == "rendering":
                         ready = video is not None and video.resolve().is_relative_to(folder.resolve()) and video.is_file()
+                        output = self.save_export(job, video) if ready else None
                         self.set(id_, state="complete" if ready else "failed", detail=detail, elapsed_seconds=elapsed,
                                  finished=now() if ready else None, video=str(video.relative_to(folder)) if ready else None,
-                                 captions=bool(ready and (video.parent / "captions.vtt").is_file()))
+                                 captions=bool(ready and (video.parent / "captions.vtt").is_file()), saved_output=output)
                     self.active, self.process, self.cancel_file, self.started = None, None, None, None
 
     def close(self):

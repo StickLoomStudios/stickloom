@@ -188,10 +188,13 @@ if (!url || !evidence || !fixture) throw new Error("Provide Studio URL, evidence
         }
         throw new Error("Missing actual browser download: " + filename);
       };
+      const mp4Name = await page.$eval("#download-video", link => link.download);
+      const captionsName = await page.$eval("#download-captions", link => link.download);
+      assert.match(mp4Name, /^moving-marker-[a-f0-9]{8}\.mp4$/);
       await page.click("#download-video");
-      assert.deepEqual(await waitForDownload("moving-marker.mp4"), expectedMp4);
+      assert.deepEqual(await waitForDownload(mp4Name), expectedMp4);
       await page.click("#download-captions");
-      assert.equal((await waitForDownload("moving-marker.vtt")).toString(), captionText);
+      assert.equal((await waitForDownload(captionsName)).toString(), captionText);
       await page.click("#download-project");
       assert.equal((await waitForDownload("moving-marker.json")).toString(), previous);
       await fs.writeFile(path.join(evidence,"render-observation.json"), JSON.stringify({seconds,media,captions},null,2));
