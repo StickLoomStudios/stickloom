@@ -16,7 +16,7 @@ from uuid import UUID
 from zipfile import ZipFile
 
 from . import native_studio, voice
-from .media import ffmpeg_capabilities, sha256
+from .media import ffmpeg_capabilities, run, sha256
 
 OWNER = ".stickloom-rc6"
 SIGNATURE = "StickLoom Studio Windows RC6"
@@ -286,7 +286,18 @@ def ensure_media(app, data, report):
 
 
 def verify_media(ffmpeg):
-    caps = ffmpeg_capabilities(ffmpeg)
+    executable = ffmpeg
+    try:
+        caps = ffmpeg_capabilities(executable)
+        executable = ffmpeg.with_name("ffprobe.exe")
+        run([executable, "-version"])
+    except OSError as error:
+        if getattr(error, "winerror", None) in (577, 1260, 4551):
+            raise ValueError(
+                f"Windows blocked {executable.name} (Windows error {error.winerror}). "
+                "Keep Windows protections enabled and share the warning and file name with support."
+            ) from error
+        raise
     if not all(caps[key] for key in ("librsvg", "libx264", "aac")):
         raise ValueError("The video tools could not pass the media check.")
 

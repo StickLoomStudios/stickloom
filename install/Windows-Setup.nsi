@@ -108,9 +108,12 @@ Section "-Install"
         DetailPrint "Studio is ready for 2D. See the details above for optional component repair."
         IfSilent +2
             MessageBox MB_ICONEXCLAMATION "An optional component needs attention. Studio can open for 2D. Use Settings to retry the selected component."
+    ${ElseIf} $0 == "error"
+        SetErrorLevel 1
+        Abort "Setup could not start the bundled python.exe. Check Windows Security for a blocked file and share the warning and file name with support."
     ${ElseIf} $0 != "0"
         SetErrorLevel 1
-        Abort "Setup could not finish. Check the setup details, then rerun setup to repair."
+        Abort "Setup could not finish. Check the setup details for the failed step. If Windows blocked a file, share the warning and file name with support."
     ${EndIf}
     SetOutPath "$INSTDIR"
     WriteUninstaller "$INSTDIR\Uninstall.exe"
