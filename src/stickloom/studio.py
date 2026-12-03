@@ -1,5 +1,6 @@
 """Loopback-only Studio routes, adapted from Factories' render workflow."""
 from datetime import datetime, timezone
+from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 import json
@@ -14,6 +15,7 @@ import subprocess
 import sys
 from tempfile import mkdtemp, NamedTemporaryFile, TemporaryDirectory
 from threading import Lock, Thread
+from time import monotonic
 from urllib.parse import urlsplit
 
 from . import authoring, contracts, narration_check, twod, voice
@@ -100,6 +102,20 @@ def inspect_document(text, orientation=None):
         return read_project(document, orientation)
 
 
+def source_key(document):
+    return sha256(document.encode("utf-8")).hexdigest()
+
+
+def render_context(job):
+    blender = job.get("engine") == "3d"
+    return {
+        "source_key": job["source_key"], "library_version": job.get("library_version"),
+        "orientation": job.get("composition" if blender else "orientation"),
+        "profile": job.get("profile" if blender else "resolution"),
+        "narration": bool(job.get("narration")), "elapsed_seconds": job.get("elapsed_seconds"),
+    }
+
+
 def project_action(path, payload, jobs):
     if path == "/api/narration-check" and "check_id" in payload:
         return 200, "application/json", jobs.narration_status(payload["check_id"])
@@ -119,7 +135,7 @@ def project_action(path, payload, jobs):
         else:
             artwork = data["scenes"][0].get("artwork", contracts.ORIENTATIONS)
             controls = {"orientations": [name for name in contracts.ORIENTATIONS if name in artwork]}
-        return 200, "application/json", {"engine": engine, "title": data["title"],
+        return 200, "application/json", {"engine": engine, "title": data["title"], "source_key": source_key(text),
                                           "scenes": storyboard(engine, data), **controls}
     if path == "/api/preview":
         index, frame = payload.get("scene"), payload.get("at", .5)
@@ -189,6 +205,7 @@ class Jobs:
         self.process = None
         self.cancel_file = None
         self.active = None
+        self.started = None
         self.closing = False
         self.narration_checks = {}
         self.jobs = {}
@@ -202,6 +219,7 @@ class Jobs:
                         continue
                     if state["state"] in {"queued", "rendering", "stopping"}:
                         state = dict(state, state="interrupted", detail="Studio closed mid-render. Resume to recover available work.")
+                    state["source_key"] = source_key(state["document"])
                     self.jobs[path.parent.name] = state
                 except (OSError, ValueError, KeyError, TypeError):
                     pass
@@ -251,13 +269,18 @@ class Jobs:
             id_ = secrets.token_hex(12)
             folder = self.root / id_
             folder.mkdir()
-            self.set(id_, state="queued", detail="Waiting for the renderer.", **payload)
+            self.set(id_, state="queued", detail="Waiting for the renderer.", source_key=source_key(payload["document"]), **payload)
             self.queue.put(id_)
             return self.public(id_)
 
     def public(self, id_):
         job = self.jobs[id_]
         result = {k: job[k] for k in ("id", "title", "state", "detail")}
+        result.update(render_context(job))
+        started = self.started
+        if job["state"] in {"rendering", "stopping"} and self.active == id_ and started is not None:
+            result["elapsed_seconds"] = monotonic() - started
+        result["available"] = job["state"] == "complete" and self.media(id_) is not None
         result["captions"] = job.get("captions", False)
         attempt = job.get("attempt")
         if attempt and re.fullmatch(r"attempt-[a-z0-9_]+", attempt) and job["state"] == "rendering":
@@ -315,9 +338,7 @@ class Jobs:
             video = self.media(id_)
             history.append({
                 "id": id_, "title": job["title"], "finished":finished,
-                "profile":job.get("profile") if job.get("engine") == "3d" else job.get("resolution"),
-                "orientation":job.get("composition") if job.get("engine") == "3d" else job.get("orientation"),
-                "library_version": job.get("library_version"), "available":video is not None,
+                **render_context(job), "available":video is not None,
                 "poster": self.poster(id_) is not None,
                 "captions": self.media(id_, captions=True) is not None,
                 "output": explorer_path(video) if video is not None else None,
@@ -340,7 +361,8 @@ class Jobs:
                         except OSError:
                             pass
                 else:
-                    self.set(id_, state="cancelled", detail="Stopped by the operator.")
+                    elapsed = monotonic() - self.started if self.active == id_ and self.started is not None else None
+                    self.set(id_, state="cancelled", detail="Stopped by the operator.", elapsed_seconds=elapsed)
         if stop:
             Thread(target=self.stop_owned_process, args=(stop, accepted), daemon=True).start()
         return self.public(id_)
@@ -377,7 +399,7 @@ class Jobs:
         with self.lock:
             if self.jobs[id_]["state"] not in {"interrupted", "failed", "cancelled"} or self.active == id_:
                 raise ValueError("Wait for the current attempt to finish before trying again.")
-            self.set(id_, state="queued", detail="Waiting to resume.")
+            self.set(id_, state="queued", detail="Waiting to resume.", elapsed_seconds=None)
             self.queue.put(id_)
             return self.public(id_)
 
@@ -390,6 +412,7 @@ class Jobs:
                 if job["state"] != "queued":
                     continue
                 self.active = id_
+                started = self.started = monotonic()
                 self.set(id_, state="rendering", detail="Rendering locally.")
             folder = self.root / id_
             video = None
@@ -448,14 +471,15 @@ class Jobs:
                 detail = str(error)
             finally:
                 with self.lock:
+                    elapsed = monotonic() - started
                     if self.jobs[id_]["state"] == "stopping":
-                        self.set(id_, state="cancelled", detail="Stopped by the operator.")
+                        self.set(id_, state="cancelled", detail="Stopped by the operator.", elapsed_seconds=elapsed)
                     elif self.jobs[id_]["state"] == "rendering":
                         ready = video is not None and video.resolve().is_relative_to(folder.resolve()) and video.is_file()
-                        self.set(id_, state="complete" if ready else "failed", detail=detail,
+                        self.set(id_, state="complete" if ready else "failed", detail=detail, elapsed_seconds=elapsed,
                                  finished=now() if ready else None, video=str(video.relative_to(folder)) if ready else None,
                                  captions=bool(ready and (video.parent / "captions.vtt").is_file()))
-                    self.active, self.process, self.cancel_file = None, None, None
+                    self.active, self.process, self.cancel_file, self.started = None, None, None, None
 
     def close(self):
         with self.lock:

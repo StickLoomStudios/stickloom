@@ -28,13 +28,21 @@ function duration(seconds) {
   return Math.floor(rounded / 60) + "m " + (rounded % 60) + "s";
 }
 
+export function renderTime(seconds) {
+  const elapsed = Math.floor(seconds);
+  const tail = String(elapsed % 60).padStart(2, "0");
+  const minutes = Math.floor(elapsed / 60);
+  if (minutes < 60) return minutes + ":" + tail;
+  return Math.floor(minutes / 60) + ":" + String(minutes % 60).padStart(2, "0") + ":" + tail;
+}
+
 function withTitle(source, title) {
   const document = JSON.parse(source.replace(/^\uFEFF/, ""));
   document.title = title;
   return JSON.stringify(document, null, 2);
 }
 
-export function connectLibrary({data, openProject, openExample, saveExample, openSnapshot, report}) {
+export function connectLibrary({data, openProject, openExample, saveExample, openSnapshot, onHistory, report}) {
   const defaults = {enabled:true, expanded:true, hidden:[]};
   let preferences = defaults;
   let examples = [];
@@ -150,8 +158,7 @@ export function connectLibrary({data, openProject, openExample, saveExample, ope
 
   function projectCard(entry, render, compact = false) {
     const item = element("li", "", compact ? "card continue-card" : "card own-project");
-    const open = button("", () => openProject(entry.id,
-      version => renders.find(row => row.library_version === version && row.available)), report);
+    const open = button("", () => openProject(entry.id), report);
     open.className = "project-card-open";
     open.setAttribute("aria-label", "Open " + entry.title);
     const cover = entry.thumbnail ? "/api/library/thumbnails/" + entry.version :
@@ -202,7 +209,9 @@ export function connectLibrary({data, openProject, openExample, saveExample, ope
       const row = element("li", "", "history-item");
       const copy = element("div", "", "history-copy");
       const info = [render.finished ? date.format(new Date(render.finished)) : "", render.profile,
-        render.orientation, render.available ? "" : "Video missing"].filter(Boolean);
+        {horizontal:"Landscape", vertical:"Portrait"}[render.orientation] || render.orientation,
+        Number.isFinite(render.elapsed_seconds) ? "Rendered in " + renderTime(render.elapsed_seconds) : "",
+        render.available ? "" : "Video missing"].filter(Boolean);
       copy.append(element("strong", render.title), element("span", info.join(" · "), "project-card-meta"));
       const controls = element("div", "", "actions");
       if (render.available) {
@@ -238,6 +247,7 @@ export function connectLibrary({data, openProject, openExample, saveExample, ope
     if (historyStamp !== nextHistory) {
       renders = history.renders;
       drawRenders();
+      onHistory();
     }
     if (projectStamp !== nextProjects || historyStamp !== nextHistory) drawProjects(home.projects);
     projectStamp = nextProjects;
@@ -304,6 +314,7 @@ export function connectLibrary({data, openProject, openExample, saveExample, ope
 
   return {
     refresh,
+    findRender: matches => renders.find(matches),
     setExamples(value) {examples = value; renderExamples();},
   };
 }

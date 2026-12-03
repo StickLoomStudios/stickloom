@@ -80,6 +80,7 @@ main{padding:30px clamp(16px,4vw,54px) 48px;max-width:1510px;width:100%;margin:a
 .actions .primary{flex:1}
 .job{border-top:1px solid var(--edge);padding-top:12px;font-size:.92rem;overflow-wrap:anywhere}
 .job p{color:var(--quiet);margin:4px 0 7px}
+#job-elapsed{font-variant-numeric:tabular-nums}
 .job progress{width:100%;height:10px;accent-color:var(--green);margin:5px 0}
 .job .actions{margin-top:7px}
 .scenes{display:flex;gap:9px;overflow:auto;margin:12px 0 0;padding:4px 4px 7px;scroll-padding:5px}

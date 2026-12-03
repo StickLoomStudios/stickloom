@@ -1,11 +1,12 @@
 import {authoringKit, creationPrompt, editPrompt, narrationRepairPrompt} from "/authoring.mjs";
-import {connectLibrary} from "/library.mjs";
+import {connectLibrary, renderTime} from "/library.mjs";
 
 const by = id => document.getElementById(id);
 const state = {document:"", scene:0, project:null, job:null, timer:0, imageURL:"", awaiting:null,
   request:0, view:"scene", narration:false, rejected:null, entry:null, thumbnailURLs:[], opening:false, submitting:false,
-  speechCheck:null, checkingSpeech:false};
+  speechCheck:null, checkingSpeech:false, snapshotVersion:null};
 const active = new Set(["queued", "rendering", "stopping"]);
+const recoverable = new Set(["failed", "cancelled", "interrupted"]);
 const jobKey = "stickloom-studio-job";
 const maximumImportBytes = 2_000_000;
 
@@ -84,10 +85,12 @@ async function request(endpoint, body, signal) {
 }
 const data = async (...args) => (await request(...args)).json();
 
+const projectVersion = () => state.entry?.version ?? state.snapshotVersion;
+
 function payload() {
   return {document:state.document, orientation:by("orientation").value, resolution:by("resolution").value,
     narration:by("speak").checked, composition:by("composition").value, profile:by("profile").value,
-    library_version:state.entry?.version};
+    library_version:projectVersion()};
 }
 const titleFile = title => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "stickloom";
 function choices(id, values) {
@@ -273,13 +276,15 @@ async function loadDocument(getText, {save = false, entry = null, render = null}
       if (generation !== state.request) return;
       entry = result.entry;
     }
-    const changed = text !== state.document || entry?.id !== state.entry?.id;
+    const snapshotVersion = entry ? null : render?.library_version ?? null;
+    const changed = text !== state.document || entry?.version !== state.entry?.version || snapshotVersion !== state.snapshotVersion;
     if (changed && state.job && !active.has(state.job.state)) {
       state.job = null;
       stored(jobKey, null);
       clearTimeout(state.timer);
     }
     state.entry = entry;
+    state.snapshotVersion = snapshotVersion;
     by("restore-previous").hidden = !entry?.previous;
     by("add-project-copy").hidden = !!entry;
     state.document = text;
@@ -298,12 +303,12 @@ async function loadDocument(getText, {save = false, entry = null, render = null}
     updatePreviewAspect();
     choices("composition", project.compositions || []);
     choices("profile", project.profiles || []);
+    const previous = render ?? workspace.findRender(job => job.available && sameProject(job));
+    if (previous) applyRenderSettings(previous);
     by("download-project").disabled = false;
     by("check").disabled = false;
     showEditor();
     storyboard();
-    if (render?.available) showJob({id:render.id, title:render.title, state:"complete",
-      detail:"Previously rendered.", captions:render.captions}, false);
     updateJob();
     await setView("scene").catch(error => {
       if (generation === state.request) message("Project opened. " + error.message);
@@ -332,9 +337,9 @@ function projectWithTitle(source, title) {
   return JSON.stringify(project, null, 2);
 }
 
-async function openLibraryProject(id, findRender) {
+async function openLibraryProject(id) {
   const {entry, document} = await data("/api/library", {action:"open", id});
-  return loadDocument(() => document, {entry, render:findRender(entry.version)});
+  return loadDocument(() => document, {entry});
 }
 
 async function restorePrevious() {
@@ -356,6 +361,7 @@ const workspace = connectLibrary({
     projectWithTitle(await exampleSource(example.id), example.title.slice(0, 135) + " copy"), {save:true}),
   openSnapshot: render => loadDocument(async () =>
     (await request("/api/jobs/" + render.id + "/project")).text(), {render}),
+  onHistory:updateJob,
   report:showImportError,
 });
 
@@ -624,48 +630,106 @@ async function preview() {
   }
 }
 
-function updateJob() {
-  const job = state.job;
-  by("job-panel").hidden = !job;
-  updateRenderReturn();
-  by("render").disabled = !state.project || state.opening || state.submitting || Boolean(job && active.has(job.state));
-  const complete = job?.state === "complete";
-  by("film-view").disabled = !complete;
-  by("download-video").hidden = !complete;
-  by("download-captions").hidden = !complete || !job.captions;
-  if (!job) return;
-  by("job-title").textContent = job.title;
-  if (by("status").textContent !== job.detail) by("status").textContent = job.detail;
-  by("progress").hidden = !active.has(job.state);
-  by("cancel").hidden = !["queued", "rendering"].includes(job.state);
-  by("recover").hidden = !["failed", "cancelled", "interrupted"].includes(job.state);
-  if (complete) {
-    const url = "/api/jobs/" + job.id + "/video";
-    if (by("film").getAttribute("src") !== url) by("film").src = url;
-    by("download-video").href = url;
-    by("download-video").download = titleFile(job.title) + ".mp4";
-    by("download-captions").href = "/api/jobs/" + job.id + "/captions";
-    by("download-captions").download = titleFile(job.title) + ".vtt";
+function sameProject(render) {
+  return state.project?.source_key === render.source_key && projectVersion() === (render.library_version ?? null);
+}
+
+function applyRenderSettings(render) {
+  if (state.project.engine === "3d") {
+    by("composition").value = render.orientation;
+    by("profile").value = render.profile;
+  } else {
+    const orientation = by("orientation");
+    if ([...orientation.options].some(option => option.value === render.orientation && !option.disabled)) {
+      orientation.value = render.orientation;
+    }
+    if ([...by("resolution").options].some(option => option.value === render.profile)) by("resolution").value = render.profile;
+    by("speak").checked = render.narration;
   }
 }
 
-function showJob(job, showFilm = true) {
+function sameRenderSettings(render) {
+  if (!state.project || !sameProject(render)) return false;
+  const settings = payload();
+  return state.project.engine === "3d"
+    ? render.orientation === settings.composition && render.profile === settings.profile
+    : render.orientation === settings.orientation && render.profile === settings.resolution &&
+      render.narration === settings.narration;
+}
+
+function selectedRender() {
+  const job = state.job;
+  if (job?.available && sameRenderSettings(job) && !workspace.findRender(render => render.id === job.id)) return job;
+  return workspace.findRender(render => render.available && sameRenderSettings(render));
+}
+
+function updateJob() {
+  const job = state.job;
+  const running = Boolean(job && active.has(job.state));
+  const recovery = job && recoverable.has(job.state) && sameRenderSettings(job);
+  const delivery = running ? null : selectedRender();
+  const shown = running || recovery ? job : delivery;
+  const hasOtherOutput = !shown && state.project && workspace.findRender(sameProject);
+  by("job-panel").hidden = !shown && !hasOtherOutput;
+  updateRenderReturn();
+  by("render").disabled = !state.project || state.opening || state.submitting || running;
+  by("film-view").disabled = !delivery;
+  by("download-video").hidden = !delivery;
+  by("download-captions").hidden = !delivery?.captions;
+  by("job-title").textContent = shown?.title ?? state.project?.title ?? "";
+  by("job-settings").hidden = !shown;
+  by("job-settings").textContent = shown ? [
+    {horizontal:"Landscape", vertical:"Portrait"}[shown.orientation] || shown.orientation,
+    shown.profile, shown.narration ? "Narrated" : "",
+  ].filter(Boolean).join(" · ") : "";
+  const detail = shown?.detail ?? (shown ? "Previously rendered." : "No saved video matches these settings.");
+  if (by("status").textContent !== detail) by("status").textContent = detail;
+  by("progress").hidden = !running;
+  by("cancel").hidden = !["queued", "rendering"].includes(job?.state);
+  by("recover").hidden = !recovery;
+  const elapsed = by("job-elapsed");
+  elapsed.hidden = !Number.isFinite(shown?.elapsed_seconds);
+  if (!elapsed.hidden) elapsed.textContent = (shown === delivery ? "Render time " : "Elapsed ") + renderTime(shown.elapsed_seconds);
+  const film = by("film");
+  if (delivery) {
+    const url = "/api/jobs/" + delivery.id + "/video";
+    if (film.getAttribute("src") !== url) film.src = url;
+    by("download-video").href = url;
+    by("download-video").download = titleFile(delivery.title) + ".mp4";
+    by("download-captions").href = "/api/jobs/" + delivery.id + "/captions";
+    by("download-captions").download = titleFile(delivery.title) + ".vtt";
+  } else if (film.hasAttribute("src")) {
+    film.removeAttribute("src");
+    film.load();
+    if (state.view === "film") setView("scene").catch(error => message(error.message));
+  }
+}
+
+function showJob(job) {
   const isNewDelivery = job.state === "complete" && state.job?.state !== "complete";
   state.job = job;
   stored(jobKey, job.id);
   updateJob();
-  if (showFilm && isNewDelivery && state.project?.title === job.title && !by("project").hidden) {
+  if (isNewDelivery && job.available && sameRenderSettings(job) && !by("project").hidden) {
     setView("film").catch(e => message(e.message));
   }
+  if (isNewDelivery) workspace.refresh().catch(error => message(error.message));
   clearTimeout(state.timer);
   if (active.has(job.state)) state.timer = setTimeout(() => poll(job.id), 650);
 }
 
-async function poll(id) {
+async function poll(id, restoring = false) {
   try {
     const job = await data("/api/jobs/" + id);
-    if (!state.job || state.job.id === id) showJob(job);
+    if (state.job?.id === id || restoring && !state.job) showJob(job);
   } catch (error) {
+    if (restoring && error.status === 404) {
+      if (stored(jobKey) === id) stored(jobKey, null);
+      return;
+    }
+    if (state.job?.id === id && active.has(state.job.state) && (!error.status || error.status >= 500)) {
+      state.timer = setTimeout(() => poll(id), 1500);
+    }
     message(error.message);
   }
 }
@@ -793,6 +857,7 @@ click("edit-narration-timing", () => {
   source.focus();
 });
 by("profile").addEventListener("change", resetNarrationCheck);
+for (const id of ["resolution", "speak", "composition", "profile"]) by(id).addEventListener("change", updateJob);
 click("fix-narration", () => {
   by("narration-revised").value = "";
   by("include-narration-source").checked = false;
@@ -905,7 +970,12 @@ by("position").addEventListener("input", selectScene);
 for (const id of ["position", "orientation"]) {
   by(id).addEventListener("change", () => {
     updatePreviewAspect();
-    if (id === "orientation") storyboard();
+    if (id === "orientation") {
+      const playing = state.view === "film";
+      storyboard();
+      updateJob();
+      if (playing) return;
+    }
     setView("scene").catch(error => message(error.message));
   });
 }
@@ -918,7 +988,7 @@ for (const id of ["position", "orientation"]) {
   workspace.setExamples(gallery.examples);
   contract().catch(() => {});
   const job = stored(jobKey);
-  if (job) await poll(job);
+  if (job) await poll(job, true);
 })().catch(error => message(error.message));
 
 click("install-components", async () => {
