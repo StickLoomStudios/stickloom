@@ -1,6 +1,6 @@
 # Security
 
-Treat downloaded JSON as untrusted input. Use locally installed, maintained Python, Blender and FFmpeg distributions. Select executable, output, model and cache paths you control. 3D local WAV access is opt-in. Do not share logs or private projects in vulnerability reports. During the local candidate phase, report issues directly to the owner privately.
+Treat downloaded JSON as untrusted input. Use locally installed, maintained Python, Blender and FFmpeg distributions. Select executable, output, model and cache paths you control. 3D local WAV access is opt-in. For a security report, contact StickLoom Studios to arrange a private channel before sharing a reproduction, credentials or project logs. [StickLoom Studios contact page](https://stickloom-studios.pages.dev/contact/)
 
 See [Security audit](docs/SECURITY_AUDIT.md).
 

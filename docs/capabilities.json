@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "release": "0.1.0rc4",
+  "release": "0.1.0rc6",
   "runtime_probe": "stickloom doctor",
   "extended_probe": "python release/check_environment.py",
   "platforms": {
-    "windows_x64": "guided install and 2D/3D qualified",
-    "ubuntu_24_04_wsl2": "wheel, 2D, narration and 3D validation qualified",
+    "windows_x64": "Windows 11 x64 setup and portable; local 2D with optional narration and Blender 3D",
+    "ubuntu_24_04_wsl2": "selected wheel workflows qualified on earlier releases; see platform verification",
     "macos": "unqualified"
   },
   "formats": {

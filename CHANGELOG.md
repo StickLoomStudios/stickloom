@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.0rc6
+
+- Added the managed Windows setup and a portable ZIP for Windows 11 x64.
+- Save finished renders and captions locally. Play a matching saved render after reopening Studio and keep distinct aspect and resolution variants.
+- Improved authoring prompts, local narration timing checks and narration-only repair. Added an application-local Windows runtime for speech.
+- Added optional rotation pivots and allowed the native SVG renderer to scale down to eligible lower-thread hardware.
+
+## 0.1.0rc5
+
+- Expanded the filmmaker workflow with prompt variants, JSON paste and drag-and-drop import, storyboard preview, local project versions and render history.
+- Added the early-access Windows launcher and the illustrated example gallery.
+
 ## 0.1.0rc4
 
 - Added a native Windows Studio backend with a private local render worker, streamed preview media, and supervised shutdown and recovery.

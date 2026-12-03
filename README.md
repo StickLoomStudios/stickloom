@@ -1,70 +1,124 @@
 # StickLoom
 
-<img src="docs/media/stickloom-brand.png" width="64" height="64" alt="StickLoom logo">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/hero-light.svg">
+  <img src="docs/assets/brand/hero-default.svg" width="100%" alt="StickLoom Open Animation Workshop. The cup and its stationery band take the stage in The Missing Beat.">
+</picture>
 
-<p><img src="docs/media/save-me-a-seat.webp" alt="An ivory bird hits a rooftop keeper's window in a storm, a scene from Save Me a Seat" width="960"></p>
+**Make animation. Own every frame.**
 
-Make editable animated films on your computer. StickLoom pairs a local visual Studio with a CLI for illustrated 2D scenes, mechanical Blender 3D and optional local narration.
+StickLoom is an open-source animation studio and CLI that turns editable JSON scenes into illustrated 2D and mechanical 3D films on your computer.
 
-[Create with an AI agent](docs/AGENT_QUICK_START.md) · [Download and install on Windows](#install-on-windows) · [Developer quick start](#manual-installation)
+[Quickstart](#quickstart) · [Showcase](#showcase) · [Examples](examples/) · [Documentation](#documentation) · [Releases](https://github.com/StickLoomStudios/stickloom/releases)
 
-[Watch the flagship and making-of in the companion package](docs/MAGIC_FILM.md) · [Browse the showcase](docs/SHOWCASE.md) · [Measured Oxide performance](docs/PERFORMANCE_OXIDE.md)
+[Windows 11 x64 · RC6 early access](https://github.com/StickLoomStudios/stickloom/releases/tag/v0.1.0rc6) · [License](LICENSE)
 
-## Create with AI in Studio
+[![Release contract checks](https://github.com/StickLoomStudios/stickloom/actions/workflows/ci.yml/badge.svg)](https://github.com/StickLoomStudios/stickloom/actions/workflows/ci.yml)
 
-Open **Create with AI** and describe your animation. Choose **Copy AI Prompt** for ChatGPT, Claude or a compatible chat model, **Copy DeepSeek Prompt** for standalone instructions, or **Copy Coding Agent Prompt** for a local coding agent. Bring the generated project back with **Paste JSON**, drag and drop, or the file picker. Studio validates and previews the editable project locally.
+## Watch StickLoom in action
 
-The founder confirmed the DeepSeek standalone instructions helped in their test. Model output can vary.
+<a href="docs/assets/showcase/showreel-web.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/showcase/showreel-poster.jpg">
+    <img src="docs/assets/showcase/showreel-loop.webp" width="760" alt="A cup and its stationery band find the beat, followed by a breakfast space mission. Watch the full showreel.">
+  </picture>
+</a>
 
+[Watch or download the 25-second showreel](docs/assets/showcase/showreel-web.mp4) · [Static poster](docs/assets/showcase/showreel-poster.jpg)
 
-## Install on Windows
+The reel edits together real local StickLoom renders. Its original synthesized score was added in the edit.
 
-1. Download [StickLoom for Windows](https://stickloom-studios.pages.dev/download/) on a Windows 11 x64 PC.
-2. Open **StickLoom-Setup-x64.exe** and leave **Open StickLoom Studio** selected at the end of setup.
-3. In Studio, open **Lantern current** and select **Render video**. Finished MP4s save to Downloads, and **Play saved video** reopens a matching render.
+## Showcase
 
-Setup includes the native Studio and SVG renderer. First install needs internet to download and verify the video tools. Rendering runs locally after setup. No administrator account or subscription is required. Local narration and Blender are optional. [Download details, checksums, repair and uninstall](install/README.md)
+### The Missing Beat
 
-[Platform verification](docs/PLATFORMS.md) records the separate Ubuntu WSL2 trial.
+[<img src="docs/assets/showcase/missing-beat.jpg" width="560" alt="A cup, stapler and paper fan perform under spotlights on a stationery stage.">](docs/assets/showcase/missing-beat.mp4)
 
-<p><img src="docs/media/studio.png" alt="StickLoom Studio with an illustrated scene preview and storyboard" width="940"></p>
+A tabletop band finds its missing player. This project has landscape and portrait exports. [Watch the landscape film](docs/assets/showcase/missing-beat.mp4)
 
-## Create with AI in Studio
+### Operation Toast
 
-Open **Create with AI**, describe an idea, and copy a prompt for Chat AI or a local coding agent. Import the editable JSON the AI returns. Preview a scene, revise it with your AI, then render and export the MP4 and project JSON. Studio can also copy a repair prompt for a rejected file.
+[<img src="docs/assets/showcase/operation-toast.jpg" width="560" alt="A slice of toast launches above a retro toaster in a sunlit kitchen.">](docs/assets/showcase/operation-toast.mp4)
 
-[Creation workflow and supported formats](docs/AUTHORING_CONTRACT.md) · [Getting started](docs/EXTERNAL_TESTER.md)
+Mission control treats breakfast like a space launch. [Watch the film](docs/assets/showcase/operation-toast.mp4)
 
-## What you can make
+### Version Me
 
-- Illustrated stories and diagrams with editable SVG and frame-timed motion
-- Mechanical assemblies, cutaways, annotations and flow diagrams through Blender
-- Ordered 2D and 3D films at 30 fps through the montage CLI
-- Local Puck narration and WebVTT captions
-- Landscape and portrait exports from authored layouts
+[<img src="docs/assets/showcase/version-me.jpg" width="560" alt="A courier with an umbrella on a rain-soaked bridge beside a small lighthouse.">](docs/assets/showcase/version-me.mp4)
 
-Studio supports an example gallery, project import and JSON editing, storyboard previews, render progress, cancellation, resume, playback and export. See [authoring](docs/AUTHORING.md) for schemas and working commands. See [known limitations](docs/KNOWN_ISSUES.md) for supported editing and production formats.
+A creator fixes a broken crossing while keeping the one detail worth saving. [Watch the film](docs/assets/showcase/version-me.mp4)
 
-## Manual installation
+### The Smallest Lighthouse
 
-Use Windows x64 Python 3.12 and an FFmpeg and FFprobe pair with librsvg, x264 and AAC. Keep the executables and shared libraries together. Add their directory to PATH or set the full executable paths in `STICKLOOM_FFMPEG` and `STICKLOOM_FFPROBE`. Use the wheel and pinned requirements from the same release archive.
+[<img src="docs/assets/showcase/smallest-lighthouse.jpg" width="560" alt="A lighthouse beam guides a small sailboat toward rocky shore at night.">](docs/assets/showcase/smallest-lighthouse.mp4)
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements-release.txt
-.\.venv\Scripts\python.exe -m pip install --no-deps .\stickloom-0.1.0rc5-py3-none-any.whl
-.\.venv\Scripts\stickloom.exe doctor
-.\.venv\Scripts\stickloom.exe studio --open
+A small light changes the course of a boat on a dark coast. [Watch the film](docs/assets/showcase/smallest-lighthouse.mp4)
+
+Try the workflow with the [bundled editable examples](docs/SHOWCASE.md) or the [small source example below](#from-json-to-film).
+
+## Quickstart
+
+1. Download and open [StickLoom Setup for Windows](https://stickloom-studios.pages.dev/download/). The first installation needs internet to fetch and check the video tools.
+2. In Studio, open **Lantern current** from the home screen.
+3. Select **Render video**. When it finishes, use **Play saved video**. A standard Windows installation also saves the MP4 in Downloads.
+
+[Setup, repair and portable ZIP](docs/RC6_WINDOWS.md) · [Copyable CLI walkthrough](docs/getting-started.md#render-from-powershell) · [Troubleshooting](docs/getting-started.md#troubleshooting)
+
+## From JSON to film
+
+![Editable scene data passes through validation, SVG or Blender rendering, optional local speech, and MP4 and WebVTT delivery.](docs/assets/diagrams/json-to-film.svg)
+
+**Pull a thread** is a three-second example with two SVG scenes. Each track targets an SVG element by ID and maps its property over the scene’s duration. The same document supplies timing, artwork, and caption text.
+
+```json
+{
+  "target": "shuttle",
+  "property": "translate_x",
+  "keyframes": [
+    { "at": 0, "value": 0 },
+    { "at": 1, "value": 690 }
+  ]
+}
 ```
 
-The [Blender 4.5 LTS](https://www.blender.org/releases/4-5/) integration accepts an installed Blender on PATH or an explicit `STICKLOOM_BLENDER` path. For speech, see [Kokoro model files](docs/MODEL_LICENSES.md). The software renders locally once these components are installed.
+[<img src="docs/assets/showcase/pull-a-thread.jpg" width="560" alt="A lime shuttle draws a thread across a dark horizontal frame.">](docs/assets/showcase/pull-a-thread.mp4)
 
-## Performance and hardware
+[Open the complete valid JSON](examples/first-film.json) · [Watch the rendered result](docs/assets/showcase/pull-a-thread.mp4) · [Read the authoring contract](docs/AUTHORING_CONTRACT.md)
 
-The Windows reference laptop has a 12-thread Ryzen 5 6600H, 16 GB RAM and a 4 GB RTX 3050 Ti. In the measured Oxide development build, the 399-frame Lantern film exported in 4.18 seconds, down from 28.42 seconds in RC3. A 600-frame narrated revision reused nine of ten scenes and preserved the decoded narration and captions. [Measured workloads and limits](docs/PERFORMANCE_OXIDE.md)
+## Why StickLoom
 
-## Project and contributors
+- **Keep the source.** Change scene timing, shapes and keyframes in editable JSON. Render scene revisions on your own computer and reopen a saved render from Studio.
+- **Work locally.** SVG illustration renders through the 2D pipeline. Mechanical 3D uses Blender. Optional Puck narration synthesizes speech locally, and captions export as WebVTT.
+- **Reuse verified work.** Matching exports can reuse the final MP4. Eligible Windows projects can reuse unchanged lossless scene pictures when you edit a scene.
+- **Use the authoring tools you choose.** Write JSON by hand, generate it from code, or give Studio’s prompt to an AI assistant. Bring the JSON back to Studio for validation, preview and rendering. The renderer produces frames from authored scene data.
 
-StickLoom is maintained by StickLoom contributors. The Python CLI validates local project data. The managed Windows Studio uses Laravel Rust on loopback. Native SVG rendering handles eligible complex projects, FFmpeg encodes their output, and Blender renders mechanical scenes. [Architecture](ARCHITECTURE.md)
+## Performance on ordinary hardware
 
-See [Contributing](CONTRIBUTING.md), the [roadmap and starter issues](docs/ROADMAP.md), and the [early-access tester guide](docs/EXTERNAL_TESTER.md). Core code and examples are Apache-2.0. The Blender integration is GPL-3.0-or-later. [Licenses](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+![Median of three Windows RC6 trials. Cold render 12.85 seconds, cached 1.03 seconds, single edit 8.21 seconds.](docs/assets/benchmarks/rc6-render-timings.svg)
+
+On a Ryzen 5 6600H laptop, RC6 rendered **Lantern current**, a 399-frame film at 1080p and 30 fps, in **12.85 s** median across three cold runs. The identical cached render took **1.03 s**. Changing one scene took **8.21 s** and reused **266 of 399** picture frames. The timings measure the render command and exclude setup and authoring. [Hardware, settings, receipts and reproduction](docs/rc6-launch-benchmarks.md)
+
+## Built for creators and developers
+
+Start with short stories like [Version Me](docs/assets/showcase/version-me.mp4), build educational explainers from [Moon phases](src/stickloom/examples/moon-phases.json), or explore a mechanical cutaway with [Planetary gearbox](src/stickloom/examples/planetary-gearbox.json). The [CLI walkthrough](docs/getting-started.md#render-from-powershell) gives production scripts the same editable inputs.
+
+## Documentation
+
+- [Install, make a first animation and troubleshoot](docs/getting-started.md)
+- [Studio workflow](docs/STUDIO.md) and [AI authoring quickstart](docs/AGENT_QUICK_START.md)
+- [Project format, scene timing, narration and captions](docs/AUTHORING.md)
+- [Example projects and reproduction](docs/SHOWCASE.md)
+- [Architecture](ARCHITECTURE.md) and [contributing](CONTRIBUTING.md)
+
+## Project status
+
+**Available in RC6 early access** · Windows 11 x64 setup, illustrated SVG 2D, optional Blender 3D and local narration, the Studio and CLI.
+
+**Compatibility evidence** · Previous releases qualified selected Python CLI workflows on Ubuntu under WSL2. See [platform verification](docs/PLATFORMS.md) for the tested versions and scope.
+
+**Planned** · See the [roadmap](docs/ROADMAP.md) for work beyond RC6 and the [known limits](docs/KNOWN_ISSUES.md) for current boundaries.
+
+## Contribute
+
+Report a reproducible bug or propose a feature in [GitHub Issues](https://github.com/StickLoomStudios/stickloom/issues/new/choose). For usage questions, start by searching [existing issues](https://github.com/StickLoomStudios/stickloom/issues). Original examples and focused fixes are welcome. [Contribution guide](CONTRIBUTING.md) · [Security reports](SECURITY.md) · [License scopes](LICENSE)

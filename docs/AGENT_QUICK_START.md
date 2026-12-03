@@ -16,7 +16,7 @@ Use **Copy AI Prompt** with ChatGPT, Claude and other compatible chat models. Us
 ## Install and discover
 
 - For Windows x64, follow [guided installation](../install/README.md). Pass `-InstallDir` to every launcher command if an isolated path is needed. Use installed Python with `-m stickloom.cli` if the command is absent from PATH.
-- For manual setup, follow [the README](../README.md#manual-installation) with the matching wheel and hashed requirements.
+- For RC6 Setup, see the [Windows package guide](RC6_WINDOWS.md) and the [copyable CLI walkthrough](getting-started.md#render-from-powershell). For a contributor checkout, use the [source setup](getting-started.md#build-from-source).
 - `stickloom doctor` emits JSON. Exit 0 indicates 2D readiness. Use `python release/check_environment.py` from the source snapshot for optional dependencies. Pass `--require 3d` and/or `--require narration --models PATH`. The probe installs nothing. See [capabilities](capabilities.json).
 
 After guided installation in a chosen directory on Windows, run:

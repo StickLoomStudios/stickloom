@@ -1,0 +1,39 @@
+{
+  "format": "stickloom_mixed_v1",
+  "composition": "full_canvas",
+  "title": "Pull a thread",
+  "summary": "A shuttle draws a bright thread through a dark workshop.",
+  "scenes": [
+    {
+      "title": "Pull the thread",
+      "line": "A small shuttle pulls the thread across.",
+      "explanation": "Follow the bright shuttle and the line it leaves behind.",
+      "duration_frames": 54,
+      "renderer": "fframes",
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#20231f\"/><rect x=\"142\" y=\"207\" width=\"996\" height=\"306\" rx=\"42\" fill=\"#323b31\"/><path d=\"M188 360H1092\" stroke=\"#65765d\" stroke-width=\"3\" stroke-dasharray=\"6 10\"/><line id=\"thread\" x1=\"270\" x2=\"270\" y1=\"360\" y2=\"360\" stroke=\"#d5ef68\" stroke-width=\"6\"/><g id=\"shuttle\"><path d=\"M182 360l51-59h78l51 59-51 59h-78z\" fill=\"#d5ef68\"/><circle cx=\"270\" cy=\"360\" r=\"18\" fill=\"#20231f\"/></g></svg>",
+          "animations": [
+            { "target": "shuttle", "property": "translate_x", "keyframes": [{ "at": 0, "value": 0 }, { "at": 1, "value": 690 }] },
+            { "target": "thread", "property": "x2", "keyframes": [{ "at": 0, "value": 270 }, { "at": 1, "value": 960 }] }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Catch the end",
+      "line": "The thread catches, ready for the next pass.",
+      "explanation": "The coral stitch appears where the shuttle comes to rest.",
+      "duration_frames": 36,
+      "renderer": "fframes",
+      "artwork": {
+        "horizontal": {
+          "svg": "<svg viewBox=\"0 0 1280 720\"><rect width=\"1280\" height=\"720\" fill=\"#20231f\"/><rect x=\"142\" y=\"207\" width=\"996\" height=\"306\" rx=\"42\" fill=\"#323b31\"/><path d=\"M188 360H1092\" stroke=\"#65765d\" stroke-width=\"3\" stroke-dasharray=\"6 10\"/><path d=\"M270 360H960\" stroke=\"#d5ef68\" stroke-width=\"6\"/><path d=\"M872 360l51-59h78l51 59-51 59h-78z\" fill=\"#d5ef68\"/><circle id=\"stitch\" cx=\"960\" cy=\"360\" r=\"18\" fill=\"#ef6338\"/></svg>",
+          "animations": [
+            { "target": "stitch", "property": "r", "keyframes": [{ "at": 0, "value": 3 }, { "at": 1, "value": 18 }] }
+          ]
+        }
+      }
+    }
+  ]
+}
