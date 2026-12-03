@@ -111,12 +111,13 @@ Function .onInit
     ClearErrors
     ${GetOptions} $Args "/ISOLATED=" $0
     ${IfNot} ${Errors}
-        ${If} $0 == ""
+        StrCpy $1 $0 2 1
+        ${If} $1 != ":\"
             SetErrorLevel 1
-            Abort "Isolation requires an explicit installation folder."
+            Abort "Isolation requires an absolute installation folder."
         ${EndIf}
         StrCpy $Isolated 1
-        GetFullPathName $IsolationRoot $0
+        StrCpy $IsolationRoot $0
         StrCpy $INSTDIR $IsolationRoot
     ${Else}
         ClearErrors
