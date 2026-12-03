@@ -2,12 +2,12 @@
   <source media="(max-width: 600px)" srcset="docs/assets/brand/hero-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/hero-light.svg">
-  <img src="docs/assets/brand/hero-default.svg" width="100%" alt="StickLoom. The cup, spoon, paper fan and stapler perform under spotlights in The Missing Beat.">
+  <img src="docs/assets/brand/hero-default.svg" width="100%" alt="StickLoom. Make animation. Own every frame. The cup, spoon, paper fan and stapler perform under spotlights in The Missing Beat.">
 </picture>
 
-# Make animation. Own every frame.
+# StickLoom
 
-StickLoom is an open-source animation studio and CLI for turning editable JSON scenes into illustrated 2D and mechanical 3D films on your computer.
+An open-source animation studio and CLI for turning editable JSON scenes into illustrated 2D and mechanical 3D films on your computer.
 
 **[Download for Windows](https://stickloom-studios.pages.dev/download/)** · **[Quickstart](#quickstart)** · **[Documentation](#documentation)**
 
@@ -33,7 +33,7 @@ The scene footage was rendered in StickLoom. The soundtrack, titles and cuts are
 <table>
   <tr>
     <td width="50%"><a href="docs/assets/showcase/missing-beat.mp4"><img src="docs/assets/showcase/missing-beat.jpg" width="100%" alt="Cup, paper fan and stapler on a stationery stage"><br><strong>The Missing Beat</strong></a><br>A tabletop band finds its missing player.</td>
-    <td width="50%"><a href="docs/assets/showcase/operation-toast.mp4"><img src="docs/assets/showcase/operation-toast.jpg" width="100%" alt="A slice of toast launches above a retro toaster"><br><strong>Operation Toast</strong></a><br>Breakfast gets a full mission control.</td>
+    <td width="50%"><a href="docs/assets/showcase/operation-toast.mp4"><img src="docs/assets/showcase/operation-toast.jpg" width="100%" alt="A slice of toast launches above a retro toaster"><br><strong>Operation Toast</strong></a><br>Mission control launches breakfast.</td>
   </tr>
   <tr>
     <td width="50%"><a href="docs/assets/showcase/version-me.mp4"><img src="docs/assets/showcase/version-me.jpg" width="100%" alt="An umbrella and a bright bridge span a dark channel"><br><strong>Version Me</strong></a><br>A small detail is worth keeping.</td>
