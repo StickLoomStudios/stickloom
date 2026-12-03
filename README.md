@@ -24,7 +24,7 @@ Windows 11 x64 · [RC6 early access](https://github.com/StickLoomStudios/sticklo
   </picture>
 </a>
 
-[Play the 21-second showreel with sound](docs/assets/showcase/showreel-web.mp4) · [Static poster](docs/assets/showcase/showreel-poster.jpg)
+[Play the 24-second showreel with sound](docs/assets/showcase/showreel-web.mp4) · [Static poster](docs/assets/showcase/showreel-poster.jpg)
 
 The scene footage was rendered in StickLoom. The soundtrack, titles and cuts are part of the edit.
 
@@ -40,6 +40,8 @@ The scene footage was rendered in StickLoom. The soundtrack, titles and cuts are
     <td width="50%"><a href="docs/assets/showcase/smallest-lighthouse.mp4"><img src="docs/assets/showcase/smallest-lighthouse.jpg" width="100%" alt="A lighthouse beam guides a sailboat along a dark coast"><br><strong>The Smallest Lighthouse</strong></a><br>A small light changes a boat’s course.</td>
   </tr>
 </table>
+
+**Recently rendered** · [Please Do Not Fold](docs/assets/showcase/please-do-not-fold.mp4) follows a tiny seaside town as it folds into an envelope that becomes a paper boat. [Still from the film](docs/assets/showcase/please-do-not-fold.jpg)
 
 [More editable projects and films](docs/SHOWCASE.md) · [Explore the bundled Planetary gearbox](src/stickloom/examples/planetary-gearbox.json)
 

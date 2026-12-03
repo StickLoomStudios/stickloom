@@ -16,11 +16,11 @@ PAPER = "#f6ecd7"
 PLANS = {
     "v2": (
         ("missing-beat",15.75,3.7), ("operation-toast",9.70,3.2), ("version-me",11.2,3.3),
-        ("smallest-lighthouse",16.1,2.7), ("gearbox",.83,1.6), ("revision",15.38,5.3), ("end",0,1.3),
+        ("please-do-not-fold",23.05,3.1), ("smallest-lighthouse",16.1,2.7), ("gearbox",.83,1.6), ("revision",15.38,5.3), ("end",0,1.3),
     ),
     "short": (
         ("missing-beat",16.15,2.6), ("operation-toast",9.78,2.55), ("version-me",11.8,2.25),
-        ("smallest-lighthouse",17.2,2.25), ("gearbox",1.0,1.25), ("revision",15.45,4.65), ("end",0,1.2),
+        ("please-do-not-fold",24.05,2.15), ("smallest-lighthouse",17.2,2.25), ("gearbox",1.0,1.25), ("revision",15.45,4.65), ("end",0,1.2),
     ),
 }
 
@@ -113,7 +113,7 @@ def main():
                     fit="scale=1080:1920"
                 else:
                     input_=args.media/slug/"original.mp4"
-                    if vertical and slug=="smallest-lighthouse":
+                    if vertical and slug in ("smallest-lighthouse","please-do-not-fold"):
                         fit="scale=1080:-2,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:0x172732"
                     elif vertical:
                         offset={"operation-toast":870,"version-me":650}[slug]
