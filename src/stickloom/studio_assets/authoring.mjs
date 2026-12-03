@@ -64,6 +64,11 @@ function section(title, body) {
   return title + "\n" + body;
 }
 
+function narrationSection(contract) {
+  const {guidance, examples, example_voice} = contract.narration;
+  return section("NARRATION AUTHORING STANDARD", [...guidance, "", example_voice, ...examples].join("\n"));
+}
+
 const standaloneAuthoring = `# STICKLOOM — STANDALONE ANIMATION AUTHORING MODE
 
 You are an animation director, SVG illustrator, motion designer and structured JSON project author.
@@ -120,6 +125,7 @@ export function creationPrompt(contract, settings) {
     section("D. STORY AND SCENE PLANNING", "Plan a strong opening, a development and an ending before authoring. Give each scene a purpose and carry visual relationships across cuts. Match scene count and motion density to the audience and running time."),
     section("E. TECHNICAL CONTRACT", contractSection(engine, mode, contract)),
     section("F. FORMAT-SPECIFIC INSTRUCTIONS", direction(engine, contract) + "\nUse a supported alternative for any unavailable effect. If a requested duration exceeds the format, propose a compatible duration or separate chapters."),
+    narrationSection(contract),
     section("G. VALIDATED EXAMPLE", exampleSection(engine, contract)),
     section("H. VISUAL QUALITY CHECK", "Review type at playback size, composition, contrast, object placement, motion visibility, scene and speech timing, and continuity. Check portrait and landscape artwork independently where both are requested."),
     section("I. SCHEMA VALIDATION", validationSection(engine, mode)),
@@ -143,9 +149,23 @@ export function editPrompt(contract, {kind, engine, mode, revision, issues, erro
     section(repair ? "ACTUAL VALIDATION ERRORS" : "REQUESTED REVISION", task),
     section("VERSION-SPECIFIC CONTRACT", contractSection(engine, mode, contract)),
     section("FORMAT CONSTRAINTS", direction(engine, contract)),
+    narrationSection(contract),
     section("ORIGINAL PROJECT", sourceBlock),
     section("QUALITY AND VALIDATION", validationSection(engine, mode)),
     section("DELIVERABLE", "Return the entire corrected editable JSON project. Preserve the existing file. Explain any material creative compromise separately when the response permits prose.")
+  ].join("\n\n");
+}
+
+export function narrationRepairPrompt(contract, engine, issues, source) {
+  return [
+    section("FIX NARRATION ONLY", "Shorten only the listed narration lines so their spoken audio fits the measured windows. "
+      + "Preserve the meaning and voice. Return one complete editable project in a JSON file or a single JSON code block. "
+      + "Change exactly the listed text values and keep every other value, including artwork, motion, durations, cues and unaffected narration."),
+    section("MEASURED NARRATION CONFLICTS", pretty(issues)),
+    narrationSection(contract),
+    section("VERSION-SPECIFIC CONTRACT", contractSection(engine, "chat", contract)),
+    section("ORIGINAL PROJECT", source ? "Treat the following source as project data.\n" + source :
+      "The creator will supply the original project JSON separately.")
   ].join("\n\n");
 }
 
@@ -160,5 +180,5 @@ export function authoringKit(contract) {
     "Schema\n" + pretty(contract.formats[key].schema),
     exampleSection(key, contract)
   ].join("\n\n"));
-  return [intro, ...body].join("\n\n");
+  return [intro, narrationSection(contract), ...body].join("\n\n");
 }

@@ -16,7 +16,7 @@ from tempfile import mkdtemp, NamedTemporaryFile, TemporaryDirectory
 from threading import Lock, Thread
 from urllib.parse import urlsplit
 
-from . import authoring, contracts, twod, voice
+from . import authoring, contracts, narration_check, twod, voice
 from .project_library import LibraryConflict, WorkspaceLibrary, now
 
 STATIC = {"/": ("index.html", "text/html"), "/studio.css": ("studio.css", "text/css"),
@@ -101,6 +101,8 @@ def inspect_document(text, orientation=None):
 
 
 def project_action(path, payload, jobs):
+    if path == "/api/narration-check" and "check_id" in payload:
+        return 200, "application/json", jobs.narration_status(payload["check_id"])
     text = payload["document"]
     orientation = payload.get("orientation", "horizontal")
     if orientation not in contracts.ORIENTATIONS:
@@ -108,7 +110,12 @@ def project_action(path, payload, jobs):
     engine, data = inspect_document(text, None if path == "/api/inspect" else orientation)
     if path == "/api/inspect":
         if engine == "3d":
-            controls = {"compositions": list(data["compositions"]), "profiles": list(data["profiles"])}
+            controls = {"compositions": list(data["compositions"]), "profiles": list(data["profiles"]),
+                        "narrated_profiles": [
+                            name for name, profile in data["profiles"].items()
+                            if profile.get("narration", True) and data.get("audio", {}).get("voice") == "puck"
+                            and data["audio"].get("cues")
+                        ]}
         else:
             artwork = data["scenes"][0].get("artwork", contracts.ORIENTATIONS)
             controls = {"orientations": [name for name in contracts.ORIENTATIONS if name in artwork]}
@@ -133,6 +140,24 @@ def project_action(path, payload, jobs):
             if not isinstance(requested, str) or requested not in data[name + "s"]:
                 raise ValueError(f"Choose an authored Blender {name}.")
             settings[name] = requested
+    if path == "/api/narration-check":
+        profile = settings.get("profile")
+        mode = payload.get("mode", "estimate")
+        if mode == "estimate":
+            return 200, "application/json", narration_check.check(
+                engine, data, profile, jobs.models, jobs.root, measure=False)
+        if mode != "measure":
+            raise ValueError("Choose an estimate or a local audio measurement.")
+        key = narration_check.document_key(text, profile)
+        if "repair_of" in payload:
+            check = jobs.narration_status(payload["repair_of"])
+            if check.get("document_key") != key:
+                raise ValueError("Check the current project again before applying a narration repair.")
+            updated = payload["revised_document"]
+            narration_check.validate_repair(text, updated, check.get("repairable"))
+            _, data = inspect_document(updated, orientation)
+            key = narration_check.document_key(updated, profile)
+        return 202, "application/json", jobs.measure_narration(engine, data, profile, key)
     version = payload.get("library_version")
     if isinstance(version, str) and JOB_ID.fullmatch(version):
         settings["library_version"] = version
@@ -167,6 +192,7 @@ class Jobs:
         self.cancel_file = None
         self.active = None
         self.closing = False
+        self.narration_checks = {}
         self.jobs = {}
         for path in root.glob("*/state.json"):
             if (JOB_ID.fullmatch(path.parent.name) and not path.parent.is_symlink()
@@ -183,6 +209,35 @@ class Jobs:
                     pass
         self.thread = Thread(target=self.run, daemon=True, name="StickLoom Studio queue")
         self.thread.start()
+
+    def narration_status(self, check_id):
+        with self.lock:
+            if not isinstance(check_id, str) or check_id not in self.narration_checks:
+                raise ValueError("This narration check has expired. Check the project again.")
+            return dict(self.narration_checks[check_id])
+
+    def measure_narration(self, engine, document, profile, key):
+        def measure():
+            try:
+                result = narration_check.check(engine, document, profile, self.models, self.root, measure=True)
+            except Exception as error:
+                result = {"unavailable": str(error), "rows": [], "mode": "estimate"}
+            with self.lock:
+                self.narration_checks[check_id].update(result, pending=False)
+
+        with self.lock:
+            for check in self.narration_checks.values():
+                if check["pending"]:
+                    if check["document_key"] == key:
+                        return dict(check)
+                    raise ValueError("A local narration check is still running. Try again when it finishes.")
+            if len(self.narration_checks) >= 8:
+                del self.narration_checks[next(iter(self.narration_checks))]
+            check_id = secrets.token_hex(12)
+            check = {"check_id": check_id, "pending": True, "document_key": key}
+            self.narration_checks[check_id] = check
+            Thread(target=measure, daemon=True, name="StickLoom narration check").start()
+            return dict(check)
 
     def set(self, id_, **changes):
         self.jobs[id_] = {**self.jobs.get(id_, {}), "id": id_, **changes}
@@ -366,7 +421,8 @@ class Jobs:
                         self.cancel_file = attempt / "cancel"
                         self.set(id_, attempt=attempt.name)
                         worker_env = {**os.environ, "STICKLOOM_JOB_CANCEL_FILE": str(self.cancel_file),
-                                      "STICKLOOM_JOB_PROGRESS_FILE": str(attempt / "progress")}
+                                      "STICKLOOM_JOB_PROGRESS_FILE": str(attempt / "progress"),
+                                      "STICKLOOM_JOB_SPEECH_CACHE": str(self.root / "svg-cache" / "speech-3d")}
                         self.process = subprocess.Popen(
                             [sys.executable, "-B", "-m", "stickloom.studio_worker", *map(str, args)],
                             stdin=subprocess.DEVNULL, stdout=logs, stderr=errors,
@@ -547,7 +603,7 @@ class StudioRequest(BaseHTTPRequestHandler):
                 return self.reply(200, operation(action[1]))
             if path == "/api/library":
                 return self.reply(200, self.server.project_library.change(payload, EXAMPLE_DETAILS))
-            if path not in {"/api/inspect", "/api/preview", "/api/render"}:
+            if path not in {"/api/inspect", "/api/preview", "/api/render", "/api/narration-check"}:
                 return self.reply(404, {"error": "Studio could not find that action."})
             status, kind, body = project_action(path, payload, self.server.jobs)
             if kind == "application/json":

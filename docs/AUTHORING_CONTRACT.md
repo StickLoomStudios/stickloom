@@ -19,4 +19,12 @@ The installed release supplies its contract through the Studio **Download author
 - The 3D contract describes closed project fields for timeline, geometry, materials, cameras, tracks, lighting, narration and profiles. Runtime validation also checks references, mesh and modifier safety, camera samples, and cue timing. In Studio a 3D preview needs a render.
 - An ordered montage requires at least one clip of each engine, simple sibling filenames, matched dimensions and 30 fps. It accepts the supported 360p, 720p and 1080p orientations and exports an ordered MP4 and WebVTT with audio when configured. Mixed tracks within a single scene are outside this format.
 
+## Narration
+
+The authoring kit and the local contract's `narration` section contain the same narration standard used in every Studio AI prompt. The timing examples come from the pinned local Kokoro Puck voice. Studio uses US English pronunciation. For projects written in other languages, listen to a preview and assess pronunciation separately from timing.
+
+Use **Check narration** in Render settings for estimates and synthesized measurements when Kokoro is installed. The check lists scene or cue paths, available time and any frames needed. Narrated renders started in Studio measure speech before rendering the picture. Projects without explicit 2D scene timings derive their lengths from the measured lines. Check each authored clip separately for a montage.
+
+Use **Fix narration only** for measured conflicts in fixed-duration full-canvas scenes or 3D cues. Paste the complete revised JSON into the repair dialog. Studio checks that only the flagged text values changed, measures the revised audio, and saves a new project version when it fits. Use **Restore previous version** to reopen the original. In diagram layouts the narration line also appears in the picture, so changing that line requires an ordinary project revision.
+
 [Using the authoring workflow](AUTHORING.md) · [Motion and example projects](SHOWCASE.md) · [Remaining limitations](KNOWN_ISSUES.md)

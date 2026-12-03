@@ -74,6 +74,7 @@ async fn project(
         "inspect" => "inspect",
         "preview" => "preview",
         "render" => "render",
+        "narration-check" => "narration-check",
         _ => return json_error(404, "Studio could not find that action."),
     };
     let Ok(text) = String::from_utf8(payload.to_vec()) else {

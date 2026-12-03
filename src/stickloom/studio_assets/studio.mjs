@@ -1,9 +1,10 @@
-import {authoringKit, creationPrompt, editPrompt} from "/authoring.mjs";
+import {authoringKit, creationPrompt, editPrompt, narrationRepairPrompt} from "/authoring.mjs";
 import {connectLibrary} from "/library.mjs";
 
 const by = id => document.getElementById(id);
 const state = {document:"", scene:0, project:null, job:null, timer:0, imageURL:"", awaiting:null,
-  request:0, view:"scene", narration:false, rejected:null, entry:null, thumbnailURLs:[], opening:false, submitting:false};
+  request:0, view:"scene", narration:false, rejected:null, entry:null, thumbnailURLs:[], opening:false, submitting:false,
+  speechCheck:null, checkingSpeech:false};
 const active = new Set(["queued", "rendering", "stopping"]);
 const jobKey = "stickloom-studio-job";
 const maximumImportBytes = 2_000_000;
@@ -103,6 +104,107 @@ function narrationControl() {
     "Kokoro setup is optional. Run the Windows launcher with -Action Setup -WithKokoro, or start Studio with --models.";
 }
 
+function sameNarration(settings) {
+  const current = payload();
+  return current.document === settings.document && current.profile === settings.profile &&
+    current.library_version === settings.library_version && !by("project").hidden;
+}
+
+function resetNarrationCheck() {
+  state.speechCheck = null;
+  by("narration-status").textContent = "";
+  by("narration-results").replaceChildren();
+  by("narration-results").hidden = true;
+  by("fix-narration").hidden = true;
+  by("edit-narration-timing").hidden = true;
+}
+
+function narrationFits(result) {
+  return result.mode === "measured" && !result.total_over &&
+    result.rows.every(row => row.status === "fits" || row.status === "auto");
+}
+
+const seconds = value => value == null ? "—" : value.toFixed(2) + " s";
+const fieldName = path => path.join(".");
+
+function showNarrationCheck(result, settings, measuring = false) {
+  const rows = by("narration-results");
+  rows.replaceChildren();
+  rows.hidden = !result.rows.length;
+  const measured = result.mode === "measured";
+  const conflicts = result.rows.filter(row => row.status === "over" || row.status === "error").length;
+  let status = "Rough English estimates. Check synthesized speech before rendering.";
+  if (measuring) status = "Estimating first. Checking synthesized Puck audio locally…";
+  if (measured) {
+    status = narrationFits(result) ? "Measured Puck narration fits. Listen for pronunciation." :
+      "Measured Puck narration needs attention.";
+    if (conflicts) status = conflicts + (conflicts === 1 ? " measured line needs attention." : " measured lines need attention.");
+  }
+  by("narration-status").textContent = result.message || result.unavailable || status;
+  if (result.total_over) {
+    by("narration-status").textContent += " The project is " + result.total_over + " frames over the two-minute limit.";
+  }
+  if (measured && conflicts && result.diagram) {
+    by("narration-status").textContent += " Diagram layouts show the narration as on-screen text. Editing it changes the picture.";
+  }
+  for (const row of result.rows) {
+    const item = document.createElement("li");
+    if (row.status === "over" || row.status === "error") item.dataset.conflict = "true";
+    const title = document.createElement("strong");
+    title.textContent = row.title;
+    const text = document.createElement("p");
+    text.textContent = row.text;
+    const timing = document.createElement("p");
+    timing.className = "muted";
+    timing.textContent = fieldName(row.path) + " · " +
+      (row.frames == null ? "Automatic scene length" : row.frames + " frames · " + seconds(row.speech_window) + " for speech") +
+      (row.seconds == null ? "" : " · " + seconds(row.seconds) + (measured ? " measured" : " estimated") +
+       " · " + row.required_frames + " frames needed") + (row.speed > 1 ? " · " + row.speed + "× speed" : "");
+    item.append(title, text, timing);
+    if (row.error || row.over_frames || row.status === "unknown") {
+      const hint = document.createElement("p");
+      hint.textContent = row.error || (row.over_frames ?
+        row.over_frames + " frames over. Shorten this line, or change its timing separately." :
+        "A word-based English estimate is unavailable. Measure locally and listen for pronunciation.");
+      item.append(hint);
+    }
+    rows.append(item);
+  }
+  by("fix-narration").hidden = !result.repairable?.length;
+  by("edit-narration-timing").hidden = !result.rows.some(row => row.status === "over") && !result.total_over;
+  if (measured) state.speechCheck = {result, settings};
+}
+
+async function measureNarration(settings, extra = {}) {
+  let result = await data("/api/narration-check", {...settings, mode:"measure", ...extra});
+  while (result.pending) {
+    await new Promise(resolve => setTimeout(resolve, 450));
+    result = await data("/api/narration-check", {check_id:result.check_id});
+  }
+  return result;
+}
+
+async function checkNarration(settings) {
+  if (state.checkingSpeech) throw new Error("A narration check is already running.");
+  state.checkingSpeech = true;
+  by("check-narration").disabled = true;
+  resetNarrationCheck();
+  try {
+    const estimate = await data("/api/narration-check", settings);
+    if (!sameNarration(settings)) return;
+    showNarrationCheck(estimate, settings, state.narration && estimate.mode !== "off");
+    if (estimate.mode === "off") return estimate;
+    const measurement = await measureNarration(settings);
+    if (!sameNarration(settings)) return;
+    showNarrationCheck(measurement.unavailable && !measurement.rows.length ?
+      {...estimate, unavailable:measurement.unavailable} : measurement, settings);
+    return measurement;
+  } finally {
+    state.checkingSpeech = false;
+    by("check-narration").disabled = false;
+  }
+}
+
 const pages = {
   home: {title:"home-title", importer:"home-import"},
   "my-projects": {title:"library-title", importer:"library-import"},
@@ -181,6 +283,7 @@ async function loadDocument(getText, {save = false, entry = null, render = null}
     by("add-project-copy").hidden = !!entry;
     state.document = text;
     state.project = project;
+    resetNarrationCheck();
     state.scene = 0;
     by("position").value = 50;
     by("source").value = text;
@@ -682,11 +785,79 @@ click("check", async () => {
   }
   message();
 });
+click("check-narration", () => checkNarration(payload()));
+click("edit-narration-timing", () => {
+  const source = by("source");
+  source.closest("details").open = true;
+  source.focus();
+});
+by("profile").addEventListener("change", resetNarrationCheck);
+click("fix-narration", () => {
+  by("narration-revised").value = "";
+  by("include-narration-source").checked = false;
+  by("narration-repair-status").textContent = "";
+  by("narration-repair").querySelector(".copy-fallback")?.remove();
+  by("narration-repair").showModal();
+});
+click("copy-narration-fix", async () => {
+  const {result, settings} = state.speechCheck;
+  const issues = result.rows.filter(row => result.repairable.some(path => fieldName(path) === fieldName(row.path)));
+  const prompt = narrationRepairPrompt(await contract(), state.project.engine, issues,
+    by("include-narration-source").checked ? settings.document : "");
+  await copyPrompt(prompt, by("narration-repair-status"), by("narration-repair"));
+});
+by("narration-repair-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const dialog = by("narration-repair");
+  const status = by("narration-repair-status");
+  const button = by("apply-narration-fix");
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    const {result, settings} = state.speechCheck;
+    if (!sameNarration(settings)) throw new Error("Open the source project and run the narration check again.");
+    const revised = extractPastedJSON(by("narration-revised").value);
+    status.textContent = "Checking the allowed changes and measuring the revised speech…";
+    const measurement = await measureNarration(settings, {repair_of:result.check_id, revised_document:revised});
+    if (!dialog.open || !sameNarration(settings)) return;
+    if (!narrationFits(measurement)) {
+      const issues = measurement.rows.filter(row => row.status === "over" || row.status === "error");
+      throw new Error(measurement.unavailable || (issues.length ? issues.map(row =>
+        fieldName(row.path) + " · " + (row.error || row.over_frames + " frames over")).join("\n") :
+        "The revised narration still exceeds the project time limit."));
+    }
+    const entry = state.entry;
+    if (await loadDocument(() => revised, {save:true, entry})) {
+      dialog.close();
+      showNarrationCheck(measurement, payload());
+      by("narration-status").textContent += " Saved as " + (entry ? "a new project version." : "a project in Your Projects.");
+    }
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 click("render", async () => {
   message();
   state.submitting = true;
   updateJob();
-  try { showJob(await data("/api/render", payload())); }
+  try {
+    const settings = payload();
+    const speaks = state.project.engine === "2d" ? settings.narration :
+      state.project.narrated_profiles.includes(settings.profile);
+    if (speaks) {
+      const current = state.speechCheck;
+      const result = current && sameNarration(current.settings) ? current.result : await checkNarration(settings);
+      if (!sameNarration(settings) || payload().narration !== settings.narration) return;
+      if (!result || !narrationFits(result)) {
+        by("narration-panel").scrollIntoView({block:"nearest"});
+        by("check-narration").focus({preventScroll:true});
+        return;
+      }
+    }
+    showJob(await data("/api/render", settings));
+  }
   finally {
     state.submitting = false;
     updateJob();
@@ -720,6 +891,10 @@ window.addEventListener("drop", event => {
   const files = Array.from(event.dataTransfer?.files || []);
   if (files.length || !event.target.closest?.("textarea, input, [contenteditable=true]")) event.preventDefault();
   if (files.length) {
+    if (by("narration-repair").open) {
+      by("narration-repair-status").textContent = "Paste the revised JSON into this dialog to check it before saving.";
+      return;
+    }
     by("paste-dialog").close();
     void importFiles(files);
   }

@@ -3,9 +3,11 @@ from pathlib import Path
 import wave
 
 from .contract import sha_file
-from ...voice import check_model
+from ...voice import SpeechCache, check_model
 
 RATE=48000
+CUE_MARGIN = .04
+SPEECH_SPEEDS = (1, 1.10, 1.20, 1.30)
 
 
 def timecode(seconds):
@@ -29,7 +31,7 @@ def captions(folder,cues,fps):
         (folder/file).write_text("\n".join(content)+"\n",encoding="utf-8")
 
 
-def voice_engine(folder):
+def voice_engine(paths):
     import onnxruntime
     from kokoro_onnx import Kokoro
 
@@ -37,25 +39,53 @@ def voice_engine(folder):
     options.intra_op_num_threads=2
     options.inter_op_num_threads=1
     options.log_severity_level=3
-    (model, voice), _ = check_model(folder)
+    model, voice = paths
     session=onnxruntime.InferenceSession(str(model),options,providers=["CPUExecutionProvider"])
     return Kokoro.from_session(session,str(voice))
 
 
-def clip(np,engine,text,length):
-    # Use the prior showcase's local Puck voice and trim only low-level tails.
-    for speed in (1,1.10,1.20,1.30):
-        data,rate=engine.create(text,voice="am_puck",speed=speed,lang="en-us")
-        if rate<=0 or not np.isfinite(data).all() or len(data)==0:
-            raise ValueError("local speech produced empty or invalid samples")
-        step=max(1,rate//100)
-        active=np.flatnonzero([np.max(np.abs(data[i:i+step]))>.008 for i in range(0,len(data),step)])
+def speech_reader(folder, cache):
+    import numpy as np
+
+    paths, versions = check_model(folder)
+    speech = SpeechCache(cache, versions, sha_file(Path(__file__)))
+    engine = None
+
+    def generate(text, speed):
+        nonlocal engine
+        if engine is None:
+            engine = voice_engine(paths)
+        samples, rate = engine.create(text, voice="am_puck", speed=speed, lang="en-us")
+        if rate <= 0 or samples.ndim != 1 or not len(samples) or not np.isfinite(samples).all():
+            raise ValueError("Local speech produced empty or invalid samples.")
+        # Trim only low-level tails, preserving the existing cue timing.
+        step = max(1, rate // 100)
+        active = np.flatnonzero([np.max(np.abs(samples[i:i+step])) > .008
+                                 for i in range(0, len(samples), step)])
         if not len(active):
-            continue
-        data=data[max(0,(int(active[0])-3)*step):min(len(data),(int(active[-1])+8)*step)]
-        if len(data)/rate<=length:
-            return resample(np,data,rate)
-    raise ValueError(f"narration exceeds its cue window: {text}")
+            return b""
+        start = max(0, (int(active[0]) - 3) * step)
+        end = min(len(samples), (int(active[-1]) + 8) * step)
+        return rate.to_bytes(4, "little") + samples[start:end].astype("<f4", copy=False).tobytes()
+
+    def read(text, length):
+        shortest = None
+        for speed in SPEECH_SPEEDS:
+            audio = speech.get((text, speed), lambda: generate(text, speed))
+            if not audio:
+                continue
+            rate = int.from_bytes(audio[:4], "little")
+            samples = np.frombuffer(audio, dtype="<f4", offset=4)
+            seconds = len(samples) / rate
+            if seconds <= length:
+                return seconds, speed, samples, rate
+            if shortest is None or seconds < shortest[0]:
+                shortest = (seconds, speed, None, rate)
+        if shortest is None:
+            raise ValueError("Local speech produced silent narration.")
+        return shortest
+
+    return speech, read
 
 
 def resample(np,data,source_rate):
@@ -66,7 +96,7 @@ def resample(np,data,source_rate):
     return np.stack([np.interp(new,old,ch) for ch in data.T],axis=1)
 
 
-def mix_audio(folder,doc,media,enable_voice,models):
+def mix_audio(folder,doc,media,enable_voice,models,speech_cache=None):
     audio=doc.get("audio",{})
     cues=audio.get("cues",[])
     fps=doc["timeline"]["fps"]
@@ -78,11 +108,14 @@ def mix_audio(folder,doc,media,enable_voice,models):
 
     mix=np.zeros((round(doc["timeline"]["frames"]*RATE/fps),2))
     if use_voice:
-        engine=voice_engine(models)
+        _, read = speech_reader(models, speech_cache)
         for c in cues:
             start=round((c["start"]-1)*RATE/fps)
             available=(c["end"]-c["start"]+1)/fps
-            speech=clip(np,engine,c["text"],available-.04)
+            _, _, samples, rate = read(c["text"], available - CUE_MARGIN)
+            if samples is None:
+                raise ValueError(f"narration exceeds its cue window: {c['text']}")
+            speech = resample(np, samples, rate)
             peak=max(float(np.max(np.abs(speech))),.01)
             mix[start:start+len(speech)]+=speech[:,None]*(.69/peak)
     for stem in audio.get("stems",[]):

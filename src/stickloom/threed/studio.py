@@ -390,7 +390,9 @@ def finish(prepared,plan,profile,frames,work,versions,lock,stats,models):
     stats["encoded_reused"]=bool(cached)
     if not cached:
         at=perf_counter()
-        track=mix_audio(target,doc,prepared["media"],enable,models)
+        speech_cache = os.getenv("STICKLOOM_JOB_SPEECH_CACHE")
+        track = mix_audio(target, doc, prepared["media"], enable, models,
+                          Path(speech_cache) if speech_cache else None)
         stats["audio_seconds"]=round(perf_counter()-at,3)
         pending=target/"encoding.mp4"
         fps,count=plan["timeline"]["fps"],plan["timeline"]["frames"]

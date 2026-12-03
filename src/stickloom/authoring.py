@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import tomllib
 
-from . import ORIENTATIONS, contracts, montage, vector
+from . import ORIENTATIONS, contracts, montage, narration_guidance, vector
 
 CONTRACT_VERSION = 1
 
@@ -30,7 +30,7 @@ GUIDANCE = {
         "interpolation. A repeat restarts the track; the last sample holds the last key.",
         "Use duration_frames for intentional timing at 30 fps. The total authored duration "
         "is at most 3600 frames. Without explicit durations the engine derives timing from "
-        "the lines or local narration. If using Puck, leave time for the entire spoken line.",
+        "the lines or local narration.",
         "Studio previews the selected 2D scene and renders MP4 at 360p, 720p or 1080p with "
         "a separate WebVTT file. Narration needs the optional local Puck assets.",
     ),
@@ -106,6 +106,7 @@ def contract():
         "animation_properties": sorted(vector.PROPERTIES),
         "svg_elements": sorted(vector.TAGS),
         "svg_attributes": sorted(vector.ATTRS),
+        "narration": narration_guidance.guidance(),
         "formats": {
             "2d": {"schema": contracts.schema(), "guidance": GUIDANCE["2d"],
                    "example": starter(demonstration=True)},

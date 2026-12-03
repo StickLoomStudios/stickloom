@@ -10,7 +10,7 @@ from .project_library import LibraryConflict, WorkspaceLibrary
 from .studio import JOB_ID, MAX_REQUEST, Jobs, gallery, inspect_document, library, project_action
 
 
-PROJECT_ACTIONS = {name: f"/api/{name}" for name in ("inspect", "preview", "render")}
+PROJECT_ACTIONS = {name: f"/api/{name}" for name in ("inspect", "preview", "render", "narration-check")}
 MAX_LINE = 6 * MAX_REQUEST + 1024
 
 

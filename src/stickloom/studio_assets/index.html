@@ -237,6 +237,20 @@
     </div>
     <p id="edit-status" class="muted" role="status"></p>
   </dialog>
+  <dialog id="narration-repair" class="panel ai-edit" aria-labelledby="narration-repair-title">
+    <form method="dialog" class="dialog-header"><button class="quiet">Close</button></form>
+    <h2 id="narration-repair-title">Fix narration only</h2>
+    <p>Shorten the flagged lines while keeping the existing artwork, motion and timing.</p>
+    <label class="check"><input id="include-narration-source" type="checkbox"> Include the project JSON in the copied prompt</label>
+    <p class="muted">You can also share the source separately with your AI.</p>
+    <button id="copy-narration-fix" class="quiet">Copy repair prompt</button>
+    <form id="narration-repair-form">
+      <label for="narration-revised">Paste the revised project JSON</label>
+      <textarea id="narration-revised" rows="6" spellcheck="false" required></textarea>
+      <button class="primary" id="apply-narration-fix">Check and save new version</button>
+    </form>
+    <p id="narration-repair-status" class="muted" role="status"></p>
+  </dialog>
   <section id="project" aria-label="Open project" hidden>
     <header class="project-head">
       <div><div id="kind" class="kind"></div><h1 id="title" tabindex="-1">Open a project</h1></div>
@@ -287,6 +301,15 @@
           <label>Profile<select id="profile"></select></label>
         </div>
         <div class="actions"><button id="check" disabled>Validate</button><button id="render" class="primary" disabled>Render video</button></div>
+        <div id="narration-panel" class="narration-review">
+          <div class="actions">
+            <button id="check-narration">Check narration</button>
+            <button id="fix-narration" class="quiet" hidden>Fix narration only</button>
+            <button id="edit-narration-timing" class="quiet" hidden>Edit project timing</button>
+          </div>
+          <p id="narration-status" role="status"></p>
+          <ul id="narration-results" class="diagnostics" hidden></ul>
+        </div>
         <div id="job-panel" class="job" hidden>
           <div id="job-title"></div>
           <p id="status" role="status" aria-live="polite"></p>

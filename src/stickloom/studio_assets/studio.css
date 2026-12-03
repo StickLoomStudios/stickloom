@@ -249,3 +249,14 @@ main{padding:30px clamp(16px,4vw,54px) 48px;max-width:1510px;width:100%;margin:a
   #my-projects .workspace-head,#examples .gallery-head{align-items:start}
 }
 .return-to-render{margin-bottom:13px}
+.narration-review{margin-top:13px}
+#narration-status{margin:8px 0 0;color:var(--quiet);font-size:.88rem}
+#narration-status:empty{margin:0}
+#narration-results{max-height:275px;overflow:auto;margin:9px 0 0;padding:0;list-style:none;background:transparent;overflow-wrap:anywhere}
+#narration-results li{color:var(--text);background:var(--surface);border-left:2px solid var(--edge);padding:5px 8px}
+#narration-results li[data-conflict]{border-color:#de9d80;background:#362822}
+#narration-results p{margin:4px 0}
+#narration-repair-form{display:grid;gap:8px;margin-top:14px}
+#narration-repair-form button{justify-self:start}
+#narration-revised{min-height:118px;resize:vertical;font:14px Consolas,monospace}
+#narration-repair-status{white-space:pre-line;overflow-wrap:anywhere}

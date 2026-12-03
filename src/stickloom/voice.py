@@ -14,6 +14,8 @@ from .media import sha256
 
 FPS = 30
 RATE = 24_000
+NARRATION_MARGIN = .42
+NARRATION_LEAD = .16
 MODEL_FILES = ("kokoro-v1.0.fp16.onnx", "voices-v1.0.bin")
 MODEL_HASHES = (
     "f3a290d384fbb27966d462905c71a46cef9e5fd00516b40df32a0b4afe77ac96",
@@ -89,6 +91,60 @@ def save_pcm(file, audio):
         pending.unlink(missing_ok=True)
 
 
+class SpeechCache:
+    def __init__(self, folder, versions, policy, limit=1024):
+        self.folder = folder
+        self.policy = (MODEL_HASHES, versions, policy)
+        self.limit = limit
+        self.lines = {}
+        self.reused = 0
+
+    def get(self, key, generate):
+        audio = self.lines.get(key)
+        if audio is not None:
+            self.reused += 1
+            return audio
+        file = None
+        if self.folder is not None:
+            inputs = json.dumps([*self.policy, key], sort_keys=True)
+            file = self.folder / (hashlib.sha256(inputs.encode()).hexdigest() + ".pcm")
+            audio = cached_pcm(file)
+        if audio is None:
+            audio = generate()
+            if file is not None and 0 < len(audio) <= 2 * 120 * RATE:
+                try:
+                    with quota(self.folder.parent, self.limit, len(audio) + 32) as allowed:
+                        if allowed:
+                            save_pcm(file, audio)
+                except OSError:
+                    pass
+        else:
+            self.reused += 1
+        self.lines[key] = audio
+        return audio
+
+
+def speech_reader(models, cache, versions, limit=1024):
+    # Include the synthesis implementation in the cache identity.
+    speech = SpeechCache(cache, versions, sha256(Path(__file__)), limit)
+    narrator = None
+
+    def generate(line):
+        nonlocal narrator
+        if narrator is None:
+            narrator = synthesizer(models)
+        return pcm_for_line(narrator, line)
+
+    def read(line):
+        return speech.get(line, lambda: generate(line))
+
+    return speech, read
+
+
+def minimum_frames(seconds):
+    return math.ceil((seconds + NARRATION_MARGIN) * FPS)
+
+
 def schedule(story, work, models, cache=None, versions=None, cache_max_mib=1024):
     if models is None:
         silent = [scene.get("duration_frames") or max(66, round(len(scene["line"].split()) / 2.7 * FPS))
@@ -98,38 +154,14 @@ def schedule(story, work, models, cache=None, versions=None, cache_max_mib=1024)
         return silent, None, 0
 
     frame_samples = RATE // FPS
-    narrator = None
-    rendered_lines = {}
+    speech, read = speech_reader(models, cache, versions, cache_max_mib)
     frames = []
-    reused = 0
     target = work / "narration.wav"
     with wave.open(str(target), "wb") as stream:
         stream.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
         for index, scene in enumerate(story["scenes"], 1):
-            line = scene["line"]
-            file = None
-            if cache is not None:
-                inputs = json.dumps([MODEL_HASHES, versions, sha256(Path(__file__)), line], sort_keys=True)
-                key = hashlib.sha256(inputs.encode()).hexdigest()
-                file = cache / (key + ".pcm")
-            audio = rendered_lines.get(line)
-            if audio is None and file is not None:
-                audio = cached_pcm(file)
-            if audio is None:
-                if narrator is None:
-                    narrator = synthesizer(models)
-                audio = pcm_for_line(narrator, line)
-                if file is not None:
-                    try:
-                        with quota(cache.parent, cache_max_mib, len(audio) + 32) as allowed:
-                            if allowed:
-                                save_pcm(file, audio)
-                    except OSError:
-                        pass
-            else:
-                reused += 1
-            rendered_lines[line] = audio
-            minimum = math.ceil((len(audio) / (2 * RATE) + .42) * FPS)
+            audio = read(scene["line"])
+            minimum = minimum_frames(len(audio) / (2 * RATE))
             count = scene.get("duration_frames", minimum)
             if count < minimum:
                 raise ValueError(f"Scene {index} needs at least {minimum} frames for its narration. "
@@ -137,9 +169,9 @@ def schedule(story, work, models, cache=None, versions=None, cache_max_mib=1024)
             frames.append(count)
             if sum(frames) > MAX_STORY_FRAMES:
                 raise ValueError("Keep the production under two minutes.")
-            clip = b"\0" * (2 * round(.16 * RATE)) + audio
+            clip = b"\0" * (2 * round(NARRATION_LEAD * RATE)) + audio
             stream.writeframes(clip.ljust(2 * count * frame_samples, b"\0"))
-    return frames, target, reused
+    return frames, target, speech.reused
 
 
 def timecode(frame):
