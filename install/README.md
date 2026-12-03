@@ -1,5 +1,13 @@
 # Windows guided install
 
+## StickLoom Studio RC6 setup
+
+On a Windows 11 x64 PC, open **StickLoom-Setup-x64.exe** and follow the setup screens. The main installation works offline. Leave **Open StickLoom Studio** selected on the last screen to launch Studio in Chrome or Edge. Open **Lantern current** to try a project or choose **Create with AI**.
+
+You can add **Local voice narration** or **Blender for 3D animation** during setup or later in Studio Settings. These optional components require an internet connection when their downloads are unavailable locally. To repair Studio, run Setup again and choose the same folder. Your projects and exports remain in its `Data` folder.
+
+## RC5 and the scripted workflow
+
 Extract `stickloom-0.1.0rc5-brand-windows-x64.zip` to a new regular folder and double-click **Try-StickLoom-RC5.cmd** to open the guided Windows setup. It uses its own install folder and browser profile. **Start-StickLoom.cmd** is the underlying scripted launcher. Use the Windows ZIP and SHA256SUMS from the same GitHub release. Keep the launcher, `install` and `windows-native` folders, wheel, requirements lock and checksum file together. Windows x64 is the guided setup target.
 
 Compare `Get-FileHash -Algorithm SHA256 .\stickloom-0.1.0rc5-brand-windows-x64.zip` to the filename's entry in the release's separate `SHA256SUMS` before running the launcher.

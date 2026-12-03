@@ -44,16 +44,32 @@ Var Narration
 Var Blender
 Var LaunchSilent
 Var Args
+Var PayloadPath
+
+!macro ExtendedFilePath input output scratch
+    StrCpy ${scratch} ${input} 4
+    ${If} ${scratch} == "\\?\"
+        StrCpy ${output} ${input}
+    ${Else}
+        StrCpy ${scratch} ${input} 2
+        ${If} ${scratch} == "\\"
+            StrCpy ${scratch} ${input} "" 2
+            StrCpy ${output} "\\?\UNC\${scratch}"
+        ${Else}
+            StrCpy ${output} "\\?\${input}"
+        ${EndIf}
+    ${EndIf}
+!macroend
 
 Section "StickLoom Studio and 2D tools" Core
     SectionIn RO
 SectionEnd
 
-Section /o "Local Puck narration (183 MiB download)" Speak
+Section /o "Local voice narration" Speak
     StrCpy $Narration "--narration"
 SectionEnd
 
-Section /o "Blender 4.5 LTS (380 MiB download)" ThreeD
+Section /o "Blender for 3D animation" ThreeD
     StrCpy $Blender "--blender"
 SectionEnd
 
@@ -68,11 +84,17 @@ Section "-Install"
         Abort "Choose the explicitly authorized RC6 isolation folder."
     ${EndIf}
     InitPluginsDir
-    SetOutPath "$PLUGINSDIR\payload"
+    ; The embedded Python packages contain paths longer than the legacy Win32 limit
+    ; under some user or temporary folders. Keep the prefix confined to file access.
+    !insertmacro ExtendedFilePath $PLUGINSDIR $PayloadPath $1
+    StrCpy $PayloadPath "$PayloadPath\payload"
+    SetOutPath "$PayloadPath"
     File /r "${PAYLOAD}\*.*"
-    DetailPrint "Installing and verifying the local StickLoom runtime."
-    nsExec::ExecToLog '"$PLUGINSDIR\payload\runtime\python\python.exe" -I -B -m stickloom.windows_app install "$INSTDIR" --source "$PLUGINSDIR\payload" $Narration $Blender'
+    SetOutPath "$PLUGINSDIR"
+    DetailPrint "Installing StickLoom Studio."
+    nsExec::ExecToLog '"$PLUGINSDIR\payload\runtime\python\python.exe" -I -B -m stickloom.windows_app install "$INSTDIR" --source "$PayloadPath" $Narration $Blender'
     Pop $0
+    RMDir /r "$PayloadPath"
     ${If} $0 == "10"
         DetailPrint "Studio is ready for 2D. See the details above for optional component repair."
         IfSilent +2
@@ -167,7 +189,8 @@ Section "Uninstall"
         Delete "$DESKTOP\StickLoom Studio RC6.lnk"
         DeleteRegKey HKCU "${UNINSTALL_KEY}"
     ${EndIf}
-    RMDir /r "$INSTDIR\app"
+    !insertmacro ExtendedFilePath $INSTDIR $1 $2
+    RMDir /r "$1\app"
     Delete "$INSTDIR\Uninstall.exe"
     DetailPrint "Projects, preferences, exports and optional component files remain in $INSTDIR\Data."
 SectionEnd

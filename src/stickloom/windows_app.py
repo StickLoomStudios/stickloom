@@ -37,6 +37,16 @@ def managed(root, name):
     return path
 
 
+def extended_file_path(path):
+    """Use Win32 extended paths for payload files without requiring a system setting."""
+    value = str(path)
+    if os.name != "nt" or value.startswith("\\\\?\\"):
+        return path
+    if value.startswith("\\\\"):
+        return Path("\\\\?\\UNC\\" + value[2:])
+    return Path("\\\\?\\" + value)
+
+
 def own(root, create=False):
     marker = managed(root, OWNER)
     if create and not marker.exists():
@@ -258,13 +268,14 @@ def install(source, root, narration, blender):
         verify_payload(source)
         if shutil.disk_usage(root).free < sum(p.stat().st_size for p in source.rglob("*") if p.is_file()):
             raise ValueError("Free disk space to install or repair StickLoom.")
-        with TemporaryDirectory(dir=root, prefix=".setup-") as staging:
+        with TemporaryDirectory(dir=extended_file_path(root), prefix=".setup-") as staging:
             staged = Path(staging) / "app"
             shutil.copytree(source, staged)
-            caps = ffmpeg_capabilities(staged / "runtime/media/bin/ffmpeg.exe")
+            stage_executable = root / staged.parent.name / "app/runtime/media/bin/ffmpeg.exe"
+            caps = ffmpeg_capabilities(stage_executable)
             if not all(caps[key] for key in ("librsvg", "libx264", "aac")):
                 raise ValueError("The embedded FFmpeg build could not pass the media check.")
-            publish_directory(staged, upcoming)
+            publish_directory(staged, extended_file_path(upcoming))
         # Test speech with the final executable so app-local DLL paths can be checked.
         requested = narration or len(model_stats(data)) == len(voice.MODEL_FILES)
         command = [str(upcoming / "runtime/python/python.exe"), "-I", "-B", "-m", "stickloom.windows_app",
