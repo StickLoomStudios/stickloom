@@ -218,19 +218,17 @@ def install_blender(asset, data, report):
 
 def install_extras(app, data, narration, blender, report):
     pins = json.loads((app / "dependencies.json").read_bytes())
-    if narration or blender:
-        if shutil.disk_usage(data).free < (3 if blender else 1) * 1024**3:
-            raise ValueError("Free some disk space before adding the selected components.")
-        managed(data, "extras").mkdir(exist_ok=True)
     failures = []
     if narration:
         try:
             folder = managed(data, "extras/kokoro")
-            folder.mkdir(exist_ok=True)
+            folder.mkdir(parents=True, exist_ok=True)
             for asset in (pins["model"], pins["voices"]):
                 destination = managed(folder, asset["file"])
                 if destination.is_file() and sha256(destination) == asset["sha256"]:
                     continue
+                if shutil.disk_usage(data).free < 1024**3:
+                    raise ValueError("Free some disk space before adding local narration.")
                 source = fetch_asset(asset, data, report)
                 pending = managed(folder, destination.name + ".pending")
                 shutil.copyfile(source, pending)
@@ -243,6 +241,9 @@ def install_extras(app, data, narration, blender, report):
             failures.append(f"Narration needs repair. {error}")
     if blender:
         try:
+            if shutil.disk_usage(data).free < 3 * 1024**3:
+                raise ValueError("Free some disk space before adding Blender.")
+            managed(data, "extras").mkdir(exist_ok=True)
             install_blender(pins["blender"], data, report)
             report("Blender is ready.")
         except (OSError, ValueError) as error:
