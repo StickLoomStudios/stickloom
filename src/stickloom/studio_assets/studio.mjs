@@ -818,7 +818,7 @@ by("narration-repair-form").addEventListener("submit", async event => {
     if (!sameNarration(settings)) throw new Error("Open the source project and run the narration check again.");
     const revised = extractPastedJSON(by("narration-revised").value);
     status.textContent = "Checking the allowed changes and measuring the revised speech…";
-    const measurement = await measureNarration(settings, {repair_of:result.check_id, revised_document:revised});
+    const measurement = await measureNarration({...settings, document:revised}, {repair_of:result.check_id});
     if (!dialog.open || !sameNarration(settings)) return;
     if (!narrationFits(measurement)) {
       const issues = measurement.rows.filter(row => row.status === "over" || row.status === "error");

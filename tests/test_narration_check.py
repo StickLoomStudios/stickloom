@@ -68,6 +68,28 @@ class NarrationCheckTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unchanged"):
             narration_check.validate_repair(source, source, paths)
 
+    def test_repair_request_uses_an_internal_source_snapshot(self):
+        original = json.dumps(self.project)
+        self.project["scenes"][0]["line"] = "Ready. There it goes."
+        revised = json.dumps(self.project)
+        check = {"source": original, "check_id": "measured", "pending": False,
+                 "document_key": narration_check.document_key(original, None),
+                 "repairable": [["scenes", 0, "line"]]}
+        with TemporaryDirectory() as folder:
+            jobs = studio.Jobs(Path(folder), None)
+            try:
+                jobs.narration_checks["measured"] = check
+                _, _, public = studio.project_action("/api/narration-check", {"check_id": "measured"}, jobs)
+                self.assertNotIn("source", public)
+                with patch.object(jobs, "measure_narration") as measure:
+                    status, _, _ = studio.project_action("/api/narration-check", {
+                        "document": revised, "mode": "measure", "repair_of": "measured"
+                    }, jobs)
+                self.assertEqual(status, 202)
+                self.assertEqual(measure.call_args.args[-1], revised)
+            finally:
+                jobs.close()
+
     def test_auto_timing_and_diagrams_are_outside_visual_preserving_repair(self):
         self.project["scenes"][0].pop("duration_frames")
         with TemporaryDirectory() as folder, patch.object(voice, "check_model", return_value=(None, None)), patch.object(

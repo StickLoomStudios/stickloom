@@ -150,14 +150,12 @@ def project_action(path, payload, jobs):
             raise ValueError("Choose an estimate or a local audio measurement.")
         key = narration_check.document_key(text, profile)
         if "repair_of" in payload:
-            check = jobs.narration_status(payload["repair_of"])
-            if check.get("document_key") != key:
+            check = jobs.narration_status(payload["repair_of"], include_source=True)
+            original = check["source"]
+            if check["document_key"] != narration_check.document_key(original, profile):
                 raise ValueError("Check the current project again before applying a narration repair.")
-            updated = payload["revised_document"]
-            narration_check.validate_repair(text, updated, check.get("repairable"))
-            _, data = inspect_document(updated, orientation)
-            key = narration_check.document_key(updated, profile)
-        return 202, "application/json", jobs.measure_narration(engine, data, profile, key)
+            narration_check.validate_repair(original, text, check.get("repairable"))
+        return 202, "application/json", jobs.measure_narration(engine, data, profile, key, text)
     version = payload.get("library_version")
     if isinstance(version, str) and JOB_ID.fullmatch(version):
         settings["library_version"] = version
@@ -210,13 +208,16 @@ class Jobs:
         self.thread = Thread(target=self.run, daemon=True, name="StickLoom Studio queue")
         self.thread.start()
 
-    def narration_status(self, check_id):
+    def narration_status(self, check_id, *, include_source=False):
         with self.lock:
             if not isinstance(check_id, str) or check_id not in self.narration_checks:
                 raise ValueError("This narration check has expired. Check the project again.")
-            return dict(self.narration_checks[check_id])
+            result = dict(self.narration_checks[check_id])
+            if not include_source:
+                del result["source"]
+            return result
 
-    def measure_narration(self, engine, document, profile, key):
+    def measure_narration(self, engine, document, profile, key, text):
         def measure():
             try:
                 result = narration_check.check(engine, document, profile, self.models, self.root, measure=True)
@@ -229,15 +230,15 @@ class Jobs:
             for check in self.narration_checks.values():
                 if check["pending"]:
                     if check["document_key"] == key:
-                        return dict(check)
+                        return {"check_id": check["check_id"], "pending": True}
                     raise ValueError("A local narration check is still running. Try again when it finishes.")
             if len(self.narration_checks) >= 8:
                 del self.narration_checks[next(iter(self.narration_checks))]
             check_id = secrets.token_hex(12)
-            check = {"check_id": check_id, "pending": True, "document_key": key}
+            check = {"check_id": check_id, "pending": True, "document_key": key, "source": text}
             self.narration_checks[check_id] = check
             Thread(target=measure, daemon=True, name="StickLoom narration check").start()
-            return dict(check)
+            return {"check_id": check_id, "pending": True}
 
     def set(self, id_, **changes):
         self.jobs[id_] = {**self.jobs.get(id_, {}), "id": id_, **changes}
