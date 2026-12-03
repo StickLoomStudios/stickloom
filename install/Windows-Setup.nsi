@@ -5,7 +5,7 @@ OutFile "${OUTPUT}"
 InstallDir "$LOCALAPPDATA\StickLoom Studios\Studio RC6"
 Icon "stickloom.ico"
 UninstallIcon "stickloom.ico"
-SetCompressor /SOLID lzma
+SetCompressor zlib
 ShowInstDetails show
 ShowUninstDetails show
 VIProductVersion "0.1.0.6"
@@ -23,6 +23,7 @@ VIAddVersionKey "FileVersion" "0.1.0 RC6"
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\StickLoomStudioRC6"
 !define MUI_ICON "stickloom.ico"
 !define MUI_UNICON "stickloom.ico"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "setup-welcome.bmp"
 !define MUI_WELCOMEPAGE_TITLE "Install StickLoom Studio RC6"
 !define MUI_WELCOMEPAGE_TEXT "Create animations locally. The setup includes everything needed for 2D. You can add narration and Blender now or later in Studio Settings.$\r$\n$\r$\nChoose the same installation folder to repair it. Your projects and exports stay in the Data folder."
 !define MUI_FINISHPAGE_RUN
@@ -38,6 +39,7 @@ VIAddVersionKey "FileVersion" "0.1.0 RC6"
 !insertmacro MUI_LANGUAGE "English"
 
 Var Isolated
+Var IsolationRoot
 Var Narration
 Var Blender
 Var LaunchSilent
@@ -60,6 +62,11 @@ SectionEnd
 
 Section "-Install"
     SetShellVarContext current
+    ${If} $Isolated == 1
+    ${AndIf} $INSTDIR != $IsolationRoot
+        SetErrorLevel 1
+        Abort "Choose the explicitly authorized RC6 isolation folder."
+    ${EndIf}
     InitPluginsDir
     SetOutPath "$PLUGINSDIR\payload"
     File /r "${PAYLOAD}\*.*"
@@ -102,10 +109,22 @@ Function .onInit
     ${EndIf}
     ${GetParameters} $Args
     ClearErrors
-    ${GetOptions} $Args "/ISOLATED" $0
+    ${GetOptions} $Args "/ISOLATED=" $0
     ${IfNot} ${Errors}
+        ${If} $0 == ""
+            SetErrorLevel 1
+            Abort "Isolation requires an explicit installation folder."
+        ${EndIf}
         StrCpy $Isolated 1
+        GetFullPathName $IsolationRoot $0
+        StrCpy $INSTDIR $IsolationRoot
     ${Else}
+        ClearErrors
+        ${GetOptions} $Args "/ISOLATED" $0
+        ${IfNot} ${Errors}
+            SetErrorLevel 1
+            Abort "Isolation requires /ISOLATED= followed by its installation folder."
+        ${EndIf}
         ReadRegStr $0 HKCU "${UNINSTALL_KEY}" "InstallLocation"
         ${If} $0 != ""
             StrCpy $INSTDIR $0
