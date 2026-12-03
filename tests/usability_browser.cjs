@@ -206,6 +206,15 @@ async function runPolished() {
   await page.waitForSelector(".return-ready");
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /An illustrated float rises/);
   await screenshot("02-create");
+  const fullBrief = "\n  Keep the leading and trailing space.\n" + " \tصوت · 間 · 🌿\n".repeat(1000) + "  \n";
+  await page.$eval("#idea", (node, value) => { node.value = value; }, fullBrief);
+  for (const id of ["copy-creation", "copy-deepseek", "copy-coding-agent"]) {
+    await page.evaluate(() => navigator.clipboard.writeText(""));
+    await page.click("#" + id);
+    await page.waitForFunction(async () => (await navigator.clipboard.readText()).includes("NARRATION AUTHORING STANDARD"));
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.ok(copied.includes("==== BEGIN CREATOR BRIEF 1 ====\n" + fullBrief + "\n==== END CREATOR BRIEF 1 ===="));
+  }
   await paste(JSON.stringify(example, null, 2));
   await readyTitle("Illustrative float motion");
   assert((await inspectLayout("landscape")).centerDistance < 1);

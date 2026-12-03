@@ -397,7 +397,7 @@ function settings(mode) {
   const read = id => by(id).value.trim();
   return {
     mode,
-    engine: read("authoring-engine"), idea: read("idea"), genre: read("genre"),
+    engine: read("authoring-engine"), idea: by("idea").value, genre: read("genre"),
     style: read("style"), audience: read("audience"), duration: read("duration"),
     orientation: read("brief-orientation"), narration: read("brief-narration"),
     language: read("language"), detail: read("detail")
