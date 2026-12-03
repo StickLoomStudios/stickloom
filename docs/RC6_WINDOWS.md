@@ -18,9 +18,10 @@ The RC6 preview setup is unsigned. Windows may identify the publisher as unknown
 
 The Windows review workflow builds an unsigned NSIS installer and portable ZIP from a checked-out commit. It installs into isolated folders and exercises Studio startup and a decoded Lantern Current export for both layouts. Review builds are available as GitHub Actions artifacts. The runner exercises the Windows runtime on Windows Server. Smart App Control qualification requires a separate Windows 11 x64 run with Smart App Control on.
 
-Run the following on the Windows build host with Python 3.12, the Python Build package, Rustup and the x64 Visual Studio build tools installed. Use a fresh output directory outside the checkout.
+Run the following on the Windows build host with Python 3.12, Rustup and the x64 Visual Studio build tools installed. Use a build-only Python environment and a fresh output directory outside the checkout.
 
 ```powershell
+python -m pip install --require-hashes --only-binary=:all: -r release/requirements-build-windows.txt
 .\release\Build-WindowsRelease.ps1 -OutputRoot 'C:\builds\stickloom-review'
 .\release\Test-WindowsReview.ps1 -ReleaseRoot 'C:\builds\stickloom-review'
 ```

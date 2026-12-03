@@ -70,7 +70,7 @@ $wheelhouse = Join-Path $stage 'wheelhouse'
 $wheels = Join-Path $stage 'wheels'
 Invoke-Checked $Python @('-m', 'pip', 'download', '--require-hashes', '--only-binary=:all:',
     '--dest', $wheelhouse, '-r', "$source/requirements-release.txt")
-Invoke-Checked $Python @('-m', 'build', '--wheel', '--outdir', $wheels, $source)
+Invoke-Checked $Python @('-m', 'build', '--wheel', '--no-isolation', '--outdir', $wheels, $source)
 $wheel = Join-Path $wheels "stickloom-$version-py3-none-any.whl"
 $baseBom = Join-Path $stage 'python-bom.json'
 $components = foreach ($dependency in Get-ChildItem -LiteralPath $wheelhouse -Filter '*.whl' -File) {
