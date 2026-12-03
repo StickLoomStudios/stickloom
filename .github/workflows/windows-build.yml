@@ -1,0 +1,42 @@
+name: Windows review packages
+
+on:
+  push:
+    branches: [codex/windows-build-review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Build unsigned Windows packages
+        run: |
+          python -m pip install build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\release\Build-WindowsRelease.ps1 -OutputRoot (Join-Path $env:RUNNER_TEMP 'stickloom-review')
+      - name: Smoke-test setup and portable builds
+        run: |
+          .\release\Test-WindowsReview.ps1 -ReleaseRoot (Join-Path $env:RUNNER_TEMP 'stickloom-review')
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: unsigned-windows-review
+          path: |
+            ${{ runner.temp }}/stickloom-review/*.exe
+            ${{ runner.temp }}/stickloom-review/*.zip
+            ${{ runner.temp }}/stickloom-review/SHA256SUMS
+            ${{ runner.temp }}/stickloom-review/windows-smoke.json
+          if-no-files-found: error
+          retention-days: 7

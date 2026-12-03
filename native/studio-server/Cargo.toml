@@ -2,6 +2,7 @@
 name = "stickloom-studio"
 version = "0.1.0-rc.6"
 edition = "2024"
+build = "../windows-resource.rs"
 rust-version = "1.99"
 license = "Apache-2.0"
 publish = false

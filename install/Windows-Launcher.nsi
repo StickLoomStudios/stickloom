@@ -7,6 +7,7 @@ SilentInstall silent
 AutoCloseWindow true
 VIProductVersion "0.1.0.6"
 VIAddVersionKey "ProductName" "StickLoom Studio"
+VIAddVersionKey "ProductVersion" "0.1.0.6"
 VIAddVersionKey "CompanyName" "StickLoom Studios"
 VIAddVersionKey "LegalCopyright" "StickLoom Studios"
 VIAddVersionKey "FileDescription" "StickLoom Studio launcher"

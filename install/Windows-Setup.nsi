@@ -10,6 +10,7 @@ ShowInstDetails show
 ShowUninstDetails show
 VIProductVersion "0.1.0.6"
 VIAddVersionKey "ProductName" "StickLoom Studio"
+VIAddVersionKey "ProductVersion" "0.1.0.6"
 VIAddVersionKey "CompanyName" "StickLoom Studios"
 VIAddVersionKey "LegalCopyright" "StickLoom Studios"
 VIAddVersionKey "FileDescription" "StickLoom Studio x64 setup"

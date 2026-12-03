@@ -16,6 +16,28 @@ The RC6 preview setup is unsigned. Windows may identify the publisher as unknown
 
 ## Runtime and release checks
 
+The Windows review workflow builds an unsigned NSIS installer and portable ZIP from a checked-out commit. It installs into isolated folders and exercises Studio startup and a decoded Lantern Current export for both layouts. Review builds are available as GitHub Actions artifacts. The runner exercises the Windows runtime on Windows Server. Smart App Control qualification requires a separate Windows 11 x64 run with Smart App Control on.
+
+Run the following on the Windows build host with Python 3.12, the Python Build package, Rustup and the x64 Visual Studio build tools installed. Use a fresh output directory outside the checkout.
+
+```powershell
+.\release\Build-WindowsRelease.ps1 -OutputRoot 'C:\builds\stickloom-review'
+.\release\Test-WindowsReview.ps1 -ReleaseRoot 'C:\builds\stickloom-review'
+```
+
+For a signed release, install the signed setup and open the signed portable build on the reference Windows 11 system. Use the official download and retain its download markings. Render an MP4 from each build, then verify the installer, uninstaller, prepared runtimes and publisher. Supply the full approved certificate subject.
+
+```powershell
+$trust = @{
+    Setup = 'C:\downloads\StickLoom-Setup-x64.exe'
+    InstallRoot = 'C:\test\StickLoom Studio'
+    PortableRoot = 'C:\test\StickLoom Portable'
+    PublisherSubject = '<approved certificate subject>'
+    RequireSmartAppControl = $true
+}
+.\release\Check-WindowsSignatures.ps1 @trust
+```
+
 The Windows package uses the documented Visual Studio x64 Microsoft.VC145.CRT redistributable files app-locally. Microsoft services centrally installed copies through the system redistributable. StickLoom must refresh and redistribute its own app-local set when an applicable update is released. Setup requires no elevation and makes no system-wide runtime changes.
 
 The RC6 early-access installer is unsigned. The release provides SHA-256 checksums and matching source. Qualification covered a fresh application installation on Windows 11. A fresh Windows image and a physical X270 RC6 retest remain outside this qualification. [RC6 release](https://github.com/StickLoomStudios/stickloom/releases/tag/v0.1.0rc6) · [Microsoft Visual Studio redistribution](https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution) · [Windows 10 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro)
