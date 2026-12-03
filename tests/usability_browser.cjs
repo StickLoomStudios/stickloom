@@ -212,7 +212,8 @@ async function runPolished() {
     await page.evaluate(() => navigator.clipboard.writeText(""));
     await page.click("#" + id);
     await page.waitForFunction(async () => (await navigator.clipboard.readText()).includes("NARRATION AUTHORING STANDARD"));
-    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    // Windows clipboard text may represent the same line breaks as CRLF.
+    const copied = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, "\n");
     assert.ok(copied.includes("==== BEGIN CREATOR BRIEF 1 ====\n" + fullBrief + "\n==== END CREATOR BRIEF 1 ===="));
   }
   await paste(JSON.stringify(example, null, 2));
